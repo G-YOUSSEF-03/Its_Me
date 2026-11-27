@@ -13,6 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/hero.css" />
     <script>
       tailwind.config = {
         darkMode: "class",
@@ -96,22 +97,16 @@
     class="bg-[#0a0a0a] text-white font-sans antialiased selection:bg-white selection:text-black architectural-grid"
   >
     <!-- ==================== NAVIGATION HEADER ==================== -->
-    <header
-      class="sticky top-0 z-50 bg-[#0a0a0a]/85 backdrop-blur-md border-b border-white/[0.06]"
-    >
-      <div
-        class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between"
-      >
+    <header class="site-header">
+      <div class="site-header__inner">
         <!-- Brand Logo (Geometric Triangle + YOUSSEF) -->
-        <a
-          href="#home"
-          class="flex items-center gap-3.5 group focus:outline-none"
-        >
+        <a href="#home" class="brand-logo" aria-label="Youssef Home">
           <svg
-            class="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-105"
+            class="brand-logo__mark"
             viewBox="0 0 28 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
             <path
               d="M14 2L26 22H2L14 2Z"
@@ -124,78 +119,50 @@
               stroke="currentColor"
               stroke-width="1.3"
               stroke-linejoin="round"
-              opacity="0.65"
+              opacity="0.7"
             />
           </svg>
-          <span
-            class="text-xs sm:text-sm font-semibold tracking-[0.28em] text-white uppercase"
-            >YOUSSEF</span
-          >
+          <span class="brand-logo__text">YOUSSEF</span>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8 lg:gap-10">
-          <a
-            href="#home"
-            class="relative py-1 text-[11px] font-medium tracking-[0.22em] text-white uppercase after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-white"
-          >
-            HOME
-          </a>
-          <a
-            href="#about"
-            class="py-1 text-[11px] font-medium tracking-[0.22em] text-neutral-400 hover:text-white transition-colors uppercase"
-          >
-            ABOUT
-          </a>
-          <a
-            href="#projects"
-            class="py-1 text-[11px] font-medium tracking-[0.22em] text-neutral-400 hover:text-white transition-colors uppercase"
-          >
-            PROJECTS
-          </a>
-          <a
-            href="#skills"
-            class="py-1 text-[11px] font-medium tracking-[0.22em] text-neutral-400 hover:text-white transition-colors uppercase"
-          >
-            SKILLS
-          </a>
-          <a
-            href="#contact"
-            class="py-1 text-[11px] font-medium tracking-[0.22em] text-neutral-400 hover:text-white transition-colors uppercase"
-          >
-            CONTACT
-          </a>
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="#home" class="site-nav__link is-active">Home</a>
+          <a href="#about" class="site-nav__link">About</a>
+          <a href="#projects" class="site-nav__link">Projects</a>
+          <a href="#skills" class="site-nav__link">Skills</a>
+          <a href="#contact" class="site-nav__link">Contact</a>
         </nav>
 
-        <!-- Right Controls: < 05 Dev Mode /> Pill + Mobile Menu Button -->
-        <div class="flex items-center gap-3">
+        <!-- Right Controls: < Dev Mode /> Pill + Mobile Menu Button -->
+        <div class="header-controls">
           <button
             id="devModeToggle"
             type="button"
+            class="dev-toggle"
             aria-pressed="false"
-            class="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/20 bg-white/[0.02] hover:bg-white/[0.07] hover:border-white/40 transition-all duration-300 text-[11px] font-mono tracking-wider text-neutral-200 cursor-pointer"
           >
-            <span
-              id="devDot"
-              class="w-1.5 h-1.5 rounded-full bg-neutral-400 transition-colors"
-            ></span>
-            <span class="text-neutral-500">&lt;</span>
-            <span id="devModeLabel">05 Dev Mode</span>
-            <span class="text-neutral-500">/&gt;</span>
+            <span class="dev-toggle__dot" aria-hidden="true"></span>
+            <span class="dev-toggle__bracket" aria-hidden="true">&lt;</span>
+            <span id="devModeLabel">Dev Mode</span>
+            <span class="dev-toggle__bracket" aria-hidden="true">/&gt;</span>
           </button>
 
-          <!-- Mobile Hamburger -->
           <button
             id="mobileMenuBtn"
             type="button"
+            class="mobile-menu-btn"
             aria-label="Toggle Menu"
-            class="md:hidden p-2.5 rounded-lg border border-white/15 text-neutral-300 hover:text-white hover:bg-white/5"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
           >
             <svg
-              class="w-5 h-5"
+              width="18"
+              height="18"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -209,375 +176,252 @@
       </div>
 
       <!-- Mobile Dropdown Navigation -->
-      <div
-        id="mobileMenu"
-        class="hidden md:hidden border-t border-white/10 bg-[#0a0a0a]/95 backdrop-blur-xl px-6 py-5 space-y-4"
-      >
-        <a
-          href="#home"
-          class="block text-xs font-semibold tracking-[0.22em] text-white uppercase"
-          >HOME</a
-        >
-        <a
-          href="#about"
-          class="block text-xs font-medium tracking-[0.22em] text-neutral-400 hover:text-white uppercase"
-          >ABOUT</a
-        >
-        <a
-          href="#projects"
-          class="block text-xs font-medium tracking-[0.22em] text-neutral-400 hover:text-white uppercase"
-          >PROJECTS</a
-        >
-        <a
-          href="#skills"
-          class="block text-xs font-medium tracking-[0.22em] text-neutral-400 hover:text-white uppercase"
-          >SKILLS</a
-        >
-        <a
-          href="#contact"
-          class="block text-xs font-medium tracking-[0.22em] text-neutral-400 hover:text-white uppercase"
-          >CONTACT</a
-        >
-      </div>
+      <nav id="mobileMenu" class="mobile-drawer" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-drawer__link is-active">Home</a>
+        <a href="#about" class="mobile-drawer__link">About</a>
+        <a href="#projects" class="mobile-drawer__link">Projects</a>
+        <a href="#skills" class="mobile-drawer__link">Skills</a>
+        <a href="#contact" class="mobile-drawer__link">Contact</a>
+      </nav>
     </header>
+
+    <!-- Minimal Vertical Section Indicator -->
+    <nav class="section-rail" aria-label="Section Indicator">
+      <a href="#home" class="section-rail__dot is-active" data-section="home" aria-label="Home section">
+        <span class="section-rail__label">00 // Home</span>
+      </a>
+      <a href="#about" class="section-rail__dot" data-section="about" aria-label="About section">
+        <span class="section-rail__label">01 // About</span>
+      </a>
+      <a href="#projects" class="section-rail__dot" data-section="projects" aria-label="Projects section">
+        <span class="section-rail__label">02 // Projects</span>
+      </a>
+      <a href="#skills" class="section-rail__dot" data-section="skills" aria-label="Skills section">
+        <span class="section-rail__label">03 // Skills</span>
+      </a>
+      <a href="#contact" class="section-rail__dot" data-section="contact" aria-label="Contact section">
+        <span class="section-rail__label">04 // Contact</span>
+      </a>
+    </nav>
 
     <!-- ==================== MAIN CONTENT ==================== -->
     <main>
       <!-- ==================== HERO SECTION ==================== -->
-      <section
-        id="home"
-        class="relative min-h-[calc(100vh-5rem)] flex items-center py-12 sm:py-16 lg:py-0 overflow-hidden"
-      >
-        <!-- Subtle ambient radial light behind the artwork -->
-        <div
-          id="heroSpotlight"
-          class="pointer-events-none absolute right-[5%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-white/[0.03] blur-[120px] transition-colors duration-500"
-        ></div>
+      <section id="home" class="hero-section">
+        <!-- Subtle CSS Architectural Grid & Mouse-Following Spotlight -->
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-spotlight" aria-hidden="true"></div>
 
-        <div
-          class="max-w-7xl mx-auto px-6 sm:px-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center"
-        >
-          <!-- LEFT COLUMN: Typography & CTAs -->
-          <div class="lg:col-span-6 z-10 flex flex-col items-start">
-            <!-- Eyebrow Label with Horizontal Rule -->
-            <div class="flex items-center gap-4 mb-6 sm:mb-8">
-              <span
-                class="text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] text-neutral-400 uppercase"
-              >
-                CIVIL ENGINEER &amp; FULL-STACK DEVELOPER
-              </span>
-              <span
-                class="hidden sm:inline-block w-16 h-[1px] bg-white/15"
-              ></span>
-            </div>
+        <!-- Subtle Technical Coordinates -->
+        <div class="hero-telemetry hero-telemetry--top-left" aria-hidden="true">
+          SYS // ARCH-01 &middot; GRID 64PX
+        </div>
+        <div class="hero-telemetry hero-telemetry--dev-coords" aria-hidden="true">
+          ELEV +42.80M &middot; SPAN 18.4M &middot; DEV_OVERLAY ACTIVE
+        </div>
 
-            <!-- Stacked Hero Headline -->
-            <h1
-              class="text-5xl sm:text-6xl xl:text-[4.5rem] font-extrabold tracking-[-0.03em] leading-[1.03] mb-7 sm:mb-8"
+        <!-- RIGHT SIDE: Architectural Concrete Building + Blueprint Wireframes + Code -->
+        <div class="hero-visual-stage" aria-hidden="true">
+          <!-- Layer 1: Architectural Blueprint Wireframes & Geometric Circle -->
+          <div id="heroParallaxBlueprint" class="hero-parallax-layer">
+            <svg
+              class="hero-blueprint-svg"
+              viewBox="0 0 900 700"
+              preserveAspectRatio="xMidYMid slice"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              <span class="block text-white">Build.</span>
-              <span
-                id="headlineMiddle"
-                class="block text-neutral-500 transition-colors duration-300"
-                >Engineer.</span
-              >
-              <span class="block text-white">Innovate.</span>
-            </h1>
+              <!-- Large Geometric Compass Circle -->
+              <circle cx="430" cy="310" r="215" class="blueprint-stroke-secondary" stroke-width="0.9" />
+              <circle cx="430" cy="310" r="219" class="blueprint-stroke-faint" stroke-width="0.6" stroke-dasharray="3 6" />
 
-            <!-- Vertical Accent Bar + Subtitle -->
-            <div class="flex items-stretch gap-4 mb-9 sm:mb-11 max-w-md">
-              <div class="w-[1.5px] bg-white/25 shrink-0"></div>
-              <p
-                class="text-sm sm:text-[15px] text-neutral-400 leading-relaxed font-normal"
-              >
-                Bridging the gap between physical structures and digital
-                solutions.
-              </p>
-            </div>
+              <!-- Construction Grid & Axis Extension Lines -->
+              <line x1="80" y1="188" x2="860" y2="188" class="blueprint-stroke-faint" stroke-width="0.8" />
+              <line x1="255" y1="30" x2="255" y2="660" class="blueprint-stroke-faint" stroke-width="0.8" />
+              <line x1="430" y1="20" x2="430" y2="660" class="blueprint-stroke-faint" stroke-width="0.8" />
+              <line x1="650" y1="40" x2="650" y2="620" class="blueprint-stroke-faint" stroke-width="0.8" />
 
-            <!-- CTA Row: Explore My Work + Scroll Down -->
-            <div class="flex flex-wrap items-center gap-6 sm:gap-8">
-              <a
-                href="#projects"
-                class="group inline-flex items-center gap-4 px-7 py-4 border border-white/20 bg-white/[0.02] hover:bg-white hover:text-black hover:border-white transition-all duration-300 text-xs sm:text-[13px] font-medium tracking-wide rounded-sm"
-              >
-                <span>Explore My Work</span>
-                <span
-                  class="transition-transform duration-300 group-hover:translate-x-1"
-                  >&rarr;</span
-                >
-              </a>
+              <!-- Architectural Wireframe Tower Rising Behind Concrete Structure -->
+              <g class="blueprint-stroke-primary" stroke-width="0.9">
+                <!-- Outer Structural Frame (Perspective) -->
+                <polygon points="315,215 445,148 595,218 465,292" />
+                <polygon points="315,270 445,203 595,273 465,347" class="blueprint-stroke-secondary" />
+                <polygon points="315,325 445,258 595,328 465,402" class="blueprint-stroke-secondary" />
+                <polygon points="315,380 445,313 595,383 465,457" class="blueprint-stroke-secondary" />
+                <polygon points="315,435 445,368 595,438 465,512" class="blueprint-stroke-faint" />
 
-              <a
-                href="#about"
-                class="group inline-flex items-center gap-3 text-xs text-neutral-400 hover:text-white transition-colors"
+                <!-- Vertical Structural Columns -->
+                <line x1="315" y1="215" x2="315" y2="520" />
+                <line x1="445" y1="148" x2="445" y2="480" />
+                <line x1="595" y1="218" x2="595" y2="490" />
+                <line x1="465" y1="292" x2="465" y2="540" />
+
+                <!-- Intermediate Mullions & Cross-Bracing -->
+                <line x1="380" y1="181" x2="380" y2="510" class="blueprint-stroke-secondary" />
+                <line x1="520" y1="183" x2="520" y2="500" class="blueprint-stroke-secondary" />
+                <line x1="315" y1="215" x2="465" y2="347" class="blueprint-stroke-faint" />
+                <line x1="465" y1="292" x2="315" y2="380" class="blueprint-stroke-faint" />
+              </g>
+
+              <!-- Registration Crosshairs (+) -->
+              <g stroke="rgba(255,255,255,0.45)" stroke-width="1">
+                <line x1="250" y1="188" x2="260" y2="188" />
+                <line x1="255" y1="183" x2="255" y2="193" />
+                <line x1="425" y1="95" x2="435" y2="95" />
+                <line x1="430" y1="90" x2="430" y2="100" />
+                <line x1="645" y1="188" x2="655" y2="188" />
+                <line x1="650" y1="183" x2="650" y2="193" />
+              </g>
+
+              <!-- Subtle Blueprint Dimension Labels -->
+              <text
+                x="452"
+                y="142"
+                fill="rgba(255,255,255,0.34)"
+                font-family="JetBrains Mono, monospace"
+                font-size="9"
+                letter-spacing="2"
               >
-                <span
-                  class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center group-hover:border-white/50 transition-colors"
-                >
-                  <svg
-                    class="w-3.5 h-3.5 animate-bounce"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                      d="M12 5v14m0 0l-4-4m4 4l4-4"
-                    />
-                  </svg>
-                </span>
-                <span class="tracking-wide">Scroll Down</span>
-              </a>
+                +42.80m
+              </text>
+              <text
+                x="264"
+                y="182"
+                fill="rgba(255,255,255,0.28)"
+                font-family="JetBrains Mono, monospace"
+                font-size="8"
+                letter-spacing="1.8"
+              >
+                AXIS // A-04
+              </text>
+            </svg>
+          </div>
+
+          <!-- Layer 2: Monochrome Concrete Architectural Structure -->
+          <div id="heroParallaxBuilding" class="hero-parallax-layer">
+            <div class="hero-building-wrap">
+              <img
+                src="assets/hero-architecture.jpg"
+                alt=""
+                class="hero-building-img"
+                decoding="async"
+                fetchpriority="high"
+              />
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: Clean Conductor Artwork (No Upload Button) -->
-          <div
-            class="lg:col-span-6 relative flex flex-col items-center justify-center"
-          >
-            <div
-              id="imageWrapper"
-              class="relative w-full max-w-[540px] aspect-square flex items-center justify-center overflow-hidden rounded-lg bg-[#0a0a0a]"
-            >
-              <!-- Crisp High-Contrast Monochrome Conductor Hands & Baton Artwork -->
-              <svg
-                viewBox="0 0 600 600"
-                class="w-full h-full object-contain canvas-mask select-none transition-transform duration-700 hover:scale-[1.02]"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Orchestra Conductor Hands with Baton"
-              >
-                <defs>
-                  <!-- Realistic monochrome skin & shirt cuff lighting gradients -->
-                  <linearGradient
-                    id="cuffLight"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stop-color="#ffffff" />
-                    <stop offset="55%" stop-color="#d4d4d4" />
-                    <stop offset="100%" stop-color="#525252" />
-                  </linearGradient>
-                  <linearGradient
-                    id="skinLight"
-                    x1="15%"
-                    y1="0%"
-                    x2="85%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stop-color="#e5e5e5" />
-                    <stop offset="45%" stop-color="#9ca3af" />
-                    <stop offset="85%" stop-color="#3f3f46" />
-                    <stop offset="100%" stop-color="#18181b" />
-                  </linearGradient>
-                  <linearGradient
-                    id="skinShadow"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stop-color="#a3a3a3" />
-                    <stop offset="60%" stop-color="#404040" />
-                    <stop offset="100%" stop-color="#0a0a0a" />
-                  </linearGradient>
-                  <linearGradient
-                    id="batonGlow"
-                    x1="0%"
-                    y1="100%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stop-color="#d4d4d4" />
-                    <stop offset="40%" stop-color="#ffffff" />
-                    <stop offset="100%" stop-color="#f5f5f5" />
-                  </linearGradient>
-                  <filter
-                    id="softGlow"
-                    x="-20%"
-                    y="-20%"
-                    width="140%"
-                    height="140%"
-                  >
-                    <feGaussianBlur stdDeviation="2.2" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <!-- Pure Obsidian Background -->
-                <rect width="600" height="600" fill="#0a0a0a" />
-
-                <!-- ==================== UPPER LEFT HAND (EXPRESSIVE CUE) ==================== -->
-                <g transform="translate(82, 185)">
-                  <!-- White Shirt Cuff -->
-                  <path
-                    d="M 18 28 C 22 14, 34 8, 46 8 L 56 54 C 42 58, 30 56, 22 46 Z"
-                    fill="url(#cuffLight)"
-                  />
-                  <!-- Cuff Button Detail -->
-                  <circle
-                    cx="44"
-                    cy="46"
-                    r="3"
-                    fill="#404040"
-                    stroke="#a3a3a3"
-                    stroke-width="0.8"
-                  />
-                  <path
-                    d="M 38 10 L 48 55"
-                    stroke="#171717"
-                    stroke-width="1.2"
-                    opacity="0.5"
-                  />
-
-                  <!-- Back of Hand & Wrist -->
-                  <path
-                    d="M 46 12 C 66 8, 92 10, 114 16 C 128 20, 142 28, 152 38 C 145 43, 134 41, 124 36 C 110 31, 98 34, 92 42 C 84 52, 74 54, 62 49 L 54 48 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Thumb -->
-                  <path
-                    d="M 76 42 C 88 45, 102 52, 112 60 C 115 63, 111 67, 105 65 C 93 60, 80 54, 68 48 Z"
-                    fill="url(#skinShadow)"
-                  />
-
-                  <!-- Index Finger -->
-                  <path
-                    d="M 116 17 C 134 21, 152 32, 166 46 C 169 49, 165 53, 160 50 C 145 38, 130 29, 112 25 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Middle Finger (Extended Downward Gracefully) -->
-                  <path
-                    d="M 112 24 C 128 32, 142 48, 150 68 C 152 73, 146 75, 143 70 C 134 52, 122 39, 106 31 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Ring Finger -->
-                  <path
-                    d="M 102 29 C 116 38, 126 52, 132 68 C 133 72, 127 73, 125 69 C 119 55, 109 43, 96 35 Z"
-                    fill="url(#skinShadow)"
-                  />
-
-                  <!-- Subtle Knuckle & Tendon Highlights -->
-                  <path
-                    d="M 62 18 Q 88 15 112 21"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="1.2"
-                    opacity="0.45"
-                  />
-                  <path
-                    d="M 66 26 Q 90 23 108 28"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="0.9"
-                    opacity="0.3"
-                  />
-                </g>
-
-                <!-- ==================== LOWER RIGHT HAND & CONDUCTOR BATON ==================== -->
-                <g transform="translate(212, 295)">
-                  <!-- Conductor's White Baton -->
-                  <line
-                    x1="158"
-                    y1="32"
-                    x2="326"
-                    y2="-98"
-                    stroke="url(#batonGlow)"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                    filter="url(#softGlow)"
-                  />
-                  <!-- Baton Cork Handle Grip -->
-                  <path
-                    d="M 145 42 L 163 28 L 166 32 L 148 46 Z"
-                    fill="#737373"
-                  />
-
-                  <!-- White Shirt Cuff -->
-                  <path
-                    d="M 16 74 L 40 56 L 68 106 L 44 122 Z"
-                    fill="url(#cuffLight)"
-                  />
-                  <path
-                    d="M 36 59 L 64 108"
-                    stroke="#171717"
-                    stroke-width="1.3"
-                    opacity="0.45"
-                  />
-
-                  <!-- Main Hand Body / Dorsum -->
-                  <path
-                    d="M 41 60 C 58 46, 78 30, 96 22 C 110 16, 128 18, 144 23 C 154 26, 158 32, 150 37 C 138 43, 122 44, 114 52 C 106 60, 114 72, 128 76 C 142 80, 156 84, 162 92 C 165 96, 158 103, 148 101 C 132 98, 114 94, 98 92 C 84 91, 74 96, 65 103 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Thumb Pressing Baton Grip -->
-                  <path
-                    d="M 88 34 C 106 25, 128 23, 148 27 C 154 28, 154 35, 147 37 C 128 40, 110 41, 94 47 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Index Finger Extended Along Baton -->
-                  <path
-                    d="M 134 42 C 154 37, 174 32, 194 31 C 200 31, 201 37, 195 40 C 176 47, 156 51, 136 53 Z"
-                    fill="url(#skinLight)"
-                  />
-
-                  <!-- Middle Finger Curled Beneath -->
-                  <path
-                    d="M 124 55 C 144 55, 164 58, 178 65 C 183 68, 179 74, 173 73 C 156 69, 138 66, 120 66 Z"
-                    fill="url(#skinShadow)"
-                  />
-
-                  <!-- Ring & Pinky Fingers Curled Inward -->
-                  <path
-                    d="M 114 68 C 134 71, 152 77, 165 86 C 169 89, 164 95, 158 93 C 143 87, 128 82, 110 79 Z"
-                    fill="url(#skinShadow)"
-                  />
-                  <path
-                    d="M 104 81 C 122 86, 138 92, 148 100 C 151 103, 146 108, 140 106 C 127 100, 114 95, 98 91 Z"
-                    fill="#262626"
-                  />
-
-                  <!-- Anatomical Tendon & Knuckle Rim Highlights -->
-                  <path
-                    d="M 54 63 Q 82 42 108 32"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="1.4"
-                    opacity="0.5"
-                  />
-                  <path
-                    d="M 60 73 Q 86 54 112 44"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="1"
-                    opacity="0.35"
-                  />
-                  <path
-                    d="M 96 23 Q 122 19 144 24"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="1.3"
-                    opacity="0.55"
-                  />
-                </g>
-              </svg>
+          <!-- Layer 3: Floating Code Snippet -->
+          <div id="heroParallaxCode" class="hero-parallax-layer">
+            <div class="hero-code-card">
+              <div><span class="hero-code-card__kw">const</span> <span class="hero-code-card__fn">build</span> = () =&gt; {</div>
+              <div>&nbsp;&nbsp;<span class="hero-code-card__fn">create</span>();</div>
+              <div>&nbsp;&nbsp;<span class="hero-code-card__fn">innovate</span>();</div>
+              <div>};</div>
+              <div class="hero-code-card__meta">STRUCTURAL_CORE // READY</div>
             </div>
           </div>
         </div>
+
+        <!-- LEFT SIDE: Typography, Description & CTAs -->
+        <div class="hero-container">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow__text">Civil Engineer &amp; Full-Stack Developer</span>
+              <span class="hero-eyebrow__line" aria-hidden="true"></span>
+            </div>
+
+            <h1 class="hero-headline">
+              <span class="hero-headline__line">
+                <span class="hero-headline__word">Build.</span>
+              </span>
+              <span class="hero-headline__line">
+                <span class="hero-headline__word hero-headline__word--muted">Engineer.</span>
+              </span>
+              <span class="hero-headline__line">
+                <span class="hero-headline__word">Innovate.</span>
+              </span>
+            </h1>
+
+            <div class="hero-desc">
+              <div class="hero-desc__bar" aria-hidden="true"></div>
+              <p class="hero-desc__text">
+                Bridging the gap between physical structures and digital solutions.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn-primary-pill">
+                <span>Explore My Work</span>
+                <span class="btn-primary-pill__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+
+              <button id="watchIntroBtn" type="button" class="btn-secondary-intro">
+                <span class="btn-secondary-intro__circle" aria-hidden="true">
+                  <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                    <path d="M1.5 1.5L8.5 6L1.5 10.5V1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Watch Intro</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Wireframe Terrain Mesh -->
+        <canvas id="heroTerrainCanvas" class="hero-terrain-canvas" aria-hidden="true"></canvas>
+
+        <!-- Bottom-Left Engineering Tagline -->
+        <div class="hero-footer-tag">
+          <span class="hero-footer-tag__line" aria-hidden="true"></span>
+          <span class="hero-footer-tag__text">Engineering a Better Tomorrow</span>
+        </div>
       </section>
+
+      <!-- Minimal Architectural Intro Modal -->
+      <div
+        id="introModal"
+        class="intro-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="introModalTitle"
+        aria-hidden="true"
+      >
+        <div class="intro-modal__panel">
+          <button
+            id="closeIntroModal"
+            type="button"
+            class="intro-modal__close"
+            aria-label="Close intro dialog"
+          >
+            &times;
+          </button>
+          <div class="intro-modal__eyebrow">00 // DISCIPLINE BRIEF</div>
+          <h2 id="introModalTitle" class="intro-modal__title">
+            Physical Precision. Digital Architecture.
+          </h2>
+          <p class="intro-modal__copy">
+            I design load-bearing reinforced concrete systems and build the full-stack software,
+            structural calculators, and BIM-integrated web tools that power modern engineering teams.
+          </p>
+          <div class="intro-modal__specs">
+            <div>
+              <div class="intro-modal__spec-label">Structural</div>
+              <div class="intro-modal__spec-value">FEA &middot; Reinforced Concrete</div>
+            </div>
+            <div>
+              <div class="intro-modal__spec-label">Software</div>
+              <div class="intro-modal__spec-value">Full-Stack &middot; WebGL / APIs</div>
+            </div>
+            <div>
+              <div class="intro-modal__spec-label">Approach</div>
+              <div class="intro-modal__spec-value">First-Principles &middot; Zero Bloat</div>
+            </div>
+          </div>
+          <a id="introModalCta" href="#about" class="btn-primary-pill">
+            <span>Continue to Overview</span>
+            <span class="btn-primary-pill__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
 
       <!-- ==================== ABOUT SECTION ==================== -->
       <section
@@ -1154,102 +998,9 @@
     </footer>
 
     <!-- ==================== UI LOGIC ==================== -->
+    <script src="js/hero.js" defer></script>
     <script>
       (function () {
-        const matrixStatusText = document.getElementById("matrixStatusText");
-
-        let isDevMode = false;
-
-        // Dev Mode Toggle (< 05 Dev Mode />)
-        const devModeToggle = document.getElementById("devModeToggle");
-        const devDot = document.getElementById("devDot");
-        const devModeLabel = document.getElementById("devModeLabel");
-        const heroSpotlight = document.getElementById("heroSpotlight");
-        const headlineMiddle = document.getElementById("headlineMiddle");
-        const statusIndicator = document.getElementById("statusIndicator");
-
-        if (devModeToggle) {
-          devModeToggle.addEventListener("click", () => {
-            isDevMode = !isDevMode;
-            devModeToggle.setAttribute("aria-pressed", String(isDevMode));
-            document.body.classList.toggle("dev-mode-active", isDevMode);
-
-            if (isDevMode) {
-              devModeToggle.classList.add(
-                "border-emerald-400/60",
-                "bg-emerald-500/10",
-                "text-emerald-300",
-              );
-              if (devDot) {
-                devDot.classList.remove("bg-neutral-400");
-                devDot.classList.add(
-                  "bg-emerald-400",
-                  "shadow-[0_0_8px_#10b981]",
-                );
-              }
-              if (devModeLabel) devModeLabel.textContent = "05 Dev Mode: ON";
-              if (heroSpotlight) {
-                heroSpotlight.classList.remove("bg-white/[0.03]");
-                heroSpotlight.classList.add("bg-emerald-500/[0.08]");
-              }
-              if (headlineMiddle) {
-                headlineMiddle.classList.remove("text-neutral-500");
-                headlineMiddle.classList.add("text-emerald-400");
-              }
-              if (statusIndicator) {
-                statusIndicator.classList.remove("bg-white/70");
-                statusIndicator.classList.add("bg-emerald-400");
-              }
-              if (matrixStatusText)
-                matrixStatusText.textContent = "DEV_MODE // ACTIVE";
-            } else {
-              devModeToggle.classList.remove(
-                "border-emerald-400/60",
-                "bg-emerald-500/10",
-                "text-emerald-300",
-              );
-              if (devDot) {
-                devDot.classList.add("bg-neutral-400");
-                devDot.classList.remove(
-                  "bg-emerald-400",
-                  "shadow-[0_0_8px_#10b981]",
-                );
-              }
-              if (devModeLabel) devModeLabel.textContent = "05 Dev Mode";
-              if (heroSpotlight) {
-                heroSpotlight.classList.add("bg-white/[0.03]");
-                heroSpotlight.classList.remove("bg-emerald-500/[0.08]");
-              }
-              if (headlineMiddle) {
-                headlineMiddle.classList.add("text-neutral-500");
-                headlineMiddle.classList.remove("text-emerald-400");
-              }
-              if (statusIndicator) {
-                statusIndicator.classList.add("bg-white/70");
-                statusIndicator.classList.remove("bg-emerald-400");
-              }
-              if (matrixStatusText)
-                matrixStatusText.textContent = "STRUCTURAL_VISION // ACTIVE";
-            }
-          });
-        }
-
-        // Mobile Navigation Menu Toggle
-        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-        const mobileMenu = document.getElementById("mobileMenu");
-        if (mobileMenuBtn && mobileMenu) {
-          mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-          });
-
-          // Close mobile menu when clicking a link
-          mobileMenu.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-              mobileMenu.classList.add("hidden");
-            });
-          });
-        }
-
         // Project Filtering Logic
         const filterButtons = document.querySelectorAll(".filter-btn");
         const projectCards = document.querySelectorAll(".project-card");
