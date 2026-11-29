@@ -297,4 +297,95 @@
       }
     });
   }
+
+  // 9. Tactile Architectural Click Sounds (Web Audio API — Zero Dependencies)
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  const getAudioContext = () => {
+    if (!AudioCtx) return null;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  };
+
+  const playClickSound = (type = "click") => {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    if (type === "toggle-on" || type === "toggle-off") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+
+      const startFreq = type === "toggle-on" ? 480 : 660;
+      const endFreq = type === "toggle-on" ? 720 : 420;
+
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.055);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.075, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
+      return;
+    }
+
+    // Crisp mechanical UI click
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type === "cta" ? "triangle" : "sine";
+    const fStart = type === "cta" ? 680 : 920;
+    const fEnd = type === "cta" ? 190 : 260;
+    const dur = type === "cta" ? 0.055 : 0.036;
+
+    osc.frequency.setValueAtTime(fStart, now);
+    osc.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(type === "cta" ? 0.09 : 0.065, now + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  };
+
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest(
+      'a, button, [role="button"], .section-rail__dot, .filter-btn'
+    );
+    if (!target) return;
+
+    if (target.id === "devModeToggle") {
+      playClickSound(
+        document.body.classList.contains("dev-mode-active")
+          ? "toggle-on"
+          : "toggle-off"
+      );
+      return;
+    }
+
+    if (
+      target.classList.contains("btn-primary-pill") ||
+      target.id === "watchIntroBtn"
+    ) {
+      playClickSound("cta");
+      return;
+    }
+
+    playClickSound("click");
+  });
 })();
