@@ -1,111 +1,42 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YOUSSEF — Civil Engineer & Full-Stack Developer</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <title>Portfolio Design</title>
+    <meta
+      name="description"
+      content="Minimalist dark portfolio layout prototype."
+    />
+
+    <!-- Branded SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24' fill='none'%3E%3Crect width='28' height='24' rx='4' fill='%23000000'/%3E%3Cpath d='M14 4L24 20H4L14 4Z' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+
+    <!-- Approved Fonts: Geist & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/hero.css" />
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              mono: ["JetBrains Mono", "monospace"],
-            },
-            colors: {
-              obsidian: "#0a0a0a",
-              surface: "#111111",
-              surfaceLight: "#181818",
-            },
-          },
-        },
-      };
-    </script>
-    <style>
-      /* Custom architectural grid background & subtle visual polish */
-      body {
-        background-color: #0a0a0a;
-        color: #ffffff;
-        overflow-x: hidden;
-      }
-
-      .architectural-grid {
-        background-size: 64px 64px;
-        background-image:
-          linear-gradient(
-            to right,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-          ),
-          linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-          );
-      }
-
-      /* Seamless edge fade so the image blends cleanly into the obsidian background */
-      .canvas-mask {
-        -webkit-mask-image: radial-gradient(
-          ellipse 68% 68% at 50% 50%,
-          #000 58%,
-          transparent 100%
-        );
-        mask-image: radial-gradient(
-          ellipse 68% 68% at 50% 50%,
-          #000 58%,
-          transparent 100%
-        );
-      }
-
-      /* Dev Mode glow effects */
-      body.dev-mode-active .dev-accent-border {
-        border-color: rgba(16, 185, 129, 0.4) !important;
-      }
-      body.dev-mode-active .dev-accent-text {
-        color: #10b981 !important;
-      }
-
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #0a0a0a;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #262626;
-        border-radius: 9999px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #404040;
-      }
-    </style>
+    <link rel="stylesheet" href="css/portfolio.css" />
   </head>
-  <body
-    class="bg-[#0a0a0a] text-white font-sans antialiased selection:bg-white selection:text-black architectural-grid"
-  >
-    <!-- ==================== NAVIGATION HEADER ==================== -->
-    <header class="site-header">
-      <div class="site-header__inner">
-        <!-- Brand Logo (Geometric Triangle + YOUSSEF) -->
-        <a href="#home" class="brand-logo" aria-label="Youssef Home">
+  <body>
+    <a href="#main-content" class="skip-link button-sm">Skip to content</a>
+
+    <!-- ==================== FLOATING NAVIGATION ==================== -->
+    <div class="nav-wrapper">
+      <header class="floating-nav" role="banner">
+        <a href="#home" class="brand-link" aria-label="Brand home">
           <svg
-            class="brand-logo__mark"
+            width="22"
+            height="20"
             viewBox="0 0 28 24"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
             <path
@@ -122,941 +53,492 @@
               opacity="0.7"
             />
           </svg>
-          <span class="brand-logo__text">YOUSSEF</span>
+          <span class="title-4">Studio</span>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="site-nav" aria-label="Primary Navigation">
-          <a href="#home" class="site-nav__link is-active">Home</a>
-          <a href="#about" class="site-nav__link">About</a>
-          <a href="#projects" class="site-nav__link">Projects</a>
-          <a href="#skills" class="site-nav__link">Skills</a>
-          <a href="#contact" class="site-nav__link">Contact</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link title-5 is-active">Home</a>
+          <a href="#benefits" class="nav-link title-5">Benefits</a>
+          <a href="#projects" class="nav-link title-5">Work</a>
+          <a href="#process" class="nav-link title-5">Process</a>
+          <a href="#faq" class="nav-link title-5">FAQ</a>
         </nav>
 
-        <!-- Right Controls: < Dev Mode /> Pill + Mobile Menu Button -->
-        <div class="header-controls">
-          <button
-            id="devModeToggle"
-            type="button"
-            class="dev-toggle"
-            aria-pressed="false"
-          >
-            <span class="dev-toggle__dot" aria-hidden="true"></span>
-            <span class="dev-toggle__bracket" aria-hidden="true">&lt;</span>
-            <span id="devModeLabel">Dev Mode</span>
-            <span class="dev-toggle__bracket" aria-hidden="true">/&gt;</span>
-          </button>
+        <a href="#contact" class="btn-primary button-sm nav-cta">
+          Get in touch
+        </a>
 
-          <button
-            id="mobileMenuBtn"
-            type="button"
-            class="mobile-menu-btn"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-          >
-            <svg
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
+        <button
+          id="menuToggle"
+          type="button"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobilePanel"
+        >
+          <span class="menu-toggle__lines" aria-hidden="true">
+            <span class="menu-toggle__line menu-toggle__line--top"></span>
+            <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+          </span>
+        </button>
+      </header>
+    </div>
 
-      <!-- Mobile Dropdown Navigation -->
-      <nav id="mobileMenu" class="mobile-drawer" aria-label="Mobile Navigation">
-        <a href="#home" class="mobile-drawer__link is-active">Home</a>
-        <a href="#about" class="mobile-drawer__link">About</a>
-        <a href="#projects" class="mobile-drawer__link">Projects</a>
-        <a href="#skills" class="mobile-drawer__link">Skills</a>
-        <a href="#contact" class="mobile-drawer__link">Contact</a>
+    <!-- Full Height Mobile Navigation Panel -->
+    <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
+      <nav class="mobile-panel__nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-panel__link heading-3">Home</a>
+        <a href="#benefits" class="mobile-panel__link heading-3">Benefits</a>
+        <a href="#projects" class="mobile-panel__link heading-3">Work</a>
+        <a href="#process" class="mobile-panel__link heading-3">Process</a>
+        <a href="#contact" class="mobile-panel__link heading-3">Get in touch</a>
       </nav>
-    </header>
-
-    <!-- Minimal Vertical Section Indicator -->
-    <nav class="section-rail" aria-label="Section Indicator">
-      <a href="#home" class="section-rail__dot is-active" data-section="home" aria-label="Home section">
-        <span class="section-rail__label">00 // Home</span>
-      </a>
-      <a href="#about" class="section-rail__dot" data-section="about" aria-label="About section">
-        <span class="section-rail__label">01 // About</span>
-      </a>
-      <a href="#projects" class="section-rail__dot" data-section="projects" aria-label="Projects section">
-        <span class="section-rail__label">02 // Projects</span>
-      </a>
-      <a href="#skills" class="section-rail__dot" data-section="skills" aria-label="Skills section">
-        <span class="section-rail__label">03 // Skills</span>
-      </a>
-      <a href="#contact" class="section-rail__dot" data-section="contact" aria-label="Contact section">
-        <span class="section-rail__label">04 // Contact</span>
-      </a>
-    </nav>
+    </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main>
-      <!-- ==================== HERO SECTION ==================== -->
-      <section id="home" class="hero-section">
-        <!-- Subtle CSS Architectural Grid & Mouse-Following Spotlight -->
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-spotlight" aria-hidden="true"></div>
+    <main id="main-content">
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <div class="hero__badge caption-4">
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74Zm-38.79,65.24L98.89,155.45l17.37-34.74,34.74-17.37Z" />
+                </svg>
+                <span>Role &amp; specialty label</span>
+              </div>
 
-        <!-- Subtle Technical Coordinates -->
-        <div class="hero-telemetry hero-telemetry--top-left" aria-hidden="true">
-          SYS // ARCH-01 &middot; GRID 64PX
-        </div>
-        <div class="hero-telemetry hero-telemetry--dev-coords" aria-hidden="true">
-          ELEV +42.80M &middot; SPAN 18.4M &middot; DEV_OVERLAY ACTIVE
-        </div>
+              <h1 class="heading-1 hero__heading">
+                Primary headline<br />for the portfolio
+              </h1>
 
-        <!-- RIGHT SIDE: Architectural Concrete Building + Blueprint Wireframes + Code -->
-        <div class="hero-visual-stage" aria-hidden="true">
-          <!-- Layer 1: Architectural Blueprint Wireframes & Geometric Circle -->
-          <div id="heroParallaxBlueprint" class="hero-parallax-layer">
-            <svg
-              class="hero-blueprint-svg"
-              viewBox="0 0 900 700"
-              preserveAspectRatio="xMidYMid slice"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <!-- Large Geometric Compass Circle -->
-              <circle cx="430" cy="310" r="215" class="blueprint-stroke-secondary" stroke-width="0.9" />
-              <circle cx="430" cy="310" r="219" class="blueprint-stroke-faint" stroke-width="0.6" stroke-dasharray="3 6" />
-
-              <!-- Construction Grid & Axis Extension Lines -->
-              <line x1="80" y1="188" x2="860" y2="188" class="blueprint-stroke-faint" stroke-width="0.8" />
-              <line x1="255" y1="30" x2="255" y2="660" class="blueprint-stroke-faint" stroke-width="0.8" />
-              <line x1="430" y1="20" x2="430" y2="660" class="blueprint-stroke-faint" stroke-width="0.8" />
-              <line x1="650" y1="40" x2="650" y2="620" class="blueprint-stroke-faint" stroke-width="0.8" />
-
-              <!-- Architectural Wireframe Tower Rising Behind Concrete Structure -->
-              <g class="blueprint-stroke-primary" stroke-width="0.9">
-                <!-- Outer Structural Frame (Perspective) -->
-                <polygon points="315,215 445,148 595,218 465,292" />
-                <polygon points="315,270 445,203 595,273 465,347" class="blueprint-stroke-secondary" />
-                <polygon points="315,325 445,258 595,328 465,402" class="blueprint-stroke-secondary" />
-                <polygon points="315,380 445,313 595,383 465,457" class="blueprint-stroke-secondary" />
-                <polygon points="315,435 445,368 595,438 465,512" class="blueprint-stroke-faint" />
-
-                <!-- Vertical Structural Columns -->
-                <line x1="315" y1="215" x2="315" y2="520" />
-                <line x1="445" y1="148" x2="445" y2="480" />
-                <line x1="595" y1="218" x2="595" y2="490" />
-                <line x1="465" y1="292" x2="465" y2="540" />
-
-                <!-- Intermediate Mullions & Cross-Bracing -->
-                <line x1="380" y1="181" x2="380" y2="510" class="blueprint-stroke-secondary" />
-                <line x1="520" y1="183" x2="520" y2="500" class="blueprint-stroke-secondary" />
-                <line x1="315" y1="215" x2="465" y2="347" class="blueprint-stroke-faint" />
-                <line x1="465" y1="292" x2="315" y2="380" class="blueprint-stroke-faint" />
-              </g>
-
-              <!-- Registration Crosshairs (+) -->
-              <g stroke="rgba(255,255,255,0.45)" stroke-width="1">
-                <line x1="250" y1="188" x2="260" y2="188" />
-                <line x1="255" y1="183" x2="255" y2="193" />
-                <line x1="425" y1="95" x2="435" y2="95" />
-                <line x1="430" y1="90" x2="430" y2="100" />
-                <line x1="645" y1="188" x2="655" y2="188" />
-                <line x1="650" y1="183" x2="650" y2="193" />
-              </g>
-
-              <!-- Subtle Blueprint Dimension Labels -->
-              <text
-                x="452"
-                y="142"
-                fill="rgba(255,255,255,0.34)"
-                font-family="JetBrains Mono, monospace"
-                font-size="9"
-                letter-spacing="2"
-              >
-                +42.80m
-              </text>
-              <text
-                x="264"
-                y="182"
-                fill="rgba(255,255,255,0.28)"
-                font-family="JetBrains Mono, monospace"
-                font-size="8"
-                letter-spacing="1.8"
-              >
-                AXIS // A-04
-              </text>
-            </svg>
-          </div>
-
-          <!-- Layer 2: Monochrome Concrete Architectural Structure -->
-          <div id="heroParallaxBuilding" class="hero-parallax-layer">
-            <div class="hero-building-wrap">
-              <img
-                src="assets/hero-architecture.jpg"
-                alt=""
-                class="hero-building-img"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-          </div>
-
-          <!-- Layer 3: Floating Code Snippet -->
-          <div id="heroParallaxCode" class="hero-parallax-layer">
-            <div class="hero-code-card">
-              <div><span class="hero-code-card__kw">const</span> <span class="hero-code-card__fn">build</span> = () =&gt; {</div>
-              <div>&nbsp;&nbsp;<span class="hero-code-card__fn">create</span>();</div>
-              <div>&nbsp;&nbsp;<span class="hero-code-card__fn">innovate</span>();</div>
-              <div>};</div>
-              <div class="hero-code-card__meta">STRUCTURAL_CORE // READY</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LEFT SIDE: Typography, Description & CTAs -->
-        <div class="hero-container">
-          <div class="hero-content">
-            <div class="hero-eyebrow">
-              <span class="hero-eyebrow__text">Civil Engineer &amp; Full-Stack Developer</span>
-              <span class="hero-eyebrow__line" aria-hidden="true"></span>
-            </div>
-
-            <h1 class="hero-headline">
-              <span class="hero-headline__line">
-                <span class="hero-headline__word">Build.</span>
-              </span>
-              <span class="hero-headline__line">
-                <span class="hero-headline__word hero-headline__word--muted">Engineer.</span>
-              </span>
-              <span class="hero-headline__line">
-                <span class="hero-headline__word">Innovate.</span>
-              </span>
-            </h1>
-
-            <div class="hero-desc">
-              <div class="hero-desc__bar" aria-hidden="true"></div>
-              <p class="hero-desc__text">
-                Bridging the gap between physical structures and digital solutions.
+              <p class="body-3 hero__subhead">
+                Short supporting sentence describing what you build and who it helps in plain, direct language.
               </p>
-            </div>
 
-            <div class="hero-actions">
-              <a href="#projects" class="btn-primary-pill">
-                <span>Explore My Work</span>
-                <span class="btn-primary-pill__arrow" aria-hidden="true">&rarr;</span>
-              </a>
-
-              <button id="watchIntroBtn" type="button" class="btn-secondary-intro">
-                <span class="btn-secondary-intro__circle" aria-hidden="true">
-                  <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
-                    <path d="M1.5 1.5L8.5 6L1.5 10.5V1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              <div class="hero__actions">
+                <a href="#contact" class="btn-primary button-md">
+                  <span>Primary action</span>
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
                   </svg>
-                </span>
-                <span>Watch Intro</span>
-              </button>
+                </a>
+
+                <div class="hero__proof caption-2">
+                  <span>27 completed client projects</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__visual-card">
+              <div class="hero__visual-placeholder" aria-label="Hero visual placeholder">
+                <svg width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a12,12,0,1,1-12-12A12,12,0,0,1,176,88Zm32,96H48l48-64,32,40,24-28Z" />
+                </svg>
+                <span class="caption-4">Visual frame 4:3</span>
+              </div>
+              <div class="hero__visual-caption caption-5">
+                <span>FRAME 01</span>
+                <span>PLACEHOLDER</span>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Animated Wireframe Terrain Mesh -->
-        <canvas id="heroTerrainCanvas" class="hero-terrain-canvas" aria-hidden="true"></canvas>
+      <!-- 2. BENEFITS SECTION -->
+      <section id="benefits" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker caption-4">01 // Section</span>
+            <h2 class="heading-2">Three core strengths go here</h2>
+            <p class="body-3 section-subtitle">
+              Brief section introduction explaining the main value of working with you.
+            </p>
+          </div>
 
-        <!-- Bottom-Left Engineering Tagline -->
-        <div class="hero-footer-tag">
-          <span class="hero-footer-tag__line" aria-hidden="true"></span>
-          <span class="hero-footer-tag__text">Engineering a Better Tomorrow</span>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card__icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M235.31,79.31,176.69,20.69a16,16,0,0,0-22.63,0L20.69,154.06a16,16,0,0,0,0,22.63l58.62,58.62a16,16,0,0,0,22.63,0L235.31,101.94A16,16,0,0,0,235.31,79.31ZM90.63,224,32,165.37,60.69,136.69l29.65,29.65a8,8,0,0,0,11.32-11.32L72,125.37,96,101.37l29.66,29.66a8,8,0,0,0,11.31-11.32L107.31,90.06,131.37,66,161,95.66a8,8,0,0,0,11.32-11.32L142.69,54.69,165.37,32,224,90.63Z" />
+                </svg>
+              </div>
+              <h3 class="title-2">First outcome title</h3>
+              <p class="card__desc body-6">
+                Sample description showing how this capability saves time or improves quality for a client.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card__icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z" />
+                </svg>
+              </div>
+              <h3 class="title-2">Second outcome title</h3>
+              <p class="card__desc body-6">
+                Sample description outlining the technical execution and measurable result delivered.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card__icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                  <path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z" />
+                </svg>
+              </div>
+              <h3 class="title-2">Third outcome title</h3>
+              <p class="card__desc body-6">
+                Sample description highlighting clear communication, ownership, and reliable delivery.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Minimal Architectural Intro Modal -->
-      <div
-        id="introModal"
-        class="intro-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="introModalTitle"
-        aria-hidden="true"
-      >
-        <div class="intro-modal__panel">
-          <button
-            id="closeIntroModal"
-            type="button"
-            class="intro-modal__close"
-            aria-label="Close intro dialog"
-          >
-            &times;
-          </button>
-          <div class="intro-modal__eyebrow">00 // DISCIPLINE BRIEF</div>
-          <h2 id="introModalTitle" class="intro-modal__title">
-            Physical Precision. Digital Architecture.
-          </h2>
-          <p class="intro-modal__copy">
-            I design load-bearing reinforced concrete systems and build the full-stack software,
-            structural calculators, and BIM-integrated web tools that power modern engineering teams.
+      <!-- 3. MANDATORY TAGLINE REVEAL SECTION -->
+      <section id="philosophy" class="section tagline-section">
+        <div class="container">
+          <p id="taglineReveal" class="heading-2 tagline-reveal">
+            A bold two line statement goes here to anchor the rhythm of the page as each word illuminates on scroll.
           </p>
-          <div class="intro-modal__specs">
-            <div>
-              <div class="intro-modal__spec-label">Structural</div>
-              <div class="intro-modal__spec-value">FEA &middot; Reinforced Concrete</div>
-            </div>
-            <div>
-              <div class="intro-modal__spec-label">Software</div>
-              <div class="intro-modal__spec-value">Full-Stack &middot; WebGL / APIs</div>
-            </div>
-            <div>
-              <div class="intro-modal__spec-label">Approach</div>
-              <div class="intro-modal__spec-value">First-Principles &middot; Zero Bloat</div>
-            </div>
-          </div>
-          <a id="introModalCta" href="#about" class="btn-primary-pill">
-            <span>Continue to Overview</span>
-            <span class="btn-primary-pill__arrow" aria-hidden="true">&rarr;</span>
-          </a>
         </div>
-      </div>
+      </section>
 
-      <!-- ==================== ABOUT SECTION ==================== -->
-      <section
-        id="about"
-        class="py-24 sm:py-32 border-t border-white/[0.06] relative"
-      >
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <div class="flex items-center gap-4 mb-4">
-            <span class="text-xs font-mono text-neutral-500">01 //</span>
-            <span
-              class="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase"
-              >ABOUT &amp; PHILOSOPHY</span
-            >
+      <!-- 4. SELECTED WORK / PROJECTS -->
+      <section id="projects" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker caption-4">02 // Section</span>
+            <h2 class="heading-2">Selected project cards</h2>
+            <p class="body-3 section-subtitle">
+              Interactive filter bar and three column card grid for showcasing featured work.
+            </p>
           </div>
-          <h2
-            class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-12 max-w-2xl"
-          >
-            Structural precision meets scalable software architecture.
-          </h2>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div
-              class="lg:col-span-7 space-y-6 text-neutral-400 text-sm sm:text-base leading-relaxed"
-            >
-              <p>
-                I am <strong class="text-white font-semibold">Youssef</strong>,
-                a Civil Engineer and Full-Stack Developer focused on uniting
-                physical infrastructure engineering with modern computational
-                tools. Whether analyzing load-bearing reinforced concrete
-                systems or architecting distributed web applications, my
-                approach relies on rigor, clarity, and resilience.
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn button-sm is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn button-sm" data-filter="category-a">Category A</button>
+            <button type="button" class="filter-btn button-sm" data-filter="category-b">Category B</button>
+          </div>
+
+          <div class="grid-3">
+            <article class="card project-card" data-category="category-a category-b">
+              <div class="project-card__meta caption-4">
+                <span>2025</span>
+                <span>TYPE A + B</span>
+              </div>
+              <h3 class="title-2">Sample project one</h3>
+              <p class="card__desc body-6">
+                Short summary of the project challenge, the approach taken, and one concrete outcome metric.
               </p>
-              <p>
-                By automating structural calculations, building BIM-integrated
-                web dashboards, and developing responsive full-stack platforms,
-                I help engineering teams and businesses transform complex raw
-                data into actionable, high-performance systems.
+              <div class="project-card__tags caption-5">
+                <span class="tag-chip">Tag one</span>
+                <span class="tag-chip">Tag two</span>
+                <span class="tag-chip">Tag three</span>
+              </div>
+            </article>
+
+            <article class="card project-card" data-category="category-a">
+              <div class="project-card__meta caption-4">
+                <span>2024</span>
+                <span>TYPE A</span>
+              </div>
+              <h3 class="title-2">Sample project two</h3>
+              <p class="card__desc body-6">
+                Short summary of the second project card showing balanced card height and spacing rhythm.
               </p>
-
-              <!-- Metrics Grid -->
-              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-                <div>
-                  <div class="text-2xl sm:text-3xl font-bold text-white">
-                    25+
-                  </div>
-                  <div class="text-xs text-neutral-500 mt-1 font-mono">
-                    STRUCTURAL &amp; WEB BUILDS
-                  </div>
-                </div>
-                <div>
-                  <div class="text-2xl sm:text-3xl font-bold text-white">
-                    99.9%
-                  </div>
-                  <div class="text-xs text-neutral-500 mt-1 font-mono">
-                    CALCULATION ACCURACY
-                  </div>
-                </div>
-                <div>
-                  <div class="text-2xl sm:text-3xl font-bold text-white">
-                    2x
-                  </div>
-                  <div class="text-xs text-neutral-500 mt-1 font-mono">
-                    DISCIPLINE SYNERGY
-                  </div>
-                </div>
+              <div class="project-card__tags caption-5">
+                <span class="tag-chip">Tag one</span>
+                <span class="tag-chip">Tag two</span>
+                <span class="tag-chip">Tag three</span>
               </div>
-            </div>
+            </article>
 
-            <!-- Dual Discipline Card -->
-            <div class="lg:col-span-5 grid grid-cols-1 gap-4">
-              <div
-                class="p-6 rounded-xl bg-[#111111] border border-white/10 dev-accent-border transition-colors"
-              >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="text-xs font-mono text-neutral-400 dev-accent-text"
-                    >DISCIPLINE_A // CIVIL</span
-                  >
-                  <span class="text-xs font-mono text-neutral-600"
-                    >[CAD / FEA]</span
-                  >
-                </div>
-                <h3 class="text-lg font-semibold text-white mb-2">
-                  Structural &amp; Infrastructure Engineering
-                </h3>
-                <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                  Finite element modeling, reinforced concrete &amp; steel
-                  design, geotechnical assessment, and Eurocode / ACI compliance
-                  workflows.
-                </p>
+            <article class="card project-card" data-category="category-b">
+              <div class="project-card__meta caption-4">
+                <span>2024</span>
+                <span>TYPE B</span>
               </div>
+              <h3 class="title-2">Sample project three</h3>
+              <p class="card__desc body-6">
+                Short summary of the third project card demonstrating the monospace tag chips below.
+              </p>
+              <div class="project-card__tags caption-5">
+                <span class="tag-chip">Tag one</span>
+                <span class="tag-chip">Tag two</span>
+                <span class="tag-chip">Tag three</span>
+              </div>
+            </article>
+          </div>
 
-              <div
-                class="p-6 rounded-xl bg-[#111111] border border-white/10 dev-accent-border transition-colors"
-              >
-                <div class="flex items-center justify-between mb-3">
-                  <span
-                    class="text-xs font-mono text-neutral-400 dev-accent-text"
-                    >DISCIPLINE_B // FULL-STACK</span
-                  >
-                  <span class="text-xs font-mono text-neutral-600"
-                    >[TS / PYTHON]</span
-                  >
-                </div>
-                <h3 class="text-lg font-semibold text-white mb-2">
-                  Full-Stack Systems &amp; Engineering Tools
-                </h3>
-                <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                  End-to-end web platforms, parametric 3D visualization engines,
-                  REST/GraphQL APIs, and automated structural design
-                  calculators.
-                </p>
-              </div>
-            </div>
+          <div id="projectsEmpty" class="empty-state body-3">
+            No items match this filter. Select All to view every card.
           </div>
         </div>
       </section>
 
-      <!-- ==================== PROJECTS SECTION ==================== -->
-      <section
-        id="projects"
-        class="py-24 sm:py-32 border-t border-white/[0.06]"
-      >
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14"
-          >
-            <div>
-              <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-mono text-neutral-500">02 //</span>
-                <span
-                  class="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase"
-                  >SELECTED WORKS</span
-                >
-              </div>
-              <h2
-                class="text-3xl sm:text-4xl font-bold tracking-tight text-white"
-              >
-                Engineered Projects
-              </h2>
-            </div>
-
-            <!-- Category Filter Pills -->
-            <div class="flex flex-wrap gap-2">
-              <button
-                data-filter="all"
-                class="filter-btn active px-4 py-2 rounded-full text-xs font-mono border border-white bg-white text-black transition-all cursor-pointer"
-              >
-                All
-              </button>
-              <button
-                data-filter="civil"
-                class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition-all cursor-pointer"
-              >
-                Civil &amp; BIM
-              </button>
-              <button
-                data-filter="dev"
-                class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition-all cursor-pointer"
-              >
-                Full-Stack Dev
-              </button>
-            </div>
+      <!-- 5. HOW IT WORKS -->
+      <section id="process" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker caption-4">03 // Section</span>
+            <h2 class="heading-2">Three step workflow</h2>
           </div>
 
-          <!-- Projects Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Project 1 -->
-            <article
-              data-category="civil dev"
-              class="project-card group rounded-xl bg-[#111111] border border-white/10 hover:border-white/30 p-6 flex flex-col justify-between transition-all duration-300"
-            >
-              <div>
-                <div
-                  class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-6"
-                >
-                  <span>PRJ_01 // HYBRID</span>
-                  <span class="px-2.5 py-1 rounded bg-white/5 text-neutral-300"
-                    >BIM + WebGL</span
-                  >
-                </div>
-                <h3
-                  class="text-xl font-bold text-white mb-3 group-hover:text-neutral-200"
-                >
-                  StructuraCloud 3D Solver
-                </h3>
-                <p class="text-sm text-neutral-400 leading-relaxed mb-6">
-                  Browser-based 3D truss and frame finite-element analyzer with
-                  real-time bending moment diagrams, shear force plots, and
-                  automated PDF calculation reports.
-                </p>
-              </div>
-              <div>
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >TypeScript</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >Three.js</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >Python FastAPI</span
-                  >
-                </div>
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-2 text-xs font-medium text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>Request Case Study</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 01</span>
+              <h3 class="title-2">Discovery call</h3>
+              <p class="card__desc body-6">
+                Brief placeholder copy explaining the initial kickoff conversation and scope alignment.
+              </p>
             </article>
 
-            <!-- Project 2 -->
-            <article
-              data-category="civil"
-              class="project-card group rounded-xl bg-[#111111] border border-white/10 hover:border-white/30 p-6 flex flex-col justify-between transition-all duration-300"
-            >
-              <div>
-                <div
-                  class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-6"
-                >
-                  <span>PRJ_02 // CIVIL</span>
-                  <span class="px-2.5 py-1 rounded bg-white/5 text-neutral-300"
-                    >Infrastructure</span
-                  >
-                </div>
-                <h3
-                  class="text-xl font-bold text-white mb-3 group-hover:text-neutral-200"
-                >
-                  Seismic High-Rise Core Optimization
-                </h3>
-                <p class="text-sm text-neutral-400 leading-relaxed mb-6">
-                  Parametric lateral load and seismic response optimization for
-                  a 24-story reinforced concrete commercial tower, reducing
-                  rebar tonnage by 14%.
-                </p>
-              </div>
-              <div>
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >ETABS</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >AutoCAD</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >Eurocode 8</span
-                  >
-                </div>
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-2 text-xs font-medium text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>View Structural Specs</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
+            <article class="card">
+              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 02</span>
+              <h3 class="title-2">Design &amp; build</h3>
+              <p class="card__desc body-6">
+                Brief placeholder copy explaining weekly progress checkpoints and iterative reviews.
+              </p>
             </article>
 
-            <!-- Project 3 -->
-            <article
-              data-category="dev"
-              class="project-card group rounded-xl bg-[#111111] border border-white/10 hover:border-white/30 p-6 flex flex-col justify-between transition-all duration-300"
-            >
-              <div>
-                <div
-                  class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-6"
-                >
-                  <span>PRJ_03 // FULL-STACK</span>
-                  <span class="px-2.5 py-1 rounded bg-white/5 text-neutral-300"
-                    >SaaS Platform</span
-                  >
-                </div>
-                <h3
-                  class="text-xl font-bold text-white mb-3 group-hover:text-neutral-200"
-                >
-                  SitePulse Construction ERP
-                </h3>
-                <p class="text-sm text-neutral-400 leading-relaxed mb-6">
-                  Real-time construction site telemetry, material procurement
-                  tracking, and Gantt milestone platform serving
-                  multi-contractor engineering teams.
-                </p>
-              </div>
-              <div>
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >React / Next.js</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >Node.js</span
-                  >
-                  <span
-                    class="text-[11px] font-mono px-2.5 py-1 rounded bg-black border border-white/10 text-neutral-400"
-                    >PostgreSQL</span
-                  >
-                </div>
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-2 text-xs font-medium text-white group-hover:translate-x-1 transition-transform"
-                >
-                  <span>Explore Architecture</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
+            <article class="card">
+              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 03</span>
+              <h3 class="title-2">Launch &amp; handoff</h3>
+              <p class="card__desc body-6">
+                Brief placeholder copy explaining final delivery, documentation, and post launch support.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SKILLS SECTION ==================== -->
-      <section id="skills" class="py-24 sm:py-32 border-t border-white/[0.06]">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <div class="flex items-center gap-4 mb-4">
-            <span class="text-xs font-mono text-neutral-500">03 //</span>
-            <span
-              class="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase"
-              >TECHNICAL MATRIX</span
-            >
+      <!-- 6. PROOF -->
+      <section id="proof" class="section proof-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker caption-4">04 // Section</span>
+            <h2 class="heading-2">Key metrics &amp; testimonials</h2>
           </div>
-          <h2
-            class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-12"
-          >
-            Core Capabilities &amp; Stack
-          </h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Civil Engineering Stack -->
-            <div class="p-8 rounded-xl bg-[#111111] border border-white/10">
-              <h3
-                class="text-sm font-mono tracking-widest text-neutral-300 uppercase mb-6 flex items-center justify-between"
-              >
-                <span>01. Civil &amp; Structural Engineering</span>
-                <span class="text-neutral-600">CAD / BIM / FEA</span>
-              </h3>
-              <div class="space-y-4">
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >Structural Analysis (ETABS, SAP2000, Robot)</span
-                    >
-                    <span class="font-mono text-neutral-500">95%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 95%"
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >BIM &amp; Drafting (Revit, AutoCAD, Civil 3D)</span
-                    >
-                    <span class="font-mono text-neutral-500">92%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 92%"
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >Reinforced Concrete &amp; Steel Design</span
-                    >
-                    <span class="font-mono text-neutral-500">94%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 94%"
-                    ></div>
-                  </div>
-                </div>
-              </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="heading-2 stat-value">27</div>
+              <p class="card__desc body-5">Sample metric label one</p>
+            </div>
+            <div class="card">
+              <div class="heading-2 stat-value">99.4%</div>
+              <p class="card__desc body-5">Sample metric label two</p>
+            </div>
+            <div class="card">
+              <div class="heading-2 stat-value">14.2ms</div>
+              <p class="card__desc body-5">Sample metric label three</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: var(--space-400);">
+            <article class="card">
+              <p class="body-3" style="margin: 0; color: var(--text-primary);">
+                "Sample client quote showing how a two sentence testimonial sits inside the two column grid."
+              </p>
+              <span class="caption-2" style="color: var(--text-muted);">
+                Dana Al Mansoor, Product Lead
+              </span>
+            </article>
+            <article class="card">
+              <p class="body-3" style="margin: 0; color: var(--text-primary);">
+                "Second sample quote demonstrating consistent card padding, typography, and contrast."
+              </p>
+              <span class="caption-2" style="color: var(--text-muted);">
+                Tariq Haddad, Engineering Director
+              </span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section id="faq" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker caption-4">05 // Section</span>
+            <h2 class="heading-2">Frequently asked questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question one about project scope?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer explaining typical project scope, deliverables, and collaboration format.
+              </p>
             </div>
 
-            <!-- Full-Stack Software Stack -->
-            <div class="p-8 rounded-xl bg-[#111111] border border-white/10">
-              <h3
-                class="text-sm font-mono tracking-widest text-neutral-300 uppercase mb-6 flex items-center justify-between"
-              >
-                <span>02. Full-Stack Software Development</span>
-                <span class="text-neutral-600">WEB / CLOUD / DATA</span>
-              </h3>
-              <div class="space-y-4">
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >Frontend (React, Next.js, TypeScript, Tailwind)</span
-                    >
-                    <span class="font-mono text-neutral-500">94%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 94%"
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >Backend &amp; APIs (Node.js, Python, FastAPI, SQL)</span
-                    >
-                    <span class="font-mono text-neutral-500">90%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 90%"
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1.5">
-                    <span class="text-neutral-300"
-                      >Computational Engineering &amp; WebGL / Canvas</span
-                    >
-                    <span class="font-mono text-neutral-500">89%</span>
-                  </div>
-                  <div
-                    class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"
-                  >
-                    <div
-                      class="h-full bg-white rounded-full"
-                      style="width: 89%"
-                    ></div>
-                  </div>
-                </div>
-              </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question two about timeline?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer describing turnaround times and milestone schedules.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question three about availability?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer outlining current booking windows and timezone overlap.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question four about pricing?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer summarizing fixed milestone pricing and weekly retainer options.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question five about revisions?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer explaining how feedback rounds work during the build.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Sample question six about ownership?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+                </svg>
+              </button>
+              <p class="faq-answer body-6">
+                Sample answer confirming full transfer of source files and deliverables.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CONTACT SECTION ==================== -->
-      <section id="contact" class="py-24 sm:py-32 border-t border-white/[0.06]">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div class="lg:col-span-5">
-              <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-mono text-neutral-500">04 //</span>
-                <span
-                  class="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase"
-                  >INITIATE CONTACT</span
-                >
-              </div>
-              <h2
-                class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6"
-              >
-                Let's build something resilient.
-              </h2>
-              <p class="text-sm text-neutral-400 leading-relaxed mb-8">
-                Available for structural engineering consulting, custom
-                engineering software tools, and full-stack web architecture.
+      <!-- 8. FINAL CTA & CONTACT -->
+      <section id="contact" class="section reveal">
+        <div class="container">
+          <div class="contact-grid">
+            <div>
+              <span class="section-kicker caption-4">06 // Section</span>
+              <h2 class="heading-2">Final call to action</h2>
+              <p class="body-3 section-subtitle">
+                Short closing note inviting visitors to share their project details with zero obligation.
               </p>
-              <div class="space-y-3 text-xs font-mono text-neutral-400">
-                <div>
-                  EMAIL: <span class="text-white">contact@youssef-eng.dev</span>
-                </div>
-                <div>
-                  STATUS:
-                  <span class="text-emerald-400">OPEN FOR COLLABORATION</span>
-                </div>
-              </div>
             </div>
 
-            <div class="lg:col-span-7">
-              <form
-                id="contactForm"
-                class="p-6 sm:p-8 rounded-xl bg-[#111111] border border-white/10 space-y-5"
-              >
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      for="nameInput"
-                      class="block text-xs font-mono text-neutral-400 mb-2"
-                      >NAME</label
-                    >
-                    <input
-                      id="nameInput"
-                      type="text"
-                      required
-                      placeholder="Your Name"
-                      class="w-full px-4 py-3 rounded-lg bg-black border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      for="emailInput"
-                      class="block text-xs font-mono text-neutral-400 mb-2"
-                      >EMAIL</label
-                    >
-                    <input
-                      id="emailInput"
-                      type="email"
-                      required
-                      placeholder="you@domain.com"
-                      class="w-full px-4 py-3 rounded-lg bg-black border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label
-                    for="messageInput"
-                    class="block text-xs font-mono text-neutral-400 mb-2"
-                    >PROJECT BRIEF</label
-                  >
-                  <textarea
-                    id="messageInput"
-                    rows="4"
-                    required
-                    placeholder="Describe your structural or full-stack project..."
-                    class="w-full px-4 py-3 rounded-lg bg-black border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors"
-                  ></textarea>
-                </div>
-                <div class="flex items-center justify-between gap-4">
-                  <button
-                    type="submit"
-                    class="px-6 py-3 rounded-lg bg-white text-black font-semibold text-xs tracking-wider uppercase hover:bg-neutral-200 transition-colors cursor-pointer"
-                  >
-                    Transmit Message
-                  </button>
-                  <span
-                    id="formFeedback"
-                    class="hidden text-xs font-mono text-emerald-400"
-                  >
-                    ✓ Message received. I will respond shortly.
-                  </span>
-                </div>
-              </form>
-            </div>
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-field">
+                <label for="nameInput" class="form-label caption-3">Full name</label>
+                <input
+                  id="nameInput"
+                  type="text"
+                  class="form-input body-6"
+                  placeholder="Dana Al Mansoor"
+                  required
+                />
+                <span id="nameError" class="form-error caption-5" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="emailInput" class="form-label caption-3">Email address</label>
+                <input
+                  id="emailInput"
+                  type="email"
+                  class="form-input body-6"
+                  placeholder="dana@example.com"
+                  required
+                />
+                <span id="emailError" class="form-error caption-5" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="briefInput" class="form-label caption-3">Project brief</label>
+                <textarea
+                  id="briefInput"
+                  rows="4"
+                  class="form-input body-6"
+                  placeholder="Share a short summary of your goals..."
+                  required
+                ></textarea>
+                <span id="briefError" class="form-error caption-5" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn-primary button-md">
+                Primary action
+              </button>
+
+              <div id="formStatus" class="form-status body-6" role="status" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </section>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-white/[0.06] py-8">
-      <div
-        class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500"
-      >
-        <div>
-          &copy; <span id="yearSpan"></span> YOUSSEF — CIVIL ENGINEER &amp;
-          FULL-STACK DEVELOPER.
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span class="caption-5" style="color: var(--text-muted);">
+            &copy; <span id="yearSpan"></span> Studio. All rights reserved.
+          </span>
+
+          <div class="footer-links">
+            <a href="#home" class="footer-link caption-5">Back to top</a>
+            <button type="button" class="footer-link caption-5" data-legal="privacy">Privacy policy</button>
+            <button type="button" class="footer-link caption-5" data-legal="terms">Terms of use</button>
+          </div>
         </div>
-        <div>BUILT WITH PRECISION // ZERO BLOAT</div>
       </div>
     </footer>
 
-    <!-- ==================== UI LOGIC ==================== -->
-    <script src="js/hero.js" defer></script>
-    <script>
-      (function () {
-        // Project Filtering Logic
-        const filterButtons = document.querySelectorAll(".filter-btn");
-        const projectCards = document.querySelectorAll(".project-card");
+    <!-- Legal Modal -->
+    <div
+      id="legalModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-card">
+        <h2 id="legalTitle" class="heading-5"></h2>
+        <p id="legalBody" class="body-6" style="color: var(--text-secondary); margin: 0;"></p>
+        <div>
+          <button id="closeLegal" type="button" class="btn-secondary button-sm">Close</button>
+        </div>
+      </div>
+    </div>
 
-        filterButtons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const filter = btn.getAttribute("data-filter");
-
-            filterButtons.forEach((b) => {
-              b.classList.remove(
-                "active",
-                "border-white",
-                "bg-white",
-                "text-black",
-              );
-              b.classList.add("border-white/15", "text-neutral-400");
-            });
-            btn.classList.add(
-              "active",
-              "border-white",
-              "bg-white",
-              "text-black",
-            );
-            btn.classList.remove("border-white/15", "text-neutral-400");
-
-            projectCards.forEach((card) => {
-              const categories = card.getAttribute("data-category") || "";
-              if (filter === "all" || categories.includes(filter)) {
-                card.style.display = "flex";
-              } else {
-                card.style.display = "none";
-              }
-            });
-          });
-        });
-
-        // Contact Form Submission Feedback
-        const contactForm = document.getElementById("contactForm");
-        const formFeedback = document.getElementById("formFeedback");
-        if (contactForm && formFeedback) {
-          contactForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            formFeedback.classList.remove("hidden");
-            contactForm.reset();
-            setTimeout(() => {
-              formFeedback.classList.add("hidden");
-            }, 4500);
-          });
-        }
-
-        // Footer Year
-        const yearSpan = document.getElementById("yearSpan");
-        if (yearSpan) {
-          yearSpan.textContent = new Date().getFullYear();
-        }
-      })();
-    </script>
+    <script src="js/portfolio.js" defer></script>
   </body>
 </html>
