@@ -427,6 +427,13 @@ textarea {
   border-radius: 8px;
 }
 
+.brand-logo__img {
+  width: 24px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
 .brand-link:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
@@ -983,8 +990,134 @@ textarea {
 /* ==================== FOOTER ==================== */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: var(--space-500) 0;
   background-color: var(--bg-base);
+}
+
+.footer-main {
+  padding: var(--space-500) 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-400);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .footer-main {
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+    gap: var(--space-400);
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-75);
+}
+
+.footer-time-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-300);
+}
+
+@media (min-width: 860px) {
+  .footer-time-wrap {
+    justify-content: flex-start;
+  }
+}
+
+.footer-kicker {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-location {
+  color: var(--text-muted);
+}
+
+.footer-clock-svg {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.footer-status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-100);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+  flex-shrink: 0;
+}
+
+.footer-copy-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease-base),
+    color 300ms var(--ease-base),
+    border-color 300ms var(--ease-base);
+}
+
+.copy-email-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.copy-email-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.footer-email-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 300ms var(--ease-base);
+}
+
+.footer-email-trigger:hover {
+  opacity: 0.78;
+}
+
+.footer-email-trigger:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-200) 0;
 }
 
 .footer-inner {

@@ -327,7 +327,73 @@
     });
   }
 
-  // 10. Footer Year
+  // 10. Footer Live Casablanca Clock & Copy Email
+  const timeEl = document.getElementById("casablancaTime");
+  const clockHour = document.getElementById("clockHour");
+  const clockMinute = document.getElementById("clockMinute");
+  const clockSecond = document.getElementById("clockSecond");
+
+  const updateClock = () => {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Africa/Casablanca",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).formatToParts(now);
+
+    const getPart = (type) => parts.find((p) => p.type === type)?.value || "00";
+    const hStr = getPart("hour");
+    const mStr = getPart("minute");
+    const sStr = getPart("second");
+    const dayPeriod = getPart("dayPeriod").toUpperCase();
+
+    if (timeEl) {
+      timeEl.textContent = `${hStr}:${mStr} ${dayPeriod} GMT+1`;
+    }
+
+    const h = parseInt(hStr, 10) % 12;
+    const m = parseInt(mStr, 10);
+    const s = parseInt(sStr, 10);
+
+    if (clockHour) {
+      clockHour.setAttribute("transform", `rotate(${h * 30 + m * 0.5} 32 32)`);
+    }
+    if (clockMinute) {
+      clockMinute.setAttribute("transform", `rotate(${m * 6 + s * 0.1} 32 32)`);
+    }
+    if (clockSecond) {
+      clockSecond.setAttribute("transform", `rotate(${s * 6} 32 32)`);
+    }
+  };
+
+  if (timeEl || clockHour) {
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyTextBtn = document.getElementById("copyEmailTextBtn");
+  const copyLabel = document.getElementById("copyEmailLabel");
+
+  const handleCopyEmail = () => {
+    const email = copyTextBtn?.getAttribute("data-email") || "dana@example.com";
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email).catch(() => {});
+    }
+    if (copyLabel) {
+      copyLabel.textContent = "Copied";
+      setTimeout(() => {
+        copyLabel.textContent = "Copy email";
+      }, 2000);
+    }
+  };
+
+  if (copyBtn) copyBtn.addEventListener("click", handleCopyEmail);
+  if (copyTextBtn) copyTextBtn.addEventListener("click", handleCopyEmail);
+
+  // 11. Footer Year
   const yearSpan = document.getElementById("yearSpan");
   if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
 })();

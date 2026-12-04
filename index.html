@@ -10,11 +10,7 @@
     />
 
     <!-- Branded SVG Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24' fill='none'%3E%3Crect width='28' height='24' rx='4' fill='%23000000'/%3E%3Cpath d='M14 4L24 20H4L14 4Z' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/svg+xml" href="Cipher.svg" />
 
     <!-- Approved Fonts: Geist & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,27 +28,14 @@
     <div class="nav-wrapper">
       <header class="floating-nav" role="banner">
         <a href="#home" class="brand-link" aria-label="Brand home">
-          <svg
-            width="22"
-            height="20"
-            viewBox="0 0 28 24"
-            fill="none"
+          <img
+            src="Cipher.svg"
+            alt=""
+            width="24"
+            height="28"
+            class="brand-logo__img"
             aria-hidden="true"
-          >
-            <path
-              d="M14 2L26 22H2L14 2Z"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M14 9.5L20.5 22H7.5L14 9.5Z"
-              stroke="currentColor"
-              stroke-width="1.3"
-              stroke-linejoin="round"
-              opacity="0.7"
-            />
-          </svg>
+          />
           <span class="title-4">Studio</span>
         </a>
 
@@ -507,15 +490,82 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-inner">
-          <span class="caption-5" style="color: var(--text-muted);">
-            &copy; <span id="yearSpan"></span> Studio. All rights reserved.
-          </span>
+        <div class="footer-main">
+          <!-- Column 1: Local Time + Analog Clock -->
+          <div class="footer-time-wrap">
+            <div class="footer-col">
+              <span class="footer-kicker caption-5">Local time</span>
+              <span class="footer-location body-6">CASABLANCA, MA /</span>
+              <span id="casablancaTime" class="title-2">09:07 PM GMT+1</span>
+            </div>
 
-          <div class="footer-links">
-            <a href="#home" class="footer-link caption-5">Back to top</a>
-            <button type="button" class="footer-link caption-5" data-legal="privacy">Privacy policy</button>
-            <button type="button" class="footer-link caption-5" data-legal="terms">Terms of use</button>
+            <svg
+              class="footer-clock-svg"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="32" cy="32" r="29" fill="#181818" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+              <circle cx="32" cy="32" r="25" stroke="rgba(255,255,255,0.2)" stroke-width="0.75" stroke-dasharray="1 5.54" />
+              <line id="clockHour" x1="32" y1="32" x2="32" y2="17" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+              <line id="clockMinute" x1="32" y1="32" x2="32" y2="11" stroke="#B3B3B3" stroke-width="1.3" stroke-linecap="round" />
+              <line id="clockSecond" x1="32" y1="34" x2="32" y2="9" stroke="#8A8A8A" stroke-width="0.9" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="2" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <!-- Column 2: Status -->
+          <div class="footer-col">
+            <span class="footer-kicker caption-5">Status</span>
+            <div class="footer-status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div class="body-5" style="color: var(--text-primary);">
+                <div>ACTIVE</div>
+                <div style="color: var(--text-secondary);">&amp; ACCEPTING NEW PROJECTS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Copy Email -->
+          <div class="footer-col">
+            <div class="footer-copy-header">
+              <span id="copyEmailLabel" class="footer-kicker caption-5">Copy email</span>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="copy-email-btn"
+                aria-label="Copy email address"
+              >
+                <svg width="13" height="13" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z" />
+                </svg>
+              </button>
+            </div>
+            <button
+              id="copyEmailTextBtn"
+              type="button"
+              class="footer-email-trigger title-2"
+              data-email="dana@example.com"
+            >
+              dana@example.com
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="footer-inner">
+            <span class="caption-5" style="color: var(--text-muted);">
+              &copy; <span id="yearSpan"></span> Studio. All rights reserved.
+            </span>
+
+            <div class="footer-links">
+              <a href="#home" class="footer-link caption-5">Back to top</a>
+              <button type="button" class="footer-link caption-5" data-legal="privacy">Privacy policy</button>
+              <button type="button" class="footer-link caption-5" data-legal="terms">Terms of use</button>
+            </div>
           </div>
         </div>
       </div>
