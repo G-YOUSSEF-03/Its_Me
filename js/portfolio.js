@@ -374,24 +374,16 @@
   }
 
   const copyBtn = document.getElementById("copyEmailBtn");
-  const copyTextBtn = document.getElementById("copyEmailTextBtn");
-  const copyLabel = document.getElementById("copyEmailLabel");
 
-  const handleCopyEmail = () => {
-    const email = copyTextBtn?.getAttribute("data-email") || "dana@example.com";
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(email).catch(() => {});
-    }
-    if (copyLabel) {
-      copyLabel.textContent = "Copied";
-      setTimeout(() => {
-        copyLabel.textContent = "Copy email";
-      }, 2000);
-    }
-  };
-
-  if (copyBtn) copyBtn.addEventListener("click", handleCopyEmail);
-  if (copyTextBtn) copyTextBtn.addEventListener("click", handleCopyEmail);
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const email = copyBtn.getAttribute("data-email") || "youssefelgourari1@gmail.com";
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      copyBtn.setAttribute("title", "Copied to clipboard");
+    });
+  }
 
   // 11. Footer Year
   const yearSpan = document.getElementById("yearSpan");
