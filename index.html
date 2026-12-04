@@ -1,632 +1,603 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cipher</title>
-    <meta
-      name="description"
-      content="Minimalist dark portfolio layout prototype."
-    />
 
-    <!-- Branded SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="Cipher.svg" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cipher</title>
+  <meta name="description" content="Minimalist dark portfolio layout prototype." />
 
-    <!-- Approved Fonts: Geist & Geist Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/portfolio.css" />
-  </head>
-  <body>
-    <a href="#main-content" class="skip-link button-sm">Skip to content</a>
+  <!-- Branded SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="Cipher.svg" />
 
-    <!-- ==================== FLOATING NAVIGATION ==================== -->
-    <div class="nav-wrapper">
-      <header class="floating-nav" role="banner">
-        <a href="#home" class="brand-link" aria-label="Brand home">
-          <img
-            src="Cipher.svg"
-            alt=""
-            width="24"
-            height="28"
-            class="brand-logo__img"
-            aria-hidden="true"
-          />
-          <span class="title-4">Cipher</span>
-        </a>
+  <!-- Approved Fonts: Geist & Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/portfolio.css" />
+</head>
 
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#home" class="nav-link title-5 is-active">Home</a>
-          <a href="#benefits" class="nav-link title-5">Benefits</a>
-          <a href="#projects" class="nav-link title-5">Work</a>
-          <a href="#process" class="nav-link title-5">Process</a>
-          <a href="#faq" class="nav-link title-5">FAQ</a>
-        </nav>
+<body>
+  <a href="#main-content" class="skip-link button-sm">Skip to content</a>
 
-        <a href="#contact" class="btn-primary button-sm nav-cta">
-          Get in touch
-        </a>
+  <!-- ==================== FLOATING NAVIGATION ==================== -->
+  <div class="nav-wrapper">
+    <header class="floating-nav" role="banner">
+      <a href="#home" class="brand-link" aria-label="Brand home">
+        <img src="Cipher.svg" alt="" width="24" height="28" class="brand-logo__img" aria-hidden="true" />
+        <span class="title-4">Cipher</span>
+      </a>
 
-        <button
-          id="menuToggle"
-          type="button"
-          class="menu-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobilePanel"
-        >
-          <span class="menu-toggle__lines" aria-hidden="true">
-            <span class="menu-toggle__line menu-toggle__line--top"></span>
-            <span class="menu-toggle__line menu-toggle__line--bottom"></span>
-          </span>
-        </button>
-      </header>
-    </div>
-
-    <!-- Full Height Mobile Navigation Panel -->
-    <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
-      <nav class="mobile-panel__nav" aria-label="Mobile navigation">
-        <a href="#home" class="mobile-panel__link heading-3">Home</a>
-        <a href="#benefits" class="mobile-panel__link heading-3">Benefits</a>
-        <a href="#projects" class="mobile-panel__link heading-3">Work</a>
-        <a href="#process" class="mobile-panel__link heading-3">Process</a>
-        <a href="#contact" class="mobile-panel__link heading-3">Get in touch</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link title-5 is-active">Home</a>
+        <a href="#benefits" class="nav-link title-5">Benefits</a>
+        <a href="#projects" class="nav-link title-5">Work</a>
+        <a href="#process" class="nav-link title-5">Process</a>
+        <a href="#faq" class="nav-link title-5">FAQ</a>
       </nav>
-    </div>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="main-content">
-      <!-- 1. HERO SECTION -->
-      <section id="home" class="hero">
-        <div class="container">
-          <div class="hero__grid">
-            <div class="hero__copy">
-              <div class="hero__badge caption-4">
-                <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74Zm-38.79,65.24L98.89,155.45l17.37-34.74,34.74-17.37Z" />
-                </svg>
-                <span>Role &amp; specialty label</span>
-              </div>
+      <a href="#contact" class="btn-primary button-sm nav-cta">
+        Get in touch
+      </a>
 
-              <h1 class="heading-1 hero__heading">
-                Primary headline<br />for the portfolio
-              </h1>
+      <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="mobilePanel">
+        <span class="menu-toggle__lines" aria-hidden="true">
+          <span class="menu-toggle__line menu-toggle__line--top"></span>
+          <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+        </span>
+      </button>
+    </header>
+  </div>
 
-              <p class="body-3 hero__subhead">
-                Short supporting sentence describing what you build and who it helps in plain, direct language.
-              </p>
+  <!-- Full Height Mobile Navigation Panel -->
+  <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
+    <nav class="mobile-panel__nav" aria-label="Mobile navigation">
+      <a href="#home" class="mobile-panel__link heading-3">Home</a>
+      <a href="#benefits" class="mobile-panel__link heading-3">Benefits</a>
+      <a href="#projects" class="mobile-panel__link heading-3">Work</a>
+      <a href="#process" class="mobile-panel__link heading-3">Process</a>
+      <a href="#contact" class="mobile-panel__link heading-3">Get in touch</a>
+    </nav>
+  </div>
 
-              <div class="hero__actions">
-                <a href="#contact" class="btn-primary button-md">
-                  <span>Primary action</span>
-                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                    <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-                  </svg>
-                </a>
-
-                <div class="hero__proof caption-2">
-                  <span>27 completed client projects</span>
-                </div>
-              </div>
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <div class="hero__badge caption-4">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74Zm-38.79,65.24L98.89,155.45l17.37-34.74,34.74-17.37Z" />
+              </svg>
+              <span>Role &amp; specialty label</span>
             </div>
 
-            <div class="hero__visual-card">
-              <div class="hero__visual-placeholder" aria-label="Hero visual placeholder">
-                <svg width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a12,12,0,1,1-12-12A12,12,0,0,1,176,88Zm32,96H48l48-64,32,40,24-28Z" />
-                </svg>
-                <span class="caption-4">Visual frame 4:3</span>
-              </div>
-              <div class="hero__visual-caption caption-5">
-                <span>FRAME 01</span>
-                <span>PLACEHOLDER</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <h1 class="heading-1 hero__heading">
+              Primary headline<br />for the portfolio
+            </h1>
 
-      <!-- 2. BENEFITS SECTION -->
-      <section id="benefits" class="section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker caption-4">01 // Section</span>
-            <h2 class="heading-2">Three core strengths go here</h2>
-            <p class="body-3 section-subtitle">
-              Brief section introduction explaining the main value of working with you.
+            <p class="body-3 hero__subhead">
+              Short supporting sentence describing what you build and who it helps in plain, direct language.
             </p>
+
+            <div class="hero__actions">
+              <a href="#contact" class="btn-primary button-md">
+                <span>Primary action</span>
+                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+                </svg>
+              </a>
+
+              <div class="hero__proof caption-2">
+                <span>27 completed client projects</span>
+              </div>
+            </div>
           </div>
 
-          <div class="grid-3">
-            <article class="card">
-              <div class="card__icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
-                  <path d="M235.31,79.31,176.69,20.69a16,16,0,0,0-22.63,0L20.69,154.06a16,16,0,0,0,0,22.63l58.62,58.62a16,16,0,0,0,22.63,0L235.31,101.94A16,16,0,0,0,235.31,79.31ZM90.63,224,32,165.37,60.69,136.69l29.65,29.65a8,8,0,0,0,11.32-11.32L72,125.37,96,101.37l29.66,29.66a8,8,0,0,0,11.31-11.32L107.31,90.06,131.37,66,161,95.66a8,8,0,0,0,11.32-11.32L142.69,54.69,165.37,32,224,90.63Z" />
-                </svg>
-              </div>
-              <h3 class="title-2">First outcome title</h3>
-              <p class="card__desc body-6">
-                Sample description showing how this capability saves time or improves quality for a client.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card__icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
-                  <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z" />
-                </svg>
-              </div>
-              <h3 class="title-2">Second outcome title</h3>
-              <p class="card__desc body-6">
-                Sample description outlining the technical execution and measurable result delivered.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card__icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
-                  <path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z" />
-                </svg>
-              </div>
-              <h3 class="title-2">Third outcome title</h3>
-              <p class="card__desc body-6">
-                Sample description highlighting clear communication, ownership, and reliable delivery.
-              </p>
-            </article>
+          <div class="hero__visual-card">
+            <div class="hero__visual-placeholder" aria-label="Hero visual placeholder">
+              <svg width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a12,12,0,1,1-12-12A12,12,0,0,1,176,88Zm32,96H48l48-64,32,40,24-28Z" />
+              </svg>
+              <span class="caption-4">Visual frame 4:3</span>
+            </div>
+            <div class="hero__visual-caption caption-5">
+              <span>FRAME 01</span>
+              <span>PLACEHOLDER</span>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. MANDATORY TAGLINE REVEAL SECTION -->
-      <section id="philosophy" class="section tagline-section">
-        <div class="container">
-          <p id="taglineReveal" class="heading-2 tagline-reveal">
-            A bold two line statement goes here to anchor the rhythm of the page as each word illuminates on scroll.
+    <!-- 2. BENEFITS SECTION -->
+    <section id="benefits" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker caption-4">01 // Section</span>
+          <h2 class="heading-2">Three core strengths go here</h2>
+          <p class="body-3 section-subtitle">
+            Brief section introduction explaining the main value of working with you.
           </p>
         </div>
-      </section>
 
-      <!-- 4. SELECTED WORK / PROJECTS -->
-      <section id="projects" class="section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker caption-4">02 // Section</span>
-            <h2 class="heading-2">Selected project cards</h2>
-            <p class="body-3 section-subtitle">
-              Interactive filter bar and three column card grid for showcasing featured work.
+        <div class="grid-3">
+          <article class="card">
+            <div class="card__icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path
+                  d="M235.31,79.31,176.69,20.69a16,16,0,0,0-22.63,0L20.69,154.06a16,16,0,0,0,0,22.63l58.62,58.62a16,16,0,0,0,22.63,0L235.31,101.94A16,16,0,0,0,235.31,79.31ZM90.63,224,32,165.37,60.69,136.69l29.65,29.65a8,8,0,0,0,11.32-11.32L72,125.37,96,101.37l29.66,29.66a8,8,0,0,0,11.31-11.32L107.31,90.06,131.37,66,161,95.66a8,8,0,0,0,11.32-11.32L142.69,54.69,165.37,32,224,90.63Z" />
+              </svg>
+            </div>
+            <h3 class="title-2">First outcome title</h3>
+            <p class="card__desc body-6">
+              Sample description showing how this capability saves time or improves quality for a client.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path
+                  d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z" />
+              </svg>
+            </div>
+            <h3 class="title-2">Second outcome title</h3>
+            <p class="card__desc body-6">
+              Sample description outlining the technical execution and measurable result delivered.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path
+                  d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z" />
+              </svg>
+            </div>
+            <h3 class="title-2">Third outcome title</h3>
+            <p class="card__desc body-6">
+              Sample description highlighting clear communication, ownership, and reliable delivery.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MANDATORY TAGLINE REVEAL SECTION -->
+    <section id="philosophy" class="section tagline-section">
+      <div class="container">
+        <p id="taglineReveal" class="heading-2 tagline-reveal">
+          A bold two line statement goes here to anchor the rhythm of the page as each word illuminates on scroll.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED WORK / PROJECTS -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker caption-4">02 // Section</span>
+          <h2 class="heading-2">Selected project cards</h2>
+          <p class="body-3 section-subtitle">
+            Interactive filter bar and three column card grid for showcasing featured work.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn button-sm is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn button-sm" data-filter="category-a">Category A</button>
+          <button type="button" class="filter-btn button-sm" data-filter="category-b">Category B</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card project-card" data-category="category-a category-b">
+            <div class="project-card__meta caption-4">
+              <span>2025</span>
+              <span>TYPE A + B</span>
+            </div>
+            <h3 class="title-2">Sample project one</h3>
+            <p class="card__desc body-6">
+              Short summary of the project challenge, the approach taken, and one concrete outcome metric.
+            </p>
+            <div class="project-card__tags caption-5">
+              <span class="tag-chip">Tag one</span>
+              <span class="tag-chip">Tag two</span>
+              <span class="tag-chip">Tag three</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="category-a">
+            <div class="project-card__meta caption-4">
+              <span>2024</span>
+              <span>TYPE A</span>
+            </div>
+            <h3 class="title-2">Sample project two</h3>
+            <p class="card__desc body-6">
+              Short summary of the second project card showing balanced card height and spacing rhythm.
+            </p>
+            <div class="project-card__tags caption-5">
+              <span class="tag-chip">Tag one</span>
+              <span class="tag-chip">Tag two</span>
+              <span class="tag-chip">Tag three</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="category-b">
+            <div class="project-card__meta caption-4">
+              <span>2024</span>
+              <span>TYPE B</span>
+            </div>
+            <h3 class="title-2">Sample project three</h3>
+            <p class="card__desc body-6">
+              Short summary of the third project card demonstrating the monospace tag chips below.
+            </p>
+            <div class="project-card__tags caption-5">
+              <span class="tag-chip">Tag one</span>
+              <span class="tag-chip">Tag two</span>
+              <span class="tag-chip">Tag three</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="projectsEmpty" class="empty-state body-3">
+          No items match this filter. Select All to view every card.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section id="process" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker caption-4">03 // Section</span>
+          <h2 class="heading-2">Three step workflow</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 01</span>
+            <h3 class="title-2">Discovery call</h3>
+            <p class="card__desc body-6">
+              Brief placeholder copy explaining the initial kickoff conversation and scope alignment.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 02</span>
+            <h3 class="title-2">Design &amp; build</h3>
+            <p class="card__desc body-6">
+              Brief placeholder copy explaining weekly progress checkpoints and iterative reviews.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 03</span>
+            <h3 class="title-2">Launch &amp; handoff</h3>
+            <p class="card__desc body-6">
+              Brief placeholder copy explaining final delivery, documentation, and post launch support.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROOF -->
+    <section id="proof" class="section proof-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker caption-4">04 // Section</span>
+          <h2 class="heading-2">Key metrics &amp; testimonials</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="heading-2 stat-value">27</div>
+            <p class="card__desc body-5">Sample metric label one</p>
+          </div>
+          <div class="card">
+            <div class="heading-2 stat-value">99.4%</div>
+            <p class="card__desc body-5">Sample metric label two</p>
+          </div>
+          <div class="card">
+            <div class="heading-2 stat-value">14.2ms</div>
+            <p class="card__desc body-5">Sample metric label three</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: var(--space-400);">
+          <article class="card">
+            <p class="body-3" style="margin: 0; color: var(--text-primary);">
+              "Sample client quote showing how a two sentence testimonial sits inside the two column grid."
+            </p>
+            <span class="caption-2" style="color: var(--text-muted);">
+              Dana Al Mansoor, Product Lead
+            </span>
+          </article>
+          <article class="card">
+            <p class="body-3" style="margin: 0; color: var(--text-primary);">
+              "Second sample quote demonstrating consistent card padding, typography, and contrast."
+            </p>
+            <span class="caption-2" style="color: var(--text-muted);">
+              Tariq Haddad, Engineering Director
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker caption-4">05 // Section</span>
+          <h2 class="heading-2">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question one about project scope?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer explaining typical project scope, deliverables, and collaboration format.
             </p>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn button-sm is-active" data-filter="all">All</button>
-            <button type="button" class="filter-btn button-sm" data-filter="category-a">Category A</button>
-            <button type="button" class="filter-btn button-sm" data-filter="category-b">Category B</button>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question two about timeline?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer describing turnaround times and milestone schedules.
+            </p>
           </div>
 
-          <div class="grid-3">
-            <article class="card project-card" data-category="category-a category-b">
-              <div class="project-card__meta caption-4">
-                <span>2025</span>
-                <span>TYPE A + B</span>
-              </div>
-              <h3 class="title-2">Sample project one</h3>
-              <p class="card__desc body-6">
-                Short summary of the project challenge, the approach taken, and one concrete outcome metric.
-              </p>
-              <div class="project-card__tags caption-5">
-                <span class="tag-chip">Tag one</span>
-                <span class="tag-chip">Tag two</span>
-                <span class="tag-chip">Tag three</span>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="category-a">
-              <div class="project-card__meta caption-4">
-                <span>2024</span>
-                <span>TYPE A</span>
-              </div>
-              <h3 class="title-2">Sample project two</h3>
-              <p class="card__desc body-6">
-                Short summary of the second project card showing balanced card height and spacing rhythm.
-              </p>
-              <div class="project-card__tags caption-5">
-                <span class="tag-chip">Tag one</span>
-                <span class="tag-chip">Tag two</span>
-                <span class="tag-chip">Tag three</span>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="category-b">
-              <div class="project-card__meta caption-4">
-                <span>2024</span>
-                <span>TYPE B</span>
-              </div>
-              <h3 class="title-2">Sample project three</h3>
-              <p class="card__desc body-6">
-                Short summary of the third project card demonstrating the monospace tag chips below.
-              </p>
-              <div class="project-card__tags caption-5">
-                <span class="tag-chip">Tag one</span>
-                <span class="tag-chip">Tag two</span>
-                <span class="tag-chip">Tag three</span>
-              </div>
-            </article>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question three about availability?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer outlining current booking windows and timezone overlap.
+            </p>
           </div>
 
-          <div id="projectsEmpty" class="empty-state body-3">
-            No items match this filter. Select All to view every card.
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question four about pricing?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer summarizing fixed milestone pricing and weekly retainer options.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <!-- 5. HOW IT WORKS -->
-      <section id="process" class="section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker caption-4">03 // Section</span>
-            <h2 class="heading-2">Three step workflow</h2>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question five about revisions?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer explaining how feedback rounds work during the build.
+            </p>
           </div>
 
-          <div class="grid-3">
-            <article class="card">
-              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 01</span>
-              <h3 class="title-2">Discovery call</h3>
-              <p class="card__desc body-6">
-                Brief placeholder copy explaining the initial kickoff conversation and scope alignment.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 02</span>
-              <h3 class="title-2">Design &amp; build</h3>
-              <p class="card__desc body-6">
-                Brief placeholder copy explaining weekly progress checkpoints and iterative reviews.
-              </p>
-            </article>
-
-            <article class="card">
-              <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 03</span>
-              <h3 class="title-2">Launch &amp; handoff</h3>
-              <p class="card__desc body-6">
-                Brief placeholder copy explaining final delivery, documentation, and post launch support.
-              </p>
-            </article>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger title-3" aria-expanded="false">
+              <span>Sample question six about ownership?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+              </svg>
+            </button>
+            <p class="faq-answer body-6">
+              Sample answer confirming full transfer of source files and deliverables.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. PROOF -->
-      <section id="proof" class="section proof-section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker caption-4">04 // Section</span>
-            <h2 class="heading-2">Key metrics &amp; testimonials</h2>
+    <!-- 8. FINAL CTA & CONTACT -->
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="section-kicker caption-4">06 // Section</span>
+            <h2 class="heading-2">Final call to action</h2>
+            <p class="body-3 section-subtitle">
+              Short closing note inviting visitors to share their project details with zero obligation.
+            </p>
           </div>
 
-          <div class="grid-3">
-            <div class="card">
-              <div class="heading-2 stat-value">27</div>
-              <p class="card__desc body-5">Sample metric label one</p>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-field">
+              <label for="nameInput" class="form-label caption-3">Full name</label>
+              <input id="nameInput" type="text" class="form-input body-6" placeholder="Dana Al Mansoor" required />
+              <span id="nameError" class="form-error caption-5" role="alert"></span>
             </div>
-            <div class="card">
-              <div class="heading-2 stat-value">99.4%</div>
-              <p class="card__desc body-5">Sample metric label two</p>
-            </div>
-            <div class="card">
-              <div class="heading-2 stat-value">14.2ms</div>
-              <p class="card__desc body-5">Sample metric label three</p>
-            </div>
-          </div>
 
-          <div class="grid-2" style="margin-top: var(--space-400);">
-            <article class="card">
-              <p class="body-3" style="margin: 0; color: var(--text-primary);">
-                "Sample client quote showing how a two sentence testimonial sits inside the two column grid."
-              </p>
-              <span class="caption-2" style="color: var(--text-muted);">
-                Dana Al Mansoor, Product Lead
-              </span>
-            </article>
-            <article class="card">
-              <p class="body-3" style="margin: 0; color: var(--text-primary);">
-                "Second sample quote demonstrating consistent card padding, typography, and contrast."
-              </p>
-              <span class="caption-2" style="color: var(--text-muted);">
-                Tariq Haddad, Engineering Director
-              </span>
-            </article>
-          </div>
+            <div class="form-field">
+              <label for="emailInput" class="form-label caption-3">Email address</label>
+              <input id="emailInput" type="email" class="form-input body-6" placeholder="dana@example.com" required />
+              <span id="emailError" class="form-error caption-5" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="briefInput" class="form-label caption-3">Project brief</label>
+              <textarea id="briefInput" rows="4" class="form-input body-6"
+                placeholder="Share a short summary of your goals..." required></textarea>
+              <span id="briefError" class="form-error caption-5" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn-primary button-md">
+              Primary action
+            </button>
+
+            <div id="formStatus" class="form-status body-6" role="status" aria-live="polite"></div>
+          </form>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <!-- 7. FAQ -->
-      <section id="faq" class="section reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker caption-4">05 // Section</span>
-            <h2 class="heading-2">Frequently asked questions</h2>
-          </div>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-wordmark-wrap">
+      <p class="footer-wordmark" aria-hidden="true">CIPHER</p>
+    </div>
 
-          <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question one about project scope?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer explaining typical project scope, deliverables, and collaboration format.
-              </p>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question two about timeline?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer describing turnaround times and milestone schedules.
-              </p>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question three about availability?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer outlining current booking windows and timezone overlap.
-              </p>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question four about pricing?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer summarizing fixed milestone pricing and weekly retainer options.
-              </p>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question five about revisions?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer explaining how feedback rounds work during the build.
-              </p>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger title-3" aria-expanded="false">
-                <span>Sample question six about ownership?</span>
-                <svg class="faq-icon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
-                </svg>
-              </button>
-              <p class="faq-answer body-6">
-                Sample answer confirming full transfer of source files and deliverables.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. FINAL CTA & CONTACT -->
-      <section id="contact" class="section reveal">
-        <div class="container">
-          <div class="contact-grid">
-            <div>
-              <span class="section-kicker caption-4">06 // Section</span>
-              <h2 class="heading-2">Final call to action</h2>
-              <p class="body-3 section-subtitle">
-                Short closing note inviting visitors to share their project details with zero obligation.
-              </p>
-            </div>
-
-            <form id="contactForm" class="contact-form" novalidate>
-              <div class="form-field">
-                <label for="nameInput" class="form-label caption-3">Full name</label>
-                <input
-                  id="nameInput"
-                  type="text"
-                  class="form-input body-6"
-                  placeholder="Dana Al Mansoor"
-                  required
-                />
-                <span id="nameError" class="form-error caption-5" role="alert"></span>
-              </div>
-
-              <div class="form-field">
-                <label for="emailInput" class="form-label caption-3">Email address</label>
-                <input
-                  id="emailInput"
-                  type="email"
-                  class="form-input body-6"
-                  placeholder="dana@example.com"
-                  required
-                />
-                <span id="emailError" class="form-error caption-5" role="alert"></span>
-              </div>
-
-              <div class="form-field">
-                <label for="briefInput" class="form-label caption-3">Project brief</label>
-                <textarea
-                  id="briefInput"
-                  rows="4"
-                  class="form-input body-6"
-                  placeholder="Share a short summary of your goals..."
-                  required
-                ></textarea>
-                <span id="briefError" class="form-error caption-5" role="alert"></span>
-              </div>
-
-              <button type="submit" class="btn-primary button-md">
-                Primary action
-              </button>
-
-              <div id="formStatus" class="form-status body-6" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="site-footer">
-      <div class="footer-wordmark-wrap">
-        <p class="footer-wordmark" aria-hidden="true">CIPHER</p>
+    <div class="footer-grid">
+      <!-- Column 1: Bio + Cipher Logo -->
+      <div class="footer-cell">
+        <p class="footer-bio caption-2">
+          Cipher is a creative developer and engineer
+        </p>
+        <img src="Cipher.svg" alt="Cipher logo" class="footer-cipher-mark" decoding="async" />
       </div>
 
-      <div class="footer-grid">
-        <!-- Column 1: Bio + Cipher Logo -->
-        <div class="footer-cell">
-          <p class="footer-bio caption-2">
-            Cipher is a creative developer and engineer
-          </p>
-          <img
-            src="Cipher.svg"
-            alt="Cipher logo"
-            class="footer-cipher-mark"
-            decoding="async"
-          />
+      <!-- Column 2: Explore -->
+      <div class="footer-cell">
+        <div>
+          <span class="footer-kicker caption-4">Explore</span>
+          <nav class="footer-explore-list" aria-label="Footer navigation">
+            <a href="#projects" class="footer-explore-link heading-3">Work</a>
+            <a href="#benefits" class="footer-explore-link heading-3">About</a>
+            <a href="#contact" class="footer-explore-link heading-3">Contact</a>
+          </nav>
         </div>
+      </div>
 
-        <!-- Column 2: Explore -->
-        <div class="footer-cell">
-          <div>
-            <span class="footer-kicker caption-4">Explore</span>
-            <nav class="footer-explore-list" aria-label="Footer navigation">
-              <a href="#projects" class="footer-explore-link heading-3">Work</a>
-              <a href="#benefits" class="footer-explore-link heading-3">About</a>
-              <a href="#contact" class="footer-explore-link heading-3">Contact</a>
-            </nav>
-          </div>
-        </div>
-
-        <!-- Column 3: Follow me -->
-        <div class="footer-cell">
-          <div>
-            <span class="footer-kicker caption-4">Follow me</span>
-            <div class="footer-social-stack">
-              <div class="footer-pill-group">
-                <a href="#contact" class="footer-pill-link caption-2" aria-label="X profile">
-                  <!-- Phosphor XLogo -->
-                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                    <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37L42.08,210.62a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
-                  </svg>
-                  <span>@cipher</span>
-                </a>
-                <a href="#projects" class="footer-icon-btn" aria-label="GitHub">
-                  <!-- Phosphor GithubLogo -->
-                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                    <path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z" />
-                  </svg>
-                </a>
-                <a href="#contact" class="footer-icon-btn" aria-label="LinkedIn">
-                  <!-- Phosphor LinkedinLogo -->
-                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                    <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
-                  </svg>
-                </a>
-                <button
-                  id="copyEmailBtn"
-                  type="button"
-                  class="footer-icon-btn"
-                  data-email="youssefelgourari1@gmail.com"
-                  aria-label="Copy email address"
-                  title="Copy youssefelgourari1@gmail.com"
-                >
-                  <!-- Phosphor Envelope -->
-                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                    <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
-                  </svg>
-                </button>
-              </div>
-
-              <a href="#contact" class="footer-pill-group footer-pill-link caption-2" aria-label="Threads profile">
-                <!-- Phosphor At -->
+      <!-- Column 3: Follow me -->
+      <div class="footer-cell">
+        <div>
+          <span class="footer-kicker caption-4">Follow me</span>
+          <div class="footer-social-stack">
+            <div class="footer-pill-group">
+              <a href="https://x.com/Youssefyg7" class="footer-pill-link caption-2" aria-label="X profile">
+                <!-- Phosphor XLogo -->
                 <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M128,24a104,104,0,0,0,0,208c21.51,0,44.1-6.48,60.43-17.33a8,8,0,0,0-8.86-13.33C165.81,210.48,146,216,128,216a88,88,0,1,1,88-88c0,26.45-10.88,32-20,32s-20-5.55-20-32V88a8,8,0,0,0-16,0v4.26a48,48,0,1,0,5.93,65.1c6,12,16.35,18.64,30.07,18.64,22.54,0,36-17.94,36-48A104.11,104.11,0,0,0,128,24Zm0,136a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" />
+                  <path
+                    d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37L42.08,210.62a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
                 </svg>
                 <span>@cipher</span>
               </a>
+              <a href="https://github.com/G-YOUSSEF-03" class="footer-icon-btn" aria-label="GitHub">
+                <!-- Phosphor GithubLogo -->
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/youssef-elgourari/" class="footer-icon-btn" aria-label="LinkedIn">
+                <!-- Phosphor LinkedinLogo -->
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
+                </svg>
+              </a>
+              <button id="copyEmailBtn" type="button" class="footer-icon-btn" data-email="youssefelgourari1@gmail.com"
+                aria-label="Copy email address" title="Copy youssefelgourari1@gmail.com">
+                <!-- Phosphor Envelope -->
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
+                </svg>
+              </button>
             </div>
-          </div>
-        </div>
 
-        <!-- Column 4: CTA + Projects & Lab -->
-        <div class="footer-cell">
-          <div>
-            <a href="#contact" class="footer-cta-link title-2">
-              <span>Let's build something</span>
-              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+            <a href="#contact" class="footer-pill-group footer-pill-link caption-2" aria-label="Threads profile">
+              <!-- Phosphor At -->
+              <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M128,24a104,104,0,0,0,0,208c21.51,0,44.1-6.48,60.43-17.33a8,8,0,0,0-8.86-13.33C165.81,210.48,146,216,128,216a88,88,0,1,1,88-88c0,26.45-10.88,32-20,32s-20-5.55-20-32V88a8,8,0,0,0-16,0v4.26a48,48,0,1,0,5.93,65.1c6,12,16.35,18.64,30.07,18.64,22.54,0,36-17.94,36-48A104.11,104.11,0,0,0,128,24Zm0,136a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" />
               </svg>
+              <span>@cipher</span>
             </a>
-            <p class="body-6" style="color: var(--text-muted); margin: var(--space-75) 0 0;">
-              youssefelgourari1@gmail.com
-            </p>
-          </div>
-
-          <a href="#projects" class="footer-lab-link heading-4">Projects &amp; Lab</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div class="footer-inner">
-          <div class="footer-links">
-            <span class="caption-5" style="color: var(--text-muted);">
-              &copy; <span id="yearSpan"></span> Cipher
-            </span>
-            <button type="button" class="footer-link caption-5" data-legal="privacy">Privacy Policy</button>
-            <button type="button" class="footer-link caption-5" data-legal="terms">Terms</button>
-          </div>
-
-          <div class="footer-time-badge caption-5">
-            <span>Local Time: Casablanca, MA // <span id="casablancaTime">10:24 PM GMT+1</span></span>
-            <!-- Phosphor SunHorizon -->
-            <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-              <path d="M248,160a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H56.45a73.54,73.54,0,0,1-.45-8,72,72,0,0,1,144,0,73.54,73.54,0,0,1-.45,8H240A8,8,0,0,1,248,160Zm-64.79-8A56,56,0,1,0,72.79,152ZM208,192H48a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16Z" />
-            </svg>
           </div>
         </div>
       </div>
-    </footer>
 
-    <!-- Legal Modal -->
-    <div
-      id="legalModal"
-      class="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="legalTitle"
-      aria-hidden="true"
-    >
-      <div class="modal-card">
-        <h2 id="legalTitle" class="heading-5"></h2>
-        <p id="legalBody" class="body-6" style="color: var(--text-secondary); margin: 0;"></p>
+      <!-- Column 4: CTA + Projects & Lab -->
+      <div class="footer-cell">
         <div>
-          <button id="closeLegal" type="button" class="btn-secondary button-sm">Close</button>
+          <a href="#contact" class="footer-cta-link title-2">
+            <span>Let's build something</span>
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path
+                d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+            </svg>
+          </a>
+          <p class="body-6" style="color: var(--text-muted); margin: var(--space-75) 0 0;">
+            youssefelgourari1@gmail.com
+          </p>
         </div>
+
+        <a href="#projects" class="footer-lab-link heading-4">Projects &amp; Lab</a>
       </div>
     </div>
 
-    <script src="js/portfolio.js" defer></script>
-  </body>
+    <div class="footer-bottom">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <span class="caption-5" style="color: var(--text-muted);">
+            &copy; <span id="yearSpan"></span> Cipher
+          </span>
+          <button type="button" class="footer-link caption-5" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link caption-5" data-legal="terms">Terms</button>
+        </div>
+
+        <div class="footer-time-badge caption-5">
+          <span>Local Time: Casablanca, MA // <span id="casablancaTime">10:24 PM GMT+1</span></span>
+          <!-- Phosphor SunHorizon -->
+          <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path
+              d="M248,160a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H56.45a73.54,73.54,0,0,1-.45-8,72,72,0,0,1,144,0,73.54,73.54,0,0,1-.45,8H240A8,8,0,0,1,248,160Zm-64.79-8A56,56,0,1,0,72.79,152ZM208,192H48a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle"
+    aria-hidden="true">
+    <div class="modal-card">
+      <h2 id="legalTitle" class="heading-5"></h2>
+      <p id="legalBody" class="body-6" style="color: var(--text-secondary); margin: 0;"></p>
+      <div>
+        <button id="closeLegal" type="button" class="btn-secondary button-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/portfolio.js" defer></script>
+</body>
+
 </html>
