@@ -16,7 +16,7 @@
     if (!AudioCtx) return;
     if (!audioCtx) audioCtx = new AudioCtx();
     if (audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
+      audioCtx.resume().catch(() => { });
     }
 
     const now = audioCtx.currentTime;
@@ -350,7 +350,7 @@
     const dayPeriod = getPart("dayPeriod").toUpperCase();
 
     if (timeEl) {
-      timeEl.textContent = `${hStr}:${mStr} ${dayPeriod} GMT+1`;
+      timeEl.textContent = `${hStr}:${mStr}:${sStr} ${dayPeriod} GMT+1`;
     }
 
     const h = parseInt(hStr, 10) % 12;
@@ -379,7 +379,7 @@
     copyBtn.addEventListener("click", () => {
       const email = copyBtn.getAttribute("data-email") || "youssefelgourari1@gmail.com";
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(email).catch(() => {});
+        navigator.clipboard.writeText(email).catch(() => { });
       }
       copyBtn.setAttribute("title", "Copied to clipboard");
     });
