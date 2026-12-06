@@ -293,11 +293,22 @@
   const legalCopy = {
     privacy: {
       title: "Privacy policy",
-      body: "Contact form submissions are used solely to respond to your project inquiry. No third party tracking cookies or analytics scripts are loaded on this site.",
+      body: `Your privacy matters.<br><br>
+           Any information you share through the contact form is used only to respond to your messages and discuss potential collaborations.<br><br>
+           Your personal information is never sold or shared with third parties.<br><br>
+           No unnecessary tracking or analytics cookies are used on this website.<br><br>
+           <strong>Have questions?</strong> Feel free to reach out directly.`,
     },
     terms: {
       title: "Terms of use",
-      body: "All structural engineering case studies and software code samples are presented for portfolio evaluation. Formal consulting engagements are governed by a separate written agreement.",
+      body: `By accessing this website, you agree to use its content for personal and informational purposes only.<br><br>
+           All content, including designs, text, projects, and visuals, belongs to Cipher unless otherwise stated.<br><br>
+           You may not copy, reproduce, or redistribute any material without prior permission.<br><br>
+           You agree not to misuse this website, interfere with its functionality, or attempt unauthorized access.<br><br>
+           External links are provided for convenience.<br><br>
+           I am not responsible for the content or practices of third-party websites.<br><br>
+           These terms may be updated at any time without prior notice.<br><br>
+           <strong>Last updated:</strong> December 2026`,
     },
   };
 
@@ -307,7 +318,7 @@
       const content = legalCopy[key];
       if (!content || !legalModal) return;
       if (legalTitle) legalTitle.textContent = content.title;
-      if (legalBody) legalBody.textContent = content.body;
+      if (legalBody) legalBody.innerHTML = content.body;
       legalModal.classList.add("is-open");
       legalModal.setAttribute("aria-hidden", "false");
       if (closeLegal) closeLegal.focus();
@@ -363,7 +374,7 @@
         }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, () => {});
+        navigator.clipboard.writeText(text).then(done, () => { });
       }
     });
   }

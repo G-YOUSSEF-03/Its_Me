@@ -1177,9 +1177,11 @@ textarea {
   .cipher-footer .cols {
     grid-template-columns: 1fr 1fr;
   }
+
   .cipher-footer .bio-col {
     grid-column: 1 / -1;
   }
+
   .cipher-footer .bio {
     max-width: none;
   }
@@ -1201,7 +1203,7 @@ textarea {
   transform: translate(-50%, -48%);
   height: 115%;
   width: auto;
-  opacity: 0.22;
+  opacity: 0.12;
   pointer-events: none;
   z-index: 0;
   transition: opacity 0.4s var(--ease-base);
