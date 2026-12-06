@@ -234,3 +234,453 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   STATEMENT + WORK
+   ========================================================================== */
+
+/* STATEMENT: words light up as you scroll */
+.lp .statement {
+  padding: clamp(120px, 22vw, 320px) 0;
+}
+
+.lp .statement p {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2rem, 5.6vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
+}
+
+.lp .statement .w {
+  color: #2e2e2e;
+  transition: color 0.35s;
+}
+
+.lp .statement .w.on {
+  color: var(--lp-fg);
+}
+
+.lp .statement .w.hot.on {
+  color: var(--lp-accent);
+}
+
+/* WORK */
+.lp .work {
+  padding: 0 0 clamp(80px, 12vw, 180px);
+}
+
+.lp .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+}
+
+.lp .head h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lp .filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lp .filters button {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: none;
+  border: 1px solid #3a3a3a;
+  font-size: 1rem;
+  color: #bdbdbd;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.lp .filters button:hover {
+  border-color: #777;
+  color: var(--lp-fg);
+}
+
+.lp .filters button[aria-pressed="true"] {
+  background: var(--lp-fg);
+  border-color: var(--lp-fg);
+  color: #000;
+}
+
+.lp .count {
+  font-family: var(--lp-mono);
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+  margin: 0 0 14px;
+}
+
+.lp .list {
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp .row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 5fr) minmax(0, 4fr) auto;
+  gap: 16px clamp(20px, 4vw, 56px);
+  align-items: start;
+  padding: clamp(26px, 3vw, 40px) 0;
+  border-bottom: 1px solid var(--lp-line);
+  cursor: pointer;
+}
+
+.lp .row[hidden] {
+  display: none;
+}
+
+.lp .yr {
+  font-family: var(--lp-mono);
+  font-size: 0.9rem;
+  color: var(--lp-muted);
+  padding-top: 0.7em;
+}
+
+.lp .t h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    color 0.25s;
+}
+
+.lp .t span {
+  display: block;
+  margin-top: 10px;
+  color: var(--lp-muted);
+  font-size: 1rem;
+}
+
+.lp .d p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #b0b0b0;
+  max-width: 42ch;
+}
+
+.lp .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.lp .tags i {
+  font-style: normal;
+  font-family: var(--lp-mono);
+  font-size: 0.78rem;
+  color: #9a9a9a;
+  border: 1px solid var(--lp-line);
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+
+.lp .go {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #3a3a3a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.35s;
+}
+
+.lp .row:hover .t h3,
+.lp .row:focus-visible .t h3 {
+  transform: translateX(14px);
+  color: var(--lp-accent);
+}
+
+.lp .row:hover .go {
+  background: var(--lp-accent);
+  border-color: var(--lp-accent);
+  color: #000;
+  transform: rotate(-45deg);
+}
+
+/* cursor-following preview */
+.lp .peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 210px;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transform: translate(-999px, -999px) scale(0.92);
+  transition: opacity 0.25s, scale 0.25s;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.lp .peek.show {
+  opacity: 1;
+}
+
+.lp .peek b {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  font-family: var(--lp-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #000;
+}
+
+.lp .peek em {
+  position: absolute;
+  right: 16px;
+  top: 6px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 7rem;
+  letter-spacing: -0.06em;
+  color: rgba(0, 0, 0, 0.85);
+  line-height: 1;
+}
+
+@media (hover: none), (max-width: 860px) {
+  .lp .peek {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .lp .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lp .yr {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .lp .t {
+    grid-column: 1;
+  }
+
+  .lp .go {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .lp .d {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .statement .w,
+  .lp .t h3,
+  .lp .go {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   PROCESS + PROOF
+   ========================================================================== */
+
+/* PROCESS: a line fills as you scroll through the steps */
+.lp .process {
+  padding: clamp(80px, 12vw, 180px) 0;
+}
+
+.lp .process h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lp .steps {
+  position: relative;
+  margin-top: clamp(48px, 7vw, 100px);
+}
+
+.lp .rail {
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--lp-line);
+}
+
+.lp .rail i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  background: var(--lp-accent);
+}
+
+.lp .step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 16px clamp(24px, 6vw, 100px);
+  padding: 0 0 clamp(56px, 8vw, 120px) 64px;
+}
+
+.lp .step:last-child {
+  padding-bottom: 0;
+}
+
+.lp .dot {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--lp-bg);
+  border: 2px solid var(--lp-line);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.lp .step.on .dot {
+  border-color: var(--lp-accent);
+  background: var(--lp-accent);
+}
+
+.lp .no {
+  font-family: var(--lp-mono);
+  font-size: 0.9rem;
+  color: var(--lp-muted);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.lp .step h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #4a4a4a;
+  transition: color 0.4s;
+}
+
+.lp .step.on h3 {
+  color: var(--lp-fg);
+}
+
+.lp .step p {
+  margin: 0;
+  padding-top: clamp(0px, 1.6vw, 26px);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: #a9a9a9;
+  max-width: 42ch;
+}
+
+.lp .step em {
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+  font-family: var(--lp-mono);
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+}
+
+/* PROOF */
+.lp .proof {
+  padding: clamp(80px, 12vw, 180px) 0;
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp .proof h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lp .nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(40px, 6vw, 88px);
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp .num {
+  padding: clamp(24px, 3vw, 40px) clamp(16px, 2.5vw, 36px) clamp(24px, 3vw, 40px) 0;
+}
+
+.lp .num + .num {
+  padding-left: clamp(16px, 2.5vw, 36px);
+  border-left: 1px solid var(--lp-line);
+}
+
+.lp .num b {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 8vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp .num span {
+  display: block;
+  margin-top: 14px;
+  color: var(--lp-muted);
+  font-size: 1.05rem;
+  max-width: 22ch;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .lp .step {
+    grid-template-columns: 1fr;
+    padding-left: 48px;
+  }
+
+  .lp .step p {
+    padding-top: 0;
+  }
+
+  .lp .nums {
+    grid-template-columns: 1fr;
+  }
+
+  .lp .num + .num {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--lp-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .step h3,
+  .lp .dot {
+    transition: none;
+  }
+}

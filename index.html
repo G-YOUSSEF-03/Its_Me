@@ -125,174 +125,142 @@
           </div>
         </div>
       </section>
+
+      <!-- 3. STATEMENT -->
+      <section class="statement" id="statement">
+        <div class="lp-wrap">
+          <p id="st">I build things that are fast, clear and made to last, so your idea reaches people without getting in
+            its own way.</p>
+        </div>
+      </section>
+
+      <!-- 4. SELECTED WORK / PROJECTS -->
+      <section class="work" id="projects">
+        <div class="lp-wrap">
+          <div class="head">
+            <h2>Selected work</h2>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button type="button" aria-pressed="true" data-f="all">All</button>
+              <button type="button" aria-pressed="false" data-f="site">Websites</button>
+              <button type="button" aria-pressed="false" data-f="app">Web apps</button>
+            </div>
+          </div>
+          <p class="count" id="count" aria-live="polite"></p>
+
+          <div class="list" id="workList">
+            <a class="row" href="#p1" data-k="site app"
+              data-c="radial-gradient(circle at 20% 20%,#ffb199,transparent 55%),#ff6a3d" data-n="01">
+              <span class="yr">2025</span>
+              <div class="t">
+                <h3>Atlas Bookings</h3><span>Website + web app</span>
+              </div>
+              <div class="d">
+                <p>Booking platform for a travel studio. Page load dropped from 4.2s to 0.9s and enquiries rose by a
+                  third.</p>
+                <div class="tags"><i>Next.js</i><i>Design</i><i>Payments</i></div>
+              </div>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="row" href="#p2" data-k="app"
+              data-c="radial-gradient(circle at 80% 30%,#fff,transparent 50%),#d9d9d9" data-n="02">
+              <span class="yr">2025</span>
+              <div class="t">
+                <h3>Orbit Dashboard</h3><span>Web app</span>
+              </div>
+              <div class="d">
+                <p>Analytics dashboard for a small SaaS team, replacing five spreadsheets with one live view.</p>
+                <div class="tags"><i>React</i><i>API</i><i>Charts</i></div>
+              </div>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="row" href="#p3" data-k="site"
+              data-c="radial-gradient(circle at 30% 80%,#ffd9a0,transparent 55%),#ff9a4d" data-n="03">
+              <span class="yr">2024</span>
+              <div class="t">
+                <h3>Fieldnotes</h3><span>Website</span>
+              </div>
+              <div class="d">
+                <p>Portfolio and journal for a photographer. Simple to update, and it scores 100 on Lighthouse.</p>
+                <div class="tags"><i>Astro</i><i>CMS</i><i>Design</i></div>
+              </div>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="row" href="#p4" data-k="site"
+              data-c="radial-gradient(circle at 70% 70%,#bfe3ff,transparent 55%),#7cc0ff" data-n="04">
+              <span class="yr">2024</span>
+              <div class="t">
+                <h3>Kite Coffee</h3><span>Website</span>
+              </div>
+              <div class="d">
+                <p>Online shop and brand site for a local roaster, built so the owner can run it without help.</p>
+                <div class="tags"><i>Shopify</i><i>Branding</i><i>SEO</i></div>
+              </div>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="peek" id="peek" aria-hidden="true"><em id="pn"></em><b id="pt"></b></div>
+
+      <!-- 5. HOW IT WORKS -->
+      <section class="process" id="process">
+        <div class="lp-wrap">
+          <h2>Three steps from idea to launch.</h2>
+          <div class="steps" id="steps">
+            <div class="rail" aria-hidden="true"><i id="fill"></i></div>
+            <div class="step">
+              <span class="dot" aria-hidden="true"></span>
+              <div><span class="no">Step 1</span>
+                <h3>Discovery call</h3>
+              </div>
+              <div>
+                <p>We talk through your goals, audience and deadline. You leave with a written scope and a fixed price.
+                </p><em>About 45 minutes</em>
+              </div>
+            </div>
+            <div class="step">
+              <span class="dot" aria-hidden="true"></span>
+              <div><span class="no">Step 2</span>
+                <h3>Design &amp; build</h3>
+              </div>
+              <div>
+                <p>I share progress every week, so you see the work take shape and can steer it before anything is
+                  final.</p><em>Weekly check-ins</em>
+              </div>
+            </div>
+            <div class="step">
+              <span class="dot" aria-hidden="true"></span>
+              <div><span class="no">Step 3</span>
+                <h3>Launch &amp; handoff</h3>
+              </div>
+              <div>
+                <p>I launch it, hand over the code and documentation, and stay on for 30 days to fix anything that comes
+                  up.</p><em>30 days of support</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PROOF -->
+      <section class="proof" id="proof">
+        <div class="lp-wrap">
+          <h2>The results so far.</h2>
+          <div class="nums">
+            <div class="num"><b data-to="27" data-d="0">27</b><span>client projects delivered</span></div>
+            <div class="num"><b data-to="99.4" data-d="1" data-s="%">99.4%</b><span>average Lighthouse performance
+                score</span></div>
+            <div class="num"><b data-to="14.2" data-d="1" data-s="ms">14.2ms</b><span>average server response
+                time</span></div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- 3. MANDATORY TAGLINE REVEAL SECTION -->
-    <section id="philosophy" class="section tagline-section">
-      <div class="container">
-        <p id="taglineReveal" class="heading-2 tagline-reveal">
-          A bold two line statement goes here to anchor the rhythm of the page as each word illuminates on scroll.
-        </p>
-      </div>
-    </section>
-
-    <!-- 4. SELECTED WORK / PROJECTS -->
-    <section id="projects" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker caption-4">01 // Section</span>
-          <h2 class="heading-2">Selected project cards</h2>
-          <p class="body-3 section-subtitle">
-            Interactive filter bar and three column card grid for showcasing featured work.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn button-sm is-active" data-filter="all">All</button>
-          <button type="button" class="filter-btn button-sm" data-filter="category-a">Category A</button>
-          <button type="button" class="filter-btn button-sm" data-filter="category-b">Category B</button>
-        </div>
-
-        <div class="grid-3">
-          <article class="card project-card" data-category="category-a category-b">
-            <div class="project-card__meta caption-4">
-              <span>2025</span>
-              <span>TYPE A + B</span>
-            </div>
-            <h3 class="title-2">Sample project one</h3>
-            <p class="card__desc body-6">
-              Short summary of the project challenge, the approach taken, and one concrete outcome metric.
-            </p>
-            <div class="project-card__tags caption-5">
-              <span class="tag-chip">Tag one</span>
-              <span class="tag-chip">Tag two</span>
-              <span class="tag-chip">Tag three</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="category-a">
-            <div class="project-card__meta caption-4">
-              <span>2024</span>
-              <span>TYPE A</span>
-            </div>
-            <h3 class="title-2">Sample project two</h3>
-            <p class="card__desc body-6">
-              Short summary of the second project card showing balanced card height and spacing rhythm.
-            </p>
-            <div class="project-card__tags caption-5">
-              <span class="tag-chip">Tag one</span>
-              <span class="tag-chip">Tag two</span>
-              <span class="tag-chip">Tag three</span>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="category-b">
-            <div class="project-card__meta caption-4">
-              <span>2024</span>
-              <span>TYPE B</span>
-            </div>
-            <h3 class="title-2">Sample project three</h3>
-            <p class="card__desc body-6">
-              Short summary of the third project card demonstrating the monospace tag chips below.
-            </p>
-            <div class="project-card__tags caption-5">
-              <span class="tag-chip">Tag one</span>
-              <span class="tag-chip">Tag two</span>
-              <span class="tag-chip">Tag three</span>
-            </div>
-          </article>
-        </div>
-
-        <div id="projectsEmpty" class="empty-state body-3">
-          No items match this filter. Select All to view every card.
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. HOW IT WORKS -->
-    <section id="process" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker caption-4">02 // Section</span>
-          <h2 class="heading-2">Three step workflow</h2>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 01</span>
-            <h3 class="title-2">Discovery call</h3>
-            <p class="card__desc body-6">
-              Brief placeholder copy explaining the initial kickoff conversation and scope alignment.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 02</span>
-            <h3 class="title-2">Design &amp; build</h3>
-            <p class="card__desc body-6">
-              Brief placeholder copy explaining weekly progress checkpoints and iterative reviews.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="caption-3" style="font-family: var(--font-mono); color: var(--text-muted);">STEP 03</span>
-            <h3 class="title-2">Launch &amp; handoff</h3>
-            <p class="card__desc body-6">
-              Brief placeholder copy explaining final delivery, documentation, and post launch support.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. PROOF -->
-    <section id="proof" class="section proof-section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker caption-4">03 // Section</span>
-          <h2 class="heading-2">Key metrics &amp; testimonials</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="heading-2 stat-value">27</div>
-            <p class="card__desc body-5">Sample metric label one</p>
-          </div>
-          <div class="card">
-            <div class="heading-2 stat-value">99.4%</div>
-            <p class="card__desc body-5">Sample metric label two</p>
-          </div>
-          <div class="card">
-            <div class="heading-2 stat-value">14.2ms</div>
-            <p class="card__desc body-5">Sample metric label three</p>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top: var(--space-400);">
-          <article class="card">
-            <p class="body-3" style="margin: 0; color: var(--text-primary);">
-              "Sample client quote showing how a two sentence testimonial sits inside the two column grid."
-            </p>
-            <span class="caption-2" style="color: var(--text-muted);">
-              Dana Al Mansoor, Product Lead
-            </span>
-          </article>
-          <article class="card">
-            <p class="body-3" style="margin: 0; color: var(--text-primary);">
-              "Second sample quote demonstrating consistent card padding, typography, and contrast."
-            </p>
-            <span class="caption-2" style="color: var(--text-muted);">
-              Tariq Haddad, Engineering Director
-            </span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FAQ (04 // Section) -->
+    <!-- 7. FAQ (01 // Section) -->
     <section class="faq reveal" id="faq">
       <div class="side">
-        <span class="section-kicker caption-4">04 // Section</span>
+        <span class="section-kicker caption-4">01 // Section</span>
         <h2>Questions, answered.</h2>
         <p>The things clients ask most before we start. Don’t see yours?</p>
         <a href="#contact">Send me a message</a>
@@ -368,10 +336,10 @@
       </div>
     </section>
 
-    <!-- 8. CONTACT (05 // Section) -->
+    <!-- 8. CONTACT (02 // Section) -->
     <section class="contact reveal" id="contact">
       <div class="intro">
-        <span class="section-kicker caption-4">05 // Section</span>
+        <span class="section-kicker caption-4">02 // Section</span>
         <h2>Tell me what you’re building.</h2>
         <p>Send a few lines about your project. No pitch deck needed, and no obligation.</p>
         <ol class="next">
@@ -385,12 +353,12 @@
         <form id="f" novalidate>
           <div class="field" id="fn">
             <label for="name">Your name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Dana Al Mansoor">
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
             <div class="err">Add your name so I know who to reply to.</div>
           </div>
           <div class="field" id="fe">
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="dana@example.com">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
             <div class="err">Enter a valid email address.</div>
           </div>
 
@@ -511,6 +479,7 @@
   </div>
 
   <script src="js/landing.js" defer></script>
+  <script src="js/sections.js" defer></script>
   <script src="js/portfolio.js" defer></script>
 </body>
 
