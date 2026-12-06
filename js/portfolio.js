@@ -206,81 +206,75 @@
     });
   });
 
-  // 7. FAQ Accordion
-  const faqItems = document.querySelectorAll(".faq-item");
+  // 7. FAQ Accordion (05 // Section)
+  const faqItems = Array.from(document.querySelectorAll(".faq .item"));
   faqItems.forEach((item) => {
-    const trigger = item.querySelector(".faq-trigger");
-    if (!trigger) return;
+    const btn = item.querySelector(".q");
+    if (!btn) return;
 
-    trigger.addEventListener("click", () => {
-      const isOpen = item.classList.contains("is-open");
+    btn.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
       faqItems.forEach((other) => {
-        other.classList.remove("is-open");
-        const t = other.querySelector(".faq-trigger");
-        if (t) t.setAttribute("aria-expanded", "false");
+        other.classList.remove("open");
+        const q = other.querySelector(".q");
+        if (q) q.setAttribute("aria-expanded", "false");
       });
 
       if (!isOpen) {
-        item.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
       }
     });
   });
 
-  // 8. Client Side Form Validation (B9, B10)
-  const contactForm = document.getElementById("contactForm");
-  const nameInput = document.getElementById("nameInput");
-  const emailInput = document.getElementById("emailInput");
-  const briefInput = document.getElementById("briefInput");
-  const nameError = document.getElementById("nameError");
-  const emailError = document.getElementById("emailError");
-  const briefError = document.getElementById("briefError");
-  const formStatus = document.getElementById("formStatus");
+  // 8. Client Side Form Validation & Sent State (06 // Section)
+  const contactForm = document.getElementById("f");
+  const contactWrap = document.getElementById("wrap");
+  const againBtn = document.getElementById("again");
 
-  const setError = (el, show, msg) => {
-    if (!el) return;
-    if (msg) el.textContent = msg;
-    el.classList.toggle("is-visible", show);
+  const setFieldBad = (id, isBad) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("bad", isBad);
   };
 
-  if (contactForm) {
+  if (contactForm && contactWrap) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      let valid = true;
+      const nameVal = contactForm.name.value.trim();
+      const emailVal = contactForm.email.value.trim();
+      const briefVal = contactForm.brief.value.trim();
 
-      const nameVal = (nameInput?.value || "").trim();
-      const emailVal = (emailInput?.value || "").trim();
-      const briefVal = (briefInput?.value || "").trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const okName = nameVal.length > 0;
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+      const okBrief = briefVal.length > 0;
 
-      if (nameVal.length < 2) {
-        setError(nameError, true, "Enter your name so we know who to reply to.");
-        valid = false;
-      } else {
-        setError(nameError, false);
+      setFieldBad("fn", !okName);
+      setFieldBad("fe", !okEmail);
+      setFieldBad("fb", !okBrief);
+
+      if (!(okName && okEmail && okBrief)) {
+        (!okName
+          ? contactForm.name
+          : !okEmail
+          ? contactForm.email
+          : contactForm.brief
+        ).focus();
+        return;
       }
 
-      if (!emailRegex.test(emailVal)) {
-        setError(emailError, true, "Enter a valid email address.");
-        valid = false;
-      } else {
-        setError(emailError, false);
-      }
+      const whoEl = document.getElementById("who");
+      const toEl = document.getElementById("to");
+      if (whoEl) whoEl.textContent = nameVal.split(" ")[0];
+      if (toEl) toEl.textContent = emailVal;
+      contactWrap.classList.add("sent");
+    });
+  }
 
-      if (briefVal.length < 10) {
-        setError(briefError, true, "Add at least 10 characters describing your scope.");
-        valid = false;
-      } else {
-        setError(briefError, false);
-      }
-
-      if (!valid) return;
-
-      if (formStatus) {
-        formStatus.textContent = `Brief received from ${nameVal}. Youssef will reply within one business day.`;
-        formStatus.classList.add("is-visible");
-      }
+  if (againBtn && contactForm && contactWrap) {
+    againBtn.addEventListener("click", () => {
       contactForm.reset();
+      contactWrap.classList.remove("sent");
+      contactForm.name.focus();
     });
   }
 
