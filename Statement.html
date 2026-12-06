@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cipher work</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --fg:#f5f5f5; --muted:#8f8f8f; --line:#262626; --accent:#ff6a3d;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* STATEMENT: words light up as you scroll */
+.statement{padding:clamp(120px,22vw,320px) 0}
+.statement p{margin:0;font-weight:500;font-size:clamp(2rem,5.6vw,5.4rem);line-height:1.04;letter-spacing:-.04em;max-width:18ch}
+.statement .w{color:#2e2e2e;transition:color .35s}
+.statement .w.on{color:var(--fg)}
+.statement .w.hot.on{color:var(--accent)}
+
+/* WORK */
+.work{padding:0 0 clamp(80px,12vw,180px)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:28px}
+.head h2{margin:0;font-weight:500;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1;letter-spacing:-.04em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:9px 18px;border-radius:999px;background:none;border:1px solid #3a3a3a;font-size:1rem;color:#bdbdbd;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:#777;color:var(--fg)}
+.filters button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#000}
+.count{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin:0 0 14px}
+
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:5.5rem minmax(0,5fr) minmax(0,4fr) auto;gap:16px clamp(20px,4vw,56px);align-items:start;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row[hidden]{display:none}
+.yr{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:.7em}
+.t h3{margin:0;font-weight:500;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1;letter-spacing:-.04em;transition:transform .35s cubic-bezier(.3,.7,.2,1),color .25s}
+.t span{display:block;margin-top:10px;color:var(--muted);font-size:1rem}
+.d p{margin:0;font-size:1.1rem;line-height:1.5;color:#b0b0b0;max-width:42ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags i{font-style:normal;font-family:var(--mono);font-size:.78rem;color:#9a9a9a;border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+.go{width:44px;height:44px;border:1px solid #3a3a3a;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;transition:background .25s,color .25s,border-color .25s,transform .35s}
+.row:hover .t h3,.row:focus-visible .t h3{transform:translateX(14px);color:var(--accent)}
+.row:hover .go{background:var(--accent);border-color:var(--accent);color:#000;transform:rotate(-45deg)}
+
+/* cursor-following preview */
+.peek{position:fixed;left:0;top:0;width:300px;height:210px;border-radius:14px;pointer-events:none;z-index:5;opacity:0;transform:translate(-999px,-999px) scale(.92);transition:opacity .25s,scale .25s;overflow:hidden;border:1px solid #333}
+.peek.show{opacity:1}
+.peek b{position:absolute;left:18px;bottom:12px;font-family:var(--mono);font-weight:400;font-size:.8rem;color:#000}
+.peek em{position:absolute;right:16px;top:6px;font-style:normal;font-weight:600;font-size:7rem;letter-spacing:-.06em;color:rgba(0,0,0,.85);line-height:1}
+@media (hover:none),(max-width:860px){.peek{display:none}}
+
+@media (max-width:860px){
+  .row{grid-template-columns:1fr auto}
+  .yr{grid-column:1/-1;padding:0}
+  .t{grid-column:1}
+  .go{grid-column:2;grid-row:2}
+  .d{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.statement .w,.t h3,.go{transition:none}}
+</style>
+</head>
+<body>
+<section class="statement" id="home-statement">
+  <div class="wrap">
+    <p id="st">I build things that are fast, clear and made to last, so your idea reaches people without getting in its own way.</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="site">Websites</button>
+        <button type="button" aria-pressed="false" data-f="app">Web apps</button>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <div class="list" id="list">
+      <a class="row" href="#p1" data-k="site app" data-c="radial-gradient(circle at 20% 20%,#ffb199,transparent 55%),#ff6a3d" data-n="01">
+        <span class="yr">2025</span>
+        <div class="t"><h3>Atlas Bookings</h3><span>Website + web app</span></div>
+        <div class="d"><p>Booking platform for a travel studio. Page load dropped from 4.2s to 0.9s and enquiries rose by a third.</p><div class="tags"><i>Next.js</i><i>Design</i><i>Payments</i></div></div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="#p2" data-k="app" data-c="radial-gradient(circle at 80% 30%,#fff,transparent 50%),#d9d9d9" data-n="02">
+        <span class="yr">2025</span>
+        <div class="t"><h3>Orbit Dashboard</h3><span>Web app</span></div>
+        <div class="d"><p>Analytics dashboard for a small SaaS team, replacing five spreadsheets with one live view.</p><div class="tags"><i>React</i><i>API</i><i>Charts</i></div></div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="#p3" data-k="site" data-c="radial-gradient(circle at 30% 80%,#ffd9a0,transparent 55%),#ff9a4d" data-n="03">
+        <span class="yr">2024</span>
+        <div class="t"><h3>Fieldnotes</h3><span>Website</span></div>
+        <div class="d"><p>Portfolio and journal for a photographer. Simple to update, and it scores 100 on Lighthouse.</p><div class="tags"><i>Astro</i><i>CMS</i><i>Design</i></div></div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="#p4" data-k="site" data-c="radial-gradient(circle at 70% 70%,#bfe3ff,transparent 55%),#7cc0ff" data-n="04">
+        <span class="yr">2024</span>
+        <div class="t"><h3>Kite Coffee</h3><span>Website</span></div>
+        <div class="d"><p>Online shop and brand site for a local roaster, built so the owner can run it without help.</p><div class="tags"><i>Shopify</i><i>Branding</i><i>SEO</i></div></div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="peek" id="peek" aria-hidden="true"><em id="pn"></em><b id="pt"></b></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* statement: wrap words, light them as the block scrolls through the viewport */
+  var st=document.getElementById('st'),txt=st.textContent.trim().split(/\s+/);
+  var hot={fast:1,clear:1,'last,':1};
+  st.setAttribute('aria-label',txt.join(' '));
+  st.textContent='';
+  var ws=txt.map(function(w,i){
+    var s=document.createElement('span');s.className='w'+(hot[w]?' hot':'');
+    s.setAttribute('aria-hidden','true');s.textContent=w;
+    st.appendChild(s);if(i<txt.length-1)st.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  function light(){
+    var r=st.getBoundingClientRect(),vh=window.innerHeight;
+    var p=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    var n=Math.round(p*ws.length);
+    ws.forEach(function(w,i){w.classList.toggle('on',i<n)});
+  }
+  window.addEventListener('scroll',light,{passive:true});window.addEventListener('resize',light);light();
+
+  /* filters */
+  var rows=[].slice.call(document.querySelectorAll('.row')),
+      btns=[].slice.call(document.querySelectorAll('.filters button')),
+      count=document.getElementById('count');
+  function apply(f){
+    var n=0;
+    rows.forEach(function(r){
+      var show=f==='all'||r.dataset.k.split(' ').indexOf(f)>-1;
+      r.hidden=!show;if(show)n++;
+    });
+    count.textContent=n+(n===1?' project':' projects');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f)})});
+  apply('all');
+
+  /* preview card that follows the cursor over a row */
+  var peek=document.getElementById('peek'),pn=document.getElementById('pn'),pt=document.getElementById('pt');
+  var x=0,y=0,tx=0,ty=0,on=false;
+  rows.forEach(function(r){
+    r.addEventListener('mouseenter',function(){
+      peek.style.background=r.dataset.c;pn.textContent=r.dataset.n;
+      pt.textContent=r.querySelector('h3').textContent;peek.classList.add('show');on=true;
+    });
+    r.addEventListener('mouseleave',function(){peek.classList.remove('show');on=false});
+    r.addEventListener('mousemove',function(e){tx=e.clientX+28;ty=e.clientY-105});
+    r.addEventListener('click',function(e){e.preventDefault()}); /* replace with your case study links */
+  });
+  (function loop(){
+    x+=(tx-x)*.16;y+=(ty-y)*.16;
+    peek.style.transform='translate('+x+'px,'+y+'px) scale('+(on?1:.92)+')';
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
