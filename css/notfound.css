@@ -1,0 +1,277 @@
+/* ==========================================================================
+   NOT FOUND — full-screen 404 overlay
+   Shown when a link/button points at a section that doesn't exist.
+   ========================================================================== */
+.nf {
+  --nf-bg: #000;
+  --nf-fg: #f5f5f5;
+  --nf-muted: #8f8f8f;
+  --nf-accent: #ff6a3d;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--nf-bg);
+  color: var(--nf-fg);
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: nf-in 0.28s ease both;
+}
+
+.nf[hidden] {
+  display: none;
+}
+
+body.nf-open {
+  overflow: hidden;
+}
+
+@keyframes nf-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nf a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nf :focus-visible {
+  outline: 2px solid var(--nf-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.nf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nf-field {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nf-top,
+.nf-main,
+.nf-bot {
+  position: relative;
+  z-index: 1;
+}
+
+.nf-top,
+.nf-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px clamp(20px, 4vw, 56px);
+}
+
+.nf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.nf-brand svg {
+  width: 22px;
+  height: auto;
+}
+
+.nf-brand:hover {
+  color: var(--nf-accent);
+}
+
+.nf-bot {
+  font-size: 0.85rem;
+  color: var(--nf-muted);
+}
+
+.nf-bot code {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+.nf-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 4vw, 56px) 24px;
+  text-align: center;
+}
+
+/* fixed digit width so the flicker never shifts the layout */
+.nf-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 clamp(18px, 3vw, 40px);
+  line-height: 0.8;
+  font-weight: 500;
+  font-size: min(40vw, 42vh);
+  letter-spacing: -0.04em;
+  user-select: none;
+  cursor: default;
+}
+
+.nf-digit {
+  display: block;
+  width: 0.6em;
+  text-align: center;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.nf-digit.nf-g {
+  color: var(--nf-accent);
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nf-digit.nf-held {
+  color: var(--nf-accent);
+  text-shadow: 0 0 60px rgba(255, 106, 61, 0.35);
+}
+
+.nf-mk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nf-mk svg {
+  display: block;
+  height: 0.76em;
+  width: auto;
+  color: var(--nf-fg);
+  transition: color 0.3s, filter 0.3s;
+}
+
+.nf-mk:hover svg {
+  color: var(--nf-accent);
+  filter: drop-shadow(0 0 40px rgba(255, 106, 61, 0.35));
+}
+
+.nf-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.nf-sub {
+  margin: 16px auto 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: #b5b5b5;
+  max-width: 40ch;
+  text-shadow: 0 0 14px #000, 0 0 28px #000;
+}
+
+.nf-path {
+  margin: 20px auto 0;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--nf-muted);
+  overflow-wrap: anywhere;
+  max-width: 70ch;
+}
+
+.nf-path b {
+  font-weight: 400;
+  color: var(--nf-accent);
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 10px;
+  background: var(--nf-fg);
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.25s;
+}
+
+.nf-btn span:last-child {
+  transition: transform 0.25s;
+}
+
+.nf-btn:hover {
+  background: var(--nf-accent);
+}
+
+.nf-btn:hover span:last-child {
+  transform: translateX(4px);
+}
+
+.nf-link {
+  font-size: 1.1rem;
+  color: var(--nf-muted);
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nf-link:hover {
+  color: var(--nf-fg);
+  border-color: var(--nf-fg);
+}
+
+.nf-keyhint {
+  border: 0;
+  padding: 0;
+  color: #5f5f5f;
+  font-size: 0.9rem;
+}
+
+.nf kbd {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.8rem;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 2px 7px;
+  color: var(--nf-muted);
+}
+
+@media (hover: none) {
+  .nf-keyhint {
+    display: none;
+  }
+}

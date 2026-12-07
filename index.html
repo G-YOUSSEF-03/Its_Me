@@ -21,6 +21,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="css/portfolio.css" />
   <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/notfound.css" />
 </head>
 
 <body>
@@ -148,7 +149,7 @@
           <p class="count" id="count" aria-live="polite"></p>
 
           <div class="list" id="workList">
-            <a class="row" href="#p1" data-k="site app"
+            <a class="row" href="#p1" data-404 data-k="site app"
               data-c="radial-gradient(circle at 20% 20%,#ffb199,transparent 55%),#ff6a3d" data-n="01">
               <span class="yr">2025</span>
               <div class="t">
@@ -161,7 +162,7 @@
               </div>
               <span class="go" aria-hidden="true">&rarr;</span>
             </a>
-            <a class="row" href="#p2" data-k="app"
+            <a class="row" href="#p2" data-404 data-k="app"
               data-c="radial-gradient(circle at 80% 30%,#fff,transparent 50%),#d9d9d9" data-n="02">
               <span class="yr">2025</span>
               <div class="t">
@@ -173,7 +174,7 @@
               </div>
               <span class="go" aria-hidden="true">&rarr;</span>
             </a>
-            <a class="row" href="#p3" data-k="site"
+            <a class="row" href="#p3" data-404 data-k="site"
               data-c="radial-gradient(circle at 30% 80%,#ffd9a0,transparent 55%),#ff9a4d" data-n="03">
               <span class="yr">2024</span>
               <div class="t">
@@ -185,7 +186,7 @@
               </div>
               <span class="go" aria-hidden="true">&rarr;</span>
             </a>
-            <a class="row" href="#p4" data-k="site"
+            <a class="row" href="#p4" data-404 data-k="site"
               data-c="radial-gradient(circle at 70% 70%,#bfe3ff,transparent 55%),#7cc0ff" data-n="04">
               <span class="yr">2024</span>
               <div class="t">
@@ -478,9 +479,65 @@
     </div>
   </div>
 
+  <!-- ==================== NOT FOUND (404) OVERLAY ==================== -->
+  <div id="nf" class="nf" role="dialog" aria-modal="true" aria-labelledby="nf-title" aria-hidden="true" hidden>
+    <canvas id="nf-field" class="nf-field" aria-hidden="true"></canvas>
+
+    <div class="nf-top">
+      <a class="nf-brand" href="#home" data-nf-close aria-label="Cipher, back to home">
+        <svg viewBox="40 48 150 208" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g fill="currentColor">
+            <path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z" />
+            <path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z" />
+            <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
+            <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
+            <path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z" />
+            <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
+            <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
+          </g>
+        </svg>
+        <span>Cipher</span>
+      </a>
+    </div>
+
+    <div class="nf-main">
+      <div class="nf-big" id="nf-big" aria-hidden="true">
+        <span class="nf-digit">4</span>
+        <span class="nf-mk"><svg viewBox="40 48 150 208" xmlns="http://www.w3.org/2000/svg">
+            <g fill="currentColor">
+              <path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z" />
+              <path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z" />
+              <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
+              <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
+              <path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z" />
+              <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
+              <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
+            </g>
+          </svg></span>
+        <span class="nf-digit">4</span>
+      </div>
+      <h2 id="nf-title" class="nf-title"><span class="nf-sr">Error 404. </span>This page can&rsquo;t be decoded.</h2>
+      <p class="nf-sub">The link is broken, or the page has moved. Let&rsquo;s get you back to something that works.</p>
+      <p class="nf-path" id="nf-path"></p>
+      <div class="nf-actions">
+        <a class="nf-btn" href="#home" id="nf-home" data-nf-close><span>Back to home</span><span
+            aria-hidden="true">&rarr;</span></a>
+        <a class="nf-link" href="#projects" data-nf-close>See my work</a>
+        <a class="nf-link" href="#contact" data-nf-close>Get in touch</a>
+        <span class="nf-keyhint nf-link">or press <kbd>H</kbd></span>
+      </div>
+    </div>
+
+    <div class="nf-bot">
+      <span>&copy; <span id="nf-year">2026</span> Cipher</span>
+      <code>error 404</code>
+    </div>
+  </div>
+
   <script src="js/landing.js" defer></script>
   <script src="js/sections.js" defer></script>
   <script src="js/portfolio.js" defer></script>
+  <script src="js/notfound.js" defer></script>
 </body>
 
 </html>
