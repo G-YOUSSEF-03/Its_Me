@@ -91,9 +91,6 @@
         tx = e.clientX + 28;
         ty = e.clientY - 105;
       });
-      r.addEventListener("click", function (e) {
-        e.preventDefault();
-      });
     });
 
     (function loop() {

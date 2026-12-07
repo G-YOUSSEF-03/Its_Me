@@ -328,6 +328,7 @@
 }
 
 .lp .row {
+  position: relative;
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 5fr) minmax(0, 4fr) auto;
   gap: 16px clamp(20px, 4vw, 56px);
@@ -335,6 +336,14 @@
   padding: clamp(26px, 3vw, 40px) 0;
   border-bottom: 1px solid var(--lp-line);
   cursor: pointer;
+}
+
+/* stretched link: the title/card links out, while the row stays a container */
+.lp .row-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 2px;
 }
 
 .lp .row[hidden] {
@@ -391,6 +400,22 @@
   border-radius: 5px;
 }
 
+.lp .tags i.tag-link {
+  position: relative;
+  z-index: 2;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.lp .tags i.tag-link:hover {
+  color: var(--lp-fg);
+  border-color: #777;
+}
+
+.lp .tags i.tag-link a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .lp .go {
   width: 44px;
   height: 44px;
@@ -407,12 +432,13 @@
 }
 
 .lp .row:hover .t h3,
-.lp .row:focus-visible .t h3 {
+.lp .row:focus-within .t h3 {
   transform: translateX(14px);
   color: var(--lp-accent);
 }
 
-.lp .row:hover .go {
+.lp .row:hover .go,
+.lp .row:focus-within .go {
   background: var(--lp-accent);
   border-color: var(--lp-accent);
   color: #000;
