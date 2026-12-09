@@ -1,526 +1,865 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cipher</title>
+    <meta
+      name="description"
+      content="Minimalist dark portfolio layout prototype."
+    />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cipher</title>
-  <meta name="description" content="Minimalist dark portfolio layout prototype." />
+    <!-- Branded SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="Cipher.svg" />
 
-  <!-- Branded SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="Cipher.svg" />
+    <!-- Site fonts + landing design fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/portfolio.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/notfound.css" />
+  </head>
 
-  <!-- Site fonts + landing design fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="css/portfolio.css" />
-  <link rel="stylesheet" href="css/landing.css" />
-  <link rel="stylesheet" href="css/notfound.css" />
-</head>
+  <body>
+    <a href="#main-content" class="skip-link button-sm">Skip to content</a>
 
-<body>
-  <a href="#main-content" class="skip-link button-sm">Skip to content</a>
+    <!-- ==================== FLOATING NAVIGATION ==================== -->
+    <div class="nav-wrapper">
+      <header class="floating-nav" role="banner">
+        <a
+          href="WhoAmI.html"
+          class="brand-link"
+          aria-label="Cipher, about me"
+        >
+          <img
+            src="Cipher.svg"
+            alt=""
+            width="24"
+            height="28"
+            class="brand-logo__img"
+            aria-hidden="true"
+          />
+          <span class="title-4">Cipher</span>
+        </a>
 
-  <!-- ==================== FLOATING NAVIGATION ==================== -->
-  <div class="nav-wrapper">
-    <header class="floating-nav" role="banner">
-      <a href="#home" class="brand-link" aria-label="Brand home">
-        <img src="Cipher.svg" alt="" width="24" height="28" class="brand-logo__img" aria-hidden="true" />
-        <span class="title-4">Cipher</span>
-      </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link title-5 is-active">Home</a>
+          <a href="#benefits" class="nav-link title-5">Benefits</a>
+          <a href="#projects" class="nav-link title-5">Work</a>
+          <a href="#process" class="nav-link title-5">Process</a>
+          <a href="#faq" class="nav-link title-5">FAQ</a>
+        </nav>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#home" class="nav-link title-5 is-active">Home</a>
-        <a href="#benefits" class="nav-link title-5">Benefits</a>
-        <a href="#projects" class="nav-link title-5">Work</a>
-        <a href="#process" class="nav-link title-5">Process</a>
-        <a href="#faq" class="nav-link title-5">FAQ</a>
+        <a href="#contact" class="btn-primary button-sm nav-cta">
+          Get in touch
+        </a>
+
+        <button
+          id="menuToggle"
+          type="button"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobilePanel"
+        >
+          <span class="menu-toggle__lines" aria-hidden="true">
+            <span class="menu-toggle__line menu-toggle__line--top"></span>
+            <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+          </span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Full Height Mobile Navigation Panel -->
+    <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
+      <nav class="mobile-panel__nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-panel__link heading-3">Home</a>
+        <a href="#benefits" class="mobile-panel__link heading-3">Benefits</a>
+        <a href="#projects" class="mobile-panel__link heading-3">Work</a>
+        <a href="#process" class="mobile-panel__link heading-3">Process</a>
+        <a href="#contact" class="mobile-panel__link heading-3">Get in touch</a>
       </nav>
+    </div>
 
-      <a href="#contact" class="btn-primary button-sm nav-cta">
-        Get in touch
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+      <!-- 1. HERO + BENEFITS (new landing design) -->
+      <div class="lp">
+        <section class="lp-hero" id="home" aria-label="Intro">
+          <canvas id="field" class="lp-field" aria-hidden="true"></canvas>
+          <div class="lp-wrap">
+            <svg
+              class="lp-mark"
+              viewBox="40 48 150 208"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g fill="currentColor">
+                <path
+                  d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"
+                />
+                <path
+                  d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"
+                />
+                <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
+                <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
+                <path
+                  d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"
+                />
+                <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
+                <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
+              </g>
+            </svg>
+            <h1
+              id="h1"
+              class="lp-title"
+              aria-label="Ideas in. Working code out."
+            >
+              <span class="ln" data-t="Ideas in." aria-hidden="true"></span>
+              <span
+                class="ln"
+                data-t="Working code out."
+                aria-hidden="true"
+              ></span>
+            </h1>
+            <div class="lp-bottom">
+              <p class="lp-lede">
+                Cipher is a creative developer and engineer. I build fast, clear
+                websites and web apps for founders and small teams.
+              </p>
+              <div class="lp-cta">
+                <a class="lp-btn" href="#contact"
+                  ><span>Start a project</span
+                  ><span aria-hidden="true">&rarr;</span></a
+                >
+                <span class="lp-proof"
+                  ><b>27</b> client projects delivered</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="lp-hint">move your cursor over the page</div>
+        </section>
+
+        <!-- 2. BENEFITS SECTION -->
+        <section class="lp-strengths" id="benefits">
+          <div class="lp-wrap">
+            <h2>What you get when we work together.</h2>
+            <div class="lp-cols">
+              <div class="lp-col">
+                <div class="lp-glyph" aria-hidden="true">( )</div>
+                <h3>Clear from day one</h3>
+                <p>
+                  A written scope, a fixed price and a timeline before any work
+                  starts. You always know what&rsquo;s next.
+                </p>
+              </div>
+              <div class="lp-col">
+                <div class="lp-glyph" aria-hidden="true">&lt;/&gt;</div>
+                <h3>Code you own</h3>
+                <p>
+                  Clean, documented work handed over in full, so you can edit
+                  it, host it or hand it to someone else.
+                </p>
+              </div>
+              <div class="lp-col">
+                <div class="lp-glyph" aria-hidden="true">{ }</div>
+                <h3>Built to last</h3>
+                <p>
+                  Fast pages, accessible by default and tested on real devices,
+                  so it still works well next year.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. STATEMENT -->
+        <section class="statement" id="statement">
+          <div class="lp-wrap">
+            <p id="st">
+              I build things that are fast, clear and made to last, so your idea
+              reaches people without getting in its own way.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. SELECTED WORK / PROJECTS -->
+        <section class="work" id="projects">
+          <div class="lp-wrap">
+            <div class="head">
+              <h2>Selected work</h2>
+              <div class="filters" role="group" aria-label="Filter projects">
+                <button type="button" aria-pressed="true" data-f="all">
+                  All
+                </button>
+                <button type="button" aria-pressed="false" data-f="site">
+                  Websites
+                </button>
+                <button type="button" aria-pressed="false" data-f="app">
+                  Web apps
+                </button>
+              </div>
+            </div>
+            <p class="count" id="count" aria-live="polite">2 projects</p>
+
+            <div class="list" id="workList">
+              <div
+                class="row"
+                data-k="site app"
+                data-c="radial-gradient(circle at 20% 20%,#ffb199,transparent 55%),#ff6a3d"
+                data-n="01"
+              >
+                <span class="yr">2026</span>
+                <div class="t">
+                  <h3>CasaCar</h3>
+                  <span>Website + web app</span>
+                </div>
+                <div class="d">
+                  <p>
+                    Full-stack car rental platform for the Moroccan market,
+                    combining a public booking site with an admin dashboard for
+                    fleets, agencies, and reservations.
+                  </p>
+                  <div class="tags">
+                    <i>React</i><i>Laravel</i><i>Tailwind CSS</i
+                    ><i class="tag-link"
+                      ><a
+                        href="https://github.com/G-YOUSSEF-03/CasaCar"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >GitHub</a
+                      ></i
+                    >
+                  </div>
+                </div>
+                <span class="go" aria-hidden="true">&rarr;</span>
+                <a
+                  class="row-hit"
+                  href="https://casacar-agences.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open the CasaCar live site (opens in a new tab)"
+                ></a>
+              </div>
+              <div
+                class="row"
+                data-k="site app"
+                data-c="radial-gradient(circle at 80% 30%,#fff,transparent 50%),#d9d9d9"
+                data-n="02"
+              >
+                <span class="yr">2026</span>
+                <div class="t">
+                  <h3>SCORE PACK</h3>
+                  <span>Website + web app</span>
+                </div>
+                <div class="d">
+                  <p>
+                    Investment project studies platform for a Moroccan
+                    consulting firm, featuring a bilingual showcase website,
+                    quote request system, and protected admin area.
+                  </p>
+                  <div class="tags">
+                    <i>JavaScript</i><i>PHP</i><i>Blade</i>
+                  </div>
+                </div>
+                <span class="go" aria-hidden="true">&rarr;</span>
+                <a
+                  class="row-hit"
+                  href="https://github.com/G-YOUSSEF-03/SCORE-PACK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open the SCORE PACK repository on GitHub (opens in a new tab)"
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="peek" id="peek" aria-hidden="true">
+          <em id="pn"></em><b id="pt"></b>
+        </div>
+
+        <!-- 5. HOW IT WORKS -->
+        <section class="process" id="process">
+          <div class="lp-wrap">
+            <h2>Three steps from idea to launch.</h2>
+            <div class="steps" id="steps">
+              <div class="rail" aria-hidden="true"><i id="fill"></i></div>
+              <div class="step">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <span class="no">Step 1</span>
+                  <h3>Discovery call</h3>
+                </div>
+                <div>
+                  <p>
+                    We talk through your goals, audience and deadline. You leave
+                    with a written scope and a fixed price.
+                  </p>
+                  <em>About 45 minutes</em>
+                </div>
+              </div>
+              <div class="step">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <span class="no">Step 2</span>
+                  <h3>Design &amp; build</h3>
+                </div>
+                <div>
+                  <p>
+                    I share progress every week, so you see the work take shape
+                    and can steer it before anything is final.
+                  </p>
+                  <em>Weekly check-ins</em>
+                </div>
+              </div>
+              <div class="step">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <span class="no">Step 3</span>
+                  <h3>Launch &amp; handoff</h3>
+                </div>
+                <div>
+                  <p>
+                    I launch it, hand over the code and documentation, and stay
+                    on for 30 days to fix anything that comes up.
+                  </p>
+                  <em>30 days of support</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PROOF -->
+        <section class="proof" id="proof">
+          <div class="lp-wrap">
+            <h2>The results so far.</h2>
+            <div class="nums">
+              <div class="num">
+                <b data-to="27" data-d="0">27</b
+                ><span>client projects delivered</span>
+              </div>
+              <div class="num">
+                <b data-to="99.4" data-d="1" data-s="%">99.4%</b
+                ><span>average Lighthouse performance score</span>
+              </div>
+              <div class="num">
+                <b data-to="14.2" data-d="1" data-s="ms">14.2ms</b
+                ><span>average server response time</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 7. FAQ (01 // Section) -->
+      <section class="faq reveal" id="faq">
+        <div class="side">
+          <span class="section-kicker caption-4">01 // Section</span>
+          <h2>Questions, answered.</h2>
+          <p>The things clients ask most before we start. Don’t see yours?</p>
+          <a href="#contact">Send me a message</a>
+        </div>
+
+        <div class="list" id="list">
+          <div class="item open">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="true"
+              aria-controls="a1"
+              id="q1"
+            >
+              <span>What does a project include?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a1" role="region" aria-labelledby="q1">
+              <div>
+                <p>
+                  Design, development and launch. You get a written scope up
+                  front that lists every page, feature and deliverable, plus a
+                  shared channel where we talk through the work as it happens.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="false"
+              aria-controls="a2"
+              id="q2"
+            >
+              <span>How long does it take?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a2" role="region" aria-labelledby="q2">
+              <div>
+                <p>
+                  A portfolio or landing site usually takes two to four weeks.
+                  Larger web apps take six to twelve. You get an exact timeline
+                  with milestones before anything starts.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="false"
+              aria-controls="a3"
+              id="q3"
+            >
+              <span>Are you available right now?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a3" role="region" aria-labelledby="q3">
+              <div>
+                <p>
+                  I take on a small number of projects at a time so each one
+                  gets full attention. Send a brief and I’ll tell you when I can
+                  start.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="false"
+              aria-controls="a4"
+              id="q4"
+            >
+              <span>How much does it cost?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a4" role="region" aria-labelledby="q4">
+              <div>
+                <p>
+                  Every project is quoted at a fixed price based on its scope,
+                  so there are no surprise invoices. You’ll have the number in
+                  writing before you commit to anything.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="false"
+              aria-controls="a5"
+              id="q5"
+            >
+              <span>What if I want changes?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a5" role="region" aria-labelledby="q5">
+              <div>
+                <p>
+                  Two rounds of revisions are included in every project. Work
+                  outside the agreed scope is quoted separately, so you always
+                  know the cost before I start.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <button
+              class="q"
+              type="button"
+              aria-expanded="false"
+              aria-controls="a6"
+              id="q6"
+            >
+              <span>Who owns the final work?</span>
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+            <div class="a" id="a6" role="region" aria-labelledby="q6">
+              <div>
+                <p>
+                  You do. Once the final payment is made, the code, designs and
+                  assets are yours, and I hand over everything you need to run
+                  and edit it yourself.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT (02 // Section) -->
+      <section class="contact reveal" id="contact">
+        <div class="intro">
+          <span class="section-kicker caption-4">02 // Section</span>
+          <h2>Tell me what you’re building.</h2>
+          <p>
+            Send a few lines about your project. No pitch deck needed, and no
+            obligation.
+          </p>
+          <ol class="next">
+            <li>
+              <b>1</b>
+              <div>
+                <strong>I read your brief</strong
+                ><span>Every message gets read by me, not a bot.</span>
+              </div>
+            </li>
+            <li>
+              <b>2</b>
+              <div>
+                <strong>I reply with questions or a time to talk</strong
+                ><span>Usually within two working days.</span>
+              </div>
+            </li>
+            <li>
+              <b>3</b>
+              <div>
+                <strong>You get a clear plan and price</strong
+                ><span>Scope, timeline and cost before anything starts.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="form" id="wrap">
+          <form id="f" novalidate>
+            <div class="field" id="fn">
+              <label for="name">Your name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+              />
+              <div class="err">Add your name so I know who to reply to.</div>
+            </div>
+            <div class="field" id="fe">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+              />
+              <div class="err">Enter a valid email address.</div>
+            </div>
+
+            <div class="legend" id="lg">What do you need?</div>
+            <div class="chips" role="group" aria-labelledby="lg">
+              <label
+                ><input type="radio" name="type" value="Website" checked /><span
+                  >Website</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="type" value="Web app" /><span
+                  >Web app</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="type" value="Design" /><span
+                  >Design</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="type" value="Not sure yet" /><span
+                  >Not sure yet</span
+                ></label
+              >
+            </div>
+
+            <div class="field" id="fb">
+              <label for="brief">Project brief</label>
+              <textarea
+                id="brief"
+                name="brief"
+                placeholder="What are you making, who is it for, and when do you need it?"
+              ></textarea>
+              <div class="err">A sentence or two is enough.</div>
+            </div>
+
+            <button class="send" type="submit">
+              <span>Send brief</span><span aria-hidden="true">→</span>
+            </button>
+            <p class="fine">
+              Your details are only used to reply to this message.
+            </p>
+          </form>
+
+          <div class="done" role="status">
+            <h3>Brief received.</h3>
+            <p>
+              Thanks, <span id="who"></span>. I’ll get back to you at
+              <span id="to"></span> within two working days.
+            </p>
+            <button type="button" id="again">Send another</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="cipher-footer">
+      <section class="cta">
+        <h2>Got something worth building? Let’s talk.</h2>
+        <div class="mail">
+          <a id="email" href="mailto:youssefelgourari1@gmail.com"
+            >youssefelgourari1@gmail.com</a
+          >
+          <button class="copy" id="copy" type="button">Copy email</button>
+        </div>
+      </section>
+
+      <section class="cols">
+        <div class="bio-col">
+          <p class="bio">Cipher is a creative developer and engineer.</p>
+          <a
+            href="/cipher"
+            data-404="/cipher"
+            class="bio-logo-link"
+            aria-label="Cipher logo, open page"
+          >
+            <img
+              src="Cipher.svg"
+              alt=""
+              class="bio-logo"
+              decoding="async"
+            />
+          </a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#projects">Projects &amp; Lab</a></li>
+            <li><a href="#benefits">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Elsewhere</h3>
+          <ul>
+            <li>
+              <a href="https://x.com/Youssefyg7" rel="me" class="social-link">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 256 256"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37L42.08,210.62a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"
+                  />
+                </svg>
+                <span>X</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/G-YOUSSEF-03"
+                rel="me"
+                class="social-link"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 256 256"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/youssef-elgourari/"
+                rel="me"
+                class="social-link"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 256 256"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Based in</h3>
+          <ul>
+            <li>Casablanca, Morocco</li>
+            <li class="clock" id="clock" aria-live="off">--:--:--</li>
+          </ul>
+        </div>
+      </section>
+
+      <a
+        class="mark"
+        href="/cipher"
+        data-404="/cipher"
+        aria-label="Cipher logo, open page"
+      >
+        <img src="Cipher.svg" alt="" class="mark-logo" decoding="async" />
+        <span>CIPHER</span>
       </a>
 
-      <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle navigation menu"
-        aria-expanded="false" aria-controls="mobilePanel">
-        <span class="menu-toggle__lines" aria-hidden="true">
-          <span class="menu-toggle__line menu-toggle__line--top"></span>
-          <span class="menu-toggle__line menu-toggle__line--bottom"></span>
-        </span>
-      </button>
-    </header>
-  </div>
+      <div class="legal">
+        <span>&copy; <span id="yearSpan"></span> Cipher</span>
 
-  <!-- Full Height Mobile Navigation Panel -->
-  <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
-    <nav class="mobile-panel__nav" aria-label="Mobile navigation">
-      <a href="#home" class="mobile-panel__link heading-3">Home</a>
-      <a href="#benefits" class="mobile-panel__link heading-3">Benefits</a>
-      <a href="#projects" class="mobile-panel__link heading-3">Work</a>
-      <a href="#process" class="mobile-panel__link heading-3">Process</a>
-      <a href="#contact" class="mobile-panel__link heading-3">Get in touch</a>
-    </nav>
-  </div>
+        <nav aria-label="Legal">
+          <button type="button" data-legal="privacy">Privacy Policy</button>
+          <button type="button" data-legal="terms">Terms</button>
+        </nav>
+      </div>
+    </footer>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="main-content">
-    <!-- 1. HERO + BENEFITS (new landing design) -->
-    <div class="lp">
-      <section class="lp-hero" id="home" aria-label="Intro">
-        <canvas id="field" class="lp-field" aria-hidden="true"></canvas>
-        <div class="lp-wrap">
-          <svg class="lp-mark" viewBox="40 48 150 208" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Legal Modal -->
+    <div
+      id="legalModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-card">
+        <h2 id="legalTitle" class="heading-5"></h2>
+        <p
+          id="legalBody"
+          class="body-6"
+          style="color: var(--text-secondary); margin: 0"
+        ></p>
+        <div>
+          <button id="closeLegal" type="button" class="btn-secondary button-sm">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NOT FOUND (404) OVERLAY ==================== -->
+    <div
+      id="nf"
+      class="nf"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="nf-title"
+      aria-hidden="true"
+      hidden
+    >
+      <canvas id="nf-field" class="nf-field" aria-hidden="true"></canvas>
+
+      <div class="nf-top">
+        <a
+          class="nf-brand"
+          href="#home"
+          data-nf-close
+          aria-label="Cipher, back to home"
+        >
+          <svg
+            viewBox="40 48 150 208"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+          >
             <g fill="currentColor">
-              <path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z" />
-              <path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z" />
+              <path
+                d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"
+              />
+              <path
+                d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"
+              />
               <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
               <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
-              <path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z" />
+              <path
+                d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"
+              />
               <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
               <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
             </g>
           </svg>
-          <h1 id="h1" class="lp-title" aria-label="Ideas in. Working code out.">
-            <span class="ln" data-t="Ideas in." aria-hidden="true"></span>
-            <span class="ln" data-t="Working code out." aria-hidden="true"></span>
-          </h1>
-          <div class="lp-bottom">
-            <p class="lp-lede">Cipher is a creative developer and engineer. I build fast, clear websites and web apps
-              for founders and small teams.</p>
-            <div class="lp-cta">
-              <a class="lp-btn" href="#contact"><span>Start a project</span><span aria-hidden="true">&rarr;</span></a>
-              <span class="lp-proof"><b>27</b> client projects delivered</span>
-            </div>
-          </div>
-        </div>
-        <div class="lp-hint">move your cursor over the page</div>
-      </section>
-
-      <!-- 2. BENEFITS SECTION -->
-      <section class="lp-strengths" id="benefits">
-        <div class="lp-wrap">
-          <h2>What you get when we work together.</h2>
-          <div class="lp-cols">
-            <div class="lp-col">
-              <div class="lp-glyph" aria-hidden="true">( )</div>
-              <h3>Clear from day one</h3>
-              <p>A written scope, a fixed price and a timeline before any work starts. You always know what&rsquo;s next.
-              </p>
-            </div>
-            <div class="lp-col">
-              <div class="lp-glyph" aria-hidden="true">&lt;/&gt;</div>
-              <h3>Code you own</h3>
-              <p>Clean, documented work handed over in full, so you can edit it, host it or hand it to someone else.</p>
-            </div>
-            <div class="lp-col">
-              <div class="lp-glyph" aria-hidden="true">{ }</div>
-              <h3>Built to last</h3>
-              <p>Fast pages, accessible by default and tested on real devices, so it still works well next year.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. STATEMENT -->
-      <section class="statement" id="statement">
-        <div class="lp-wrap">
-          <p id="st">I build things that are fast, clear and made to last, so your idea reaches people without getting in
-            its own way.</p>
-        </div>
-      </section>
-
-      <!-- 4. SELECTED WORK / PROJECTS -->
-      <section class="work" id="projects">
-        <div class="lp-wrap">
-          <div class="head">
-            <h2>Selected work</h2>
-            <div class="filters" role="group" aria-label="Filter projects">
-              <button type="button" aria-pressed="true" data-f="all">All</button>
-              <button type="button" aria-pressed="false" data-f="site">Websites</button>
-              <button type="button" aria-pressed="false" data-f="app">Web apps</button>
-            </div>
-          </div>
-          <p class="count" id="count" aria-live="polite">2 projects</p>
-
-          <div class="list" id="workList">
-            <div class="row" data-k="site app"
-              data-c="radial-gradient(circle at 20% 20%,#ffb199,transparent 55%),#ff6a3d" data-n="01">
-              <span class="yr">2026</span>
-              <div class="t">
-                <h3>CasaCar</h3><span>Website + web app</span>
-              </div>
-              <div class="d">
-                <p>Full-stack car rental platform for the Moroccan market, combining a public booking site with an
-                  admin dashboard for fleets, agencies, and reservations.</p>
-                <div class="tags"><i>React</i><i>Laravel</i><i>Tailwind CSS</i><i class="tag-link"><a
-                      href="https://github.com/G-YOUSSEF-03/CasaCar" target="_blank"
-                      rel="noopener noreferrer">GitHub</a></i></div>
-              </div>
-              <span class="go" aria-hidden="true">&rarr;</span>
-              <a class="row-hit" href="https://casacar-agences.vercel.app/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open the CasaCar live site (opens in a new tab)"></a>
-            </div>
-            <div class="row" data-k="site app"
-              data-c="radial-gradient(circle at 80% 30%,#fff,transparent 50%),#d9d9d9" data-n="02">
-              <span class="yr">2026</span>
-              <div class="t">
-                <h3>SCORE PACK</h3><span>Website + web app</span>
-              </div>
-              <div class="d">
-                <p>Investment project studies platform for a Moroccan consulting firm, featuring a bilingual showcase
-                  website, quote request system, and protected admin area.</p>
-                <div class="tags"><i>JavaScript</i><i>PHP</i><i>Blade</i></div>
-              </div>
-              <span class="go" aria-hidden="true">&rarr;</span>
-              <a class="row-hit" href="https://github.com/G-YOUSSEF-03/SCORE-PACK" target="_blank"
-                rel="noopener noreferrer" aria-label="Open the SCORE PACK repository on GitHub (opens in a new tab)"></a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="peek" id="peek" aria-hidden="true"><em id="pn"></em><b id="pt"></b></div>
-
-      <!-- 5. HOW IT WORKS -->
-      <section class="process" id="process">
-        <div class="lp-wrap">
-          <h2>Three steps from idea to launch.</h2>
-          <div class="steps" id="steps">
-            <div class="rail" aria-hidden="true"><i id="fill"></i></div>
-            <div class="step">
-              <span class="dot" aria-hidden="true"></span>
-              <div><span class="no">Step 1</span>
-                <h3>Discovery call</h3>
-              </div>
-              <div>
-                <p>We talk through your goals, audience and deadline. You leave with a written scope and a fixed price.
-                </p><em>About 45 minutes</em>
-              </div>
-            </div>
-            <div class="step">
-              <span class="dot" aria-hidden="true"></span>
-              <div><span class="no">Step 2</span>
-                <h3>Design &amp; build</h3>
-              </div>
-              <div>
-                <p>I share progress every week, so you see the work take shape and can steer it before anything is
-                  final.</p><em>Weekly check-ins</em>
-              </div>
-            </div>
-            <div class="step">
-              <span class="dot" aria-hidden="true"></span>
-              <div><span class="no">Step 3</span>
-                <h3>Launch &amp; handoff</h3>
-              </div>
-              <div>
-                <p>I launch it, hand over the code and documentation, and stay on for 30 days to fix anything that comes
-                  up.</p><em>30 days of support</em>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. PROOF -->
-      <section class="proof" id="proof">
-        <div class="lp-wrap">
-          <h2>The results so far.</h2>
-          <div class="nums">
-            <div class="num"><b data-to="27" data-d="0">27</b><span>client projects delivered</span></div>
-            <div class="num"><b data-to="99.4" data-d="1" data-s="%">99.4%</b><span>average Lighthouse performance
-                score</span></div>
-            <div class="num"><b data-to="14.2" data-d="1" data-s="ms">14.2ms</b><span>average server response
-                time</span></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 7. FAQ (01 // Section) -->
-    <section class="faq reveal" id="faq">
-      <div class="side">
-        <span class="section-kicker caption-4">01 // Section</span>
-        <h2>Questions, answered.</h2>
-        <p>The things clients ask most before we start. Don’t see yours?</p>
-        <a href="#contact">Send me a message</a>
+          <span>Cipher</span>
+        </a>
       </div>
 
-      <div class="list" id="list">
-        <div class="item open">
-          <button class="q" type="button" aria-expanded="true" aria-controls="a1" id="q1">
-            <span>What does a project include?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a1" role="region" aria-labelledby="q1">
-            <div>
-              <p>Design, development and launch. You get a written scope up front that lists every page, feature and deliverable, plus a shared channel where we talk through the work as it happens.</p>
-            </div>
-          </div>
+      <div class="nf-main">
+        <div class="nf-big" id="nf-big" aria-hidden="true">
+          <span class="nf-digit">4</span>
+          <span class="nf-mk"
+            ><svg viewBox="40 48 150 208" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor">
+                <path
+                  d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"
+                />
+                <path
+                  d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"
+                />
+                <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
+                <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
+                <path
+                  d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"
+                />
+                <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
+                <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
+              </g></svg
+          ></span>
+          <span class="nf-digit">4</span>
         </div>
-        <div class="item">
-          <button class="q" type="button" aria-expanded="false" aria-controls="a2" id="q2">
-            <span>How long does it take?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a2" role="region" aria-labelledby="q2">
-            <div>
-              <p>A portfolio or landing site usually takes two to four weeks. Larger web apps take six to twelve. You get an exact timeline with milestones before anything starts.</p>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3">
-            <span>Are you available right now?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a3" role="region" aria-labelledby="q3">
-            <div>
-              <p>I take on a small number of projects at a time so each one gets full attention. Send a brief and I’ll tell you when I can start.</p>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4">
-            <span>How much does it cost?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a4" role="region" aria-labelledby="q4">
-            <div>
-              <p>Every project is quoted at a fixed price based on its scope, so there are no surprise invoices. You’ll have the number in writing before you commit to anything.</p>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <button class="q" type="button" aria-expanded="false" aria-controls="a5" id="q5">
-            <span>What if I want changes?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a5" role="region" aria-labelledby="q5">
-            <div>
-              <p>Two rounds of revisions are included in every project. Work outside the agreed scope is quoted separately, so you always know the cost before I start.</p>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <button class="q" type="button" aria-expanded="false" aria-controls="a6" id="q6">
-            <span>Who owns the final work?</span>
-            <span class="icon" aria-hidden="true"></span>
-          </button>
-          <div class="a" id="a6" role="region" aria-labelledby="q6">
-            <div>
-              <p>You do. Once the final payment is made, the code, designs and assets are yours, and I hand over everything you need to run and edit it yourself.</p>
-            </div>
-          </div>
+        <h2 id="nf-title" class="nf-title">
+          <span class="nf-sr">Error 404. </span>This page can&rsquo;t be
+          decoded.
+        </h2>
+        <p class="nf-sub">
+          The link is broken, or the page has moved. Let&rsquo;s get you back to
+          something that works.
+        </p>
+        <p class="nf-path" id="nf-path"></p>
+        <div class="nf-actions">
+          <a class="nf-btn" href="#home" id="nf-home" data-nf-close
+            ><span>Back to home</span><span aria-hidden="true">&rarr;</span></a
+          >
+          <a class="nf-link" href="#projects" data-nf-close>See my work</a>
+          <a class="nf-link" href="#contact" data-nf-close>Get in touch</a>
+          <span class="nf-keyhint nf-link">or press <kbd>H</kbd></span>
         </div>
       </div>
-    </section>
 
-    <!-- 8. CONTACT (02 // Section) -->
-    <section class="contact reveal" id="contact">
-      <div class="intro">
-        <span class="section-kicker caption-4">02 // Section</span>
-        <h2>Tell me what you’re building.</h2>
-        <p>Send a few lines about your project. No pitch deck needed, and no obligation.</p>
-        <ol class="next">
-          <li><b>1</b><div><strong>I read your brief</strong><span>Every message gets read by me, not a bot.</span></div></li>
-          <li><b>2</b><div><strong>I reply with questions or a time to talk</strong><span>Usually within two working days.</span></div></li>
-          <li><b>3</b><div><strong>You get a clear plan and price</strong><span>Scope, timeline and cost before anything starts.</span></div></li>
-        </ol>
-      </div>
-
-      <div class="form" id="wrap">
-        <form id="f" novalidate>
-          <div class="field" id="fn">
-            <label for="name">Your name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
-            <div class="err">Add your name so I know who to reply to.</div>
-          </div>
-          <div class="field" id="fe">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-            <div class="err">Enter a valid email address.</div>
-          </div>
-
-          <div class="legend" id="lg">What do you need?</div>
-          <div class="chips" role="group" aria-labelledby="lg">
-            <label><input type="radio" name="type" value="Website" checked><span>Website</span></label>
-            <label><input type="radio" name="type" value="Web app"><span>Web app</span></label>
-            <label><input type="radio" name="type" value="Design"><span>Design</span></label>
-            <label><input type="radio" name="type" value="Not sure yet"><span>Not sure yet</span></label>
-          </div>
-
-          <div class="field" id="fb">
-            <label for="brief">Project brief</label>
-            <textarea id="brief" name="brief" placeholder="What are you making, who is it for, and when do you need it?"></textarea>
-            <div class="err">A sentence or two is enough.</div>
-          </div>
-
-          <button class="send" type="submit"><span>Send brief</span><span aria-hidden="true">→</span></button>
-          <p class="fine">Your details are only used to reply to this message.</p>
-        </form>
-
-        <div class="done" role="status">
-          <h3>Brief received.</h3>
-          <p>Thanks, <span id="who"></span>. I’ll get back to you at <span id="to"></span> within two working days.</p>
-          <button type="button" id="again">Send another</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="cipher-footer">
-    <section class="cta">
-      <h2>Got something worth building? Let’s talk.</h2>
-      <div class="mail">
-        <a id="email" href="mailto:youssefelgourari1@gmail.com">youssefelgourari1@gmail.com</a>
-        <button class="copy" id="copy" type="button">Copy email</button>
-      </div>
-    </section>
-
-    <section class="cols">
-      <div class="bio-col">
-        <p class="bio">Cipher is a creative developer and engineer.</p>
-        <img src="Cipher.svg" alt="Cipher logo" class="bio-logo" decoding="async" />
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#projects">Work</a></li>
-          <li><a href="#projects">Projects &amp; Lab</a></li>
-          <li><a href="#benefits">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Elsewhere</h3>
-        <ul>
-          <li>
-            <a href="https://x.com/Youssefyg7" rel="me" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37L42.08,210.62a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
-              </svg>
-              <span>X</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/G-YOUSSEF-03" rel="me" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                <path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/youssef-elgourari/" rel="me" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <h3>Based in</h3>
-        <ul>
-          <li>Casablanca, Morocco</li>
-          <li class="clock" id="clock" aria-live="off">--:--:--</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="mark" aria-hidden="true">
-      <img src="Cipher.svg" alt="" class="mark-logo" decoding="async" />
-      <span>CIPHER</span>
-    </div>
-
-    <div class="legal">
-      <span>&copy; <span id="yearSpan"></span> Cipher</span>
-
-      <nav aria-label="Legal">
-        <button type="button" data-legal="privacy">Privacy Policy</button>
-        <button type="button" data-legal="terms">Terms</button>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- Legal Modal -->
-  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle"
-    aria-hidden="true">
-    <div class="modal-card">
-      <h2 id="legalTitle" class="heading-5"></h2>
-      <p id="legalBody" class="body-6" style="color: var(--text-secondary); margin: 0;"></p>
-      <div>
-        <button id="closeLegal" type="button" class="btn-secondary button-sm">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== NOT FOUND (404) OVERLAY ==================== -->
-  <div id="nf" class="nf" role="dialog" aria-modal="true" aria-labelledby="nf-title" aria-hidden="true" hidden>
-    <canvas id="nf-field" class="nf-field" aria-hidden="true"></canvas>
-
-    <div class="nf-top">
-      <a class="nf-brand" href="#home" data-nf-close aria-label="Cipher, back to home">
-        <svg viewBox="40 48 150 208" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <g fill="currentColor">
-            <path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z" />
-            <path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z" />
-            <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
-            <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
-            <path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z" />
-            <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
-            <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
-          </g>
-        </svg>
-        <span>Cipher</span>
-      </a>
-    </div>
-
-    <div class="nf-main">
-      <div class="nf-big" id="nf-big" aria-hidden="true">
-        <span class="nf-digit">4</span>
-        <span class="nf-mk"><svg viewBox="40 48 150 208" xmlns="http://www.w3.org/2000/svg">
-            <g fill="currentColor">
-              <path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z" />
-              <path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z" />
-              <rect x="64" y="130" width="2.5" height="44" rx="1.25" />
-              <path d="M 121 103 L 127 103 L 107 159 L 101 159 Z" />
-              <path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z" />
-              <rect x="161.5" y="130" width="2.5" height="36" rx="1.25" />
-              <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
-            </g>
-          </svg></span>
-        <span class="nf-digit">4</span>
-      </div>
-      <h2 id="nf-title" class="nf-title"><span class="nf-sr">Error 404. </span>This page can&rsquo;t be decoded.</h2>
-      <p class="nf-sub">The link is broken, or the page has moved. Let&rsquo;s get you back to something that works.</p>
-      <p class="nf-path" id="nf-path"></p>
-      <div class="nf-actions">
-        <a class="nf-btn" href="#home" id="nf-home" data-nf-close><span>Back to home</span><span
-            aria-hidden="true">&rarr;</span></a>
-        <a class="nf-link" href="#projects" data-nf-close>See my work</a>
-        <a class="nf-link" href="#contact" data-nf-close>Get in touch</a>
-        <span class="nf-keyhint nf-link">or press <kbd>H</kbd></span>
+      <div class="nf-bot">
+        <span>&copy; <span id="nf-year">2026</span> Cipher</span>
+        <code>error 404</code>
       </div>
     </div>
 
-    <div class="nf-bot">
-      <span>&copy; <span id="nf-year">2026</span> Cipher</span>
-      <code>error 404</code>
-    </div>
-  </div>
-
-  <script src="js/landing.js" defer></script>
-  <script src="js/sections.js" defer></script>
-  <script src="js/portfolio.js" defer></script>
-  <script src="js/notfound.js" defer></script>
-</body>
-
+    <script src="js/landing.js" defer></script>
+    <script src="js/sections.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
+    <script src="js/notfound.js" defer></script>
+  </body>
 </html>

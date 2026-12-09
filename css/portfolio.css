@@ -1450,6 +1450,11 @@ textarea {
   display: block;
 }
 
+.cipher-footer .bio-logo-link {
+  display: inline-block;
+  border-radius: 4px;
+}
+
 .cipher-footer .social-link {
   display: inline-flex;
   align-items: center;
@@ -1481,10 +1486,14 @@ textarea {
 
 /* 3 — wordmark, cropped by the page edge */
 .cipher-footer .mark {
+  display: block;
   margin: 0 calc(clamp(20px, 3vw, 40px) * -1);
   height: clamp(90px, 19.5vw, 330px);
   overflow: hidden;
   position: relative;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
   user-select: none;
 }
 
