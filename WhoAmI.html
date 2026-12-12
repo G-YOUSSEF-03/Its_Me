@@ -35,7 +35,7 @@ button{font:inherit;color:inherit}
 /* portrait */
 .photo{position:sticky;top:32px}
 .frame{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0d0d0d;border:1px solid var(--line);display:grid;place-items:center}
-.frame .ph{width:34%;color:#2a2a2a}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
 .frame:hover img{filter:none}
 .tag{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:.8rem;color:#fff;mix-blend-mode:difference}
@@ -89,9 +89,9 @@ h2{margin:clamp(48px,6vw,88px) 0 0;font-weight:400;font-size:.95rem;color:var(--
   <main class="about">
     <aside class="photo">
       <div class="frame">
-        <svg class="ph" viewBox="40 48 150 208" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z"/><path d="M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z"/><rect x="64" y="130" width="2.5" height="44" rx="1.25"/><path d="M 121 103 L 127 103 L 107 159 L 101 159 Z"/><path d="M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z"/><rect x="161.5" y="130" width="2.5" height="36" rx="1.25"/><rect x="137" y="194" width="2.5" height="58" rx="1.25"/></g></svg>
-        <!-- put your photo at /photo.jpg; until then the logo shows -->
+        <!-- optional: put your photo at /photo.jpg, it shows behind the pixel logo -->
         <img src="photo.jpg" alt="Portrait of Cipher" onerror="this.remove()">
+        <canvas id="px" role="img" aria-label="The Cipher logo drawn in pixels. Move your cursor over it to light them up."></canvas>
         <span class="tag">Casablanca, MA</span>
       </div>
       <div class="meta"><span>Local time</span><span id="clock">--:--:--</span></div>
@@ -176,6 +176,65 @@ h2{margin:clamp(48px,6vw,88px) 0 0;font-weight:400;font-size:.95rem;color:var(--
     })(st);
   }
   if(!reduce){decode();document.getElementById('h1').addEventListener('mouseenter',decode)}
+
+  /* pixel logo: a grid of cells; the logo cells are solid, and any cell the pointer touches changes colour, then fades back */
+  var cv=document.getElementById('px'),cx=cv.getContext('2d'),frame=cv.parentNode;
+  var C=56,R=70,S=4,cell=1,dpr=1,N=C*R,on=[],heat=[],hue=[],onList=[],lx=null,ly=null;
+  var PAL=[[255,106,61],[255,138,77],[255,177,153],[255,217,160]],WHITE=[242,242,242];
+  var P=['M 101 52 C 138 51, 179 75, 183 121 C 187 166, 154 203, 111 204 C 71 205, 42 173, 44 132 C 46 98, 67 74, 96 67 C 102 66, 105 74, 99 77 C 75 84, 57 104, 56 132 C 55 166, 79 193, 111 192 C 147 191, 174 159, 171 121 C 167 84, 134 65, 98 61 C 92 60, 93 52, 101 52 Z','M 96 112 L 73 130 L 96 148 L 92 153 L 64 130 L 92 107 Z','M 121 103 L 127 103 L 107 159 L 101 159 Z','M 132 112 L 155 130 L 132 148 L 136 153 L 164 130 L 136 107 Z'];
+  var RC=[[64,130,2.5,44],[161.5,130,2.5,36],[137,194,2.5,58]];
+  (function raster(){
+    var oc=document.createElement('canvas');oc.width=C*S;oc.height=R*S;
+    var o=oc.getContext('2d'),sc=(R*S*.8)/208;
+    o.translate(C*S/2-113.5*sc,R*S/2-152*sc);o.scale(sc,sc);o.fillStyle='#000';
+    P.forEach(function(d){o.fill(new Path2D(d))});
+    RC.forEach(function(r){o.fillRect(r[0],r[1],r[2],r[3])});
+    var d=o.getImageData(0,0,C*S,R*S).data,W=C*S;
+    for(var i=0;i<N;i++){
+      var cxn=i%C,cyn=(i/C)|0,sum=0;
+      for(var y=0;y<S;y++)for(var x=0;x<S;x++)sum+=d[((cyn*S+y)*W+cxn*S+x)*4+3];
+      on[i]=sum/(255*S*S)>.3;heat[i]=0;hue[i]=0;if(on[i])onList.push(i);
+    }
+  })();
+  function size(){
+    var w=frame.clientWidth,h=frame.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=w*dpr;cv.height=h*dpr;cell=w/C;
+  }
+  function splash(px,py,rad,p){
+    var x0=Math.max(0,Math.floor(px-rad)),x1=Math.min(C-1,Math.ceil(px+rad)),
+        y0=Math.max(0,Math.floor(py-rad)),y1=Math.min(R-1,Math.ceil(py+rad));
+    for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){
+      var d=Math.hypot(x+.5-px,y+.5-py);if(d>rad)continue;
+      var i=y*C+x,t=(1-d/rad)*(p-Math.random()*.35);
+      if(t>heat[i]){if(heat[i]<.25)hue[i]=(Math.random()*PAL.length)|0;heat[i]=t}
+    }
+  }
+  function pointer(e,rad,p){
+    var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/cell,py=(e.clientY-r.top)/cell;
+    if(lx!==null){var dx=px-lx,dy=py-ly,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/2));
+      for(var k=1;k<=n;k++)splash(lx+dx*k/n,ly+dy*k/n,rad,p)}else splash(px,py,rad,p);
+    lx=px;ly=py;
+  }
+  cv.addEventListener('pointermove',function(e){pointer(e,6.5,1.15)});
+  cv.addEventListener('pointerdown',function(e){lx=null;pointer(e,15,1.4);lx=null});
+  cv.addEventListener('pointerleave',function(){lx=null});
+  function mix(a,b,t){return 'rgb('+((a[0]+(b[0]-a[0])*t)|0)+','+((a[1]+(b[1]-a[1])*t)|0)+','+((a[2]+(b[2]-a[2])*t)|0)+')'}
+  function frameDraw(){
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cv.width,cv.height);
+    var gap=cell>6?1.2:.7,s=cell-gap;
+    if(!reduce){for(var k=0;k<2;k++){var j=onList[(Math.random()*onList.length)|0];if(heat[j]<.3){heat[j]=.85;hue[j]=(Math.random()*PAL.length)|0}}}
+    for(var i=0;i<N;i++){
+      var h=heat[i],x=(i%C)*cell,y=((i/C)|0)*cell;
+      if(h>0){h*=.945;heat[i]=h<.02?0:h}
+      if(on[i]){cx.fillStyle=h>.03?mix(WHITE,PAL[hue[i]],Math.min(1,h*1.6)):'rgb(242,242,242)'}
+      else{cx.fillStyle=h>.05?'rgba('+PAL[hue[i]][0]+','+PAL[hue[i]][1]+','+PAL[hue[i]][2]+','+Math.min(.7,h*.7)+')':'rgba(255,255,255,.045)'}
+      cx.fillRect(x,y,s,s);
+    }
+    requestAnimationFrame(frameDraw);
+  }
+  size();window.addEventListener('resize',size);
+  if(window.ResizeObserver)new ResizeObserver(size).observe(frame);
+  requestAnimationFrame(frameDraw);
 })();
 </script>
 </body>
