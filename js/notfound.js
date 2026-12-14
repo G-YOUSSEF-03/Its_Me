@@ -148,7 +148,7 @@
         ctx.fillStyle = "#000";
         ctx.fillRect(x, y, CW, CHH);
         ctx.fillStyle =
-          k > 0.55 ? "rgba(255,106,61," + (0.3 + k * 0.6) + ")" : "rgba(255,255,255," + (0.06 + k * 0.4) + ")";
+          k > 0.55 ? "rgba(232,123,200," + (0.3 + k * 0.6) + ")" : "rgba(255,255,255," + (0.06 + k * 0.4) + ")";
         ctx.fillText(grid[i], x + 3, y + CHH / 2);
       }
   }

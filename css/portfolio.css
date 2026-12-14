@@ -19,6 +19,10 @@
   --text-muted: #8A8A8A;
   --text-subtle: rgba(255, 255, 255, 0.3);
 
+  /* Accent */
+  --accent: #e87bc8;
+  --accent-soft: rgba(232, 123, 200, 0.16);
+
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.24);
@@ -429,38 +433,76 @@ textarea {
   z-index: 100;
   display: flex;
   justify-content: center;
-  padding: 0 var(--space-200);
+  padding: 0 clamp(16px, 2.5vw, 40px);
   pointer-events: none;
+}
+
+/* soft accent glow sitting behind the pill, like the reference */
+.nav-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  width: min(980px, 82vw);
+  height: 220px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    var(--accent-soft),
+    transparent 70%
+  );
+  filter: blur(24px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .floating-nav {
   pointer-events: auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-300);
-  padding: var(--space-75) var(--space-200);
-  background-color: rgba(24, 24, 24, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  gap: var(--space-400);
+  width: 100%;
+  max-width: 1360px;
+  padding: 9px 9px 9px 22px;
+  background-color: rgba(9, 9, 9, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 50px -28px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-75);
+  gap: var(--space-100);
+  justify-self: start;
   color: var(--text-primary);
   text-decoration: none;
   padding: var(--space-50);
-  border-radius: 8px;
+  border-radius: 10px;
+  transition: opacity 300ms var(--ease-base);
+}
+
+.brand-link:hover {
+  opacity: 0.82;
 }
 
 .brand-logo__img {
-  width: 24px;
-  height: 28px;
+  width: 21px;
+  height: 25px;
   object-fit: contain;
   display: block;
+}
+
+.brand-link .title-4 {
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .brand-link:focus-visible {
@@ -471,7 +513,8 @@ textarea {
 .nav-links {
   display: none;
   align-items: center;
-  gap: var(--space-200);
+  justify-self: center;
+  gap: clamp(20px, 2.4vw, 38px);
 }
 
 @media (min-width: 860px) {
@@ -481,35 +524,103 @@ textarea {
 }
 
 .nav-link {
-  color: var(--text-muted);
+  color: #a3a3a3;
+  font-size: 0.8125rem;
   text-decoration: none;
-  padding: var(--space-50) var(--space-75);
+  padding: var(--space-50) 0;
   border-radius: 8px;
-  transition: color 300ms var(--ease-base), background-color 300ms var(--ease-base);
+  transition: color 300ms var(--ease-base);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: var(--bg-elevated);
+  background-color: transparent;
 }
 
 .nav-link.is-active {
   color: var(--text-primary);
-  background-color: var(--bg-subtle);
+  background-color: transparent;
 }
 
 .nav-link:focus-visible {
   outline: 2px solid var(--text-primary);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
-.nav-cta {
+/* Right-hand cluster: quiet text link + white pill CTA */
+.nav-actions {
   display: none;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(12px, 1.4vw, 20px);
 }
 
 @media (min-width: 860px) {
-  .nav-cta {
-    display: inline-flex;
+  .nav-actions {
+    display: flex;
+  }
+}
+
+.nav-signin {
+  color: #c7c7c7;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  padding: var(--space-75) var(--space-50);
+  white-space: nowrap;
+  transition: color 300ms var(--ease-base);
+}
+
+.nav-signin:hover {
+  color: var(--text-primary);
+}
+
+.nav-signin:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  background-color: var(--text-primary);
+  color: var(--bg-base);
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.nav-cta:hover {
+  background-color: #e4e4e4;
+  transform: translateY(-1px);
+}
+
+.nav-cta:active {
+  transform: scale(0.98);
+}
+
+.nav-cta:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* Mobile: brand left, toggle right */
+@media (max-width: 859px) {
+  .floating-nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-200);
+    padding: 8px 8px 8px 16px;
+  }
+
+  .menu-toggle {
+    justify-self: end;
   }
 }
 
@@ -911,7 +1022,7 @@ textarea {
 
 /* ==================== FAQ (05 // Section) ==================== */
 .faq {
-  --faq-accent: #ff6a3d;
+  --faq-accent: #e87bc8;
   --faq-line: #262626;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1071,7 +1182,7 @@ textarea {
 
 /* ==================== CONTACT (06 // Section) ==================== */
 .contact {
-  --contact-accent: #ff6a3d;
+  --contact-accent: #e87bc8;
   --contact-line: #262626;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1327,7 +1438,7 @@ textarea {
 
 /* ==================== CIPHER FOOTER ==================== */
 .cipher-footer {
-  --footer-accent: #ff6a3d;
+  --footer-accent: #e87bc8;
   --footer-line: #1f1f1f;
   padding: 0 clamp(20px, 3vw, 40px);
   overflow: hidden;
