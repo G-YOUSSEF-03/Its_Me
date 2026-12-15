@@ -133,11 +133,12 @@
       d = +el.dataset.d,
       s = el.dataset.s || "",
       t0 = performance.now(),
-      dur = 1400;
+      dur = 2000;
 
     (function f(now) {
       var k = Math.min(1, (now - t0) / dur),
-        e = 1 - Math.pow(1 - k, 3);
+        e = 1 - Math.pow(1 - k, 4);
+      el.classList.toggle("is-counting", k < 0.8);
       el.textContent = (to * e).toFixed(d) + s;
       if (k < 1) requestAnimationFrame(f);
     })(t0);

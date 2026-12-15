@@ -1,0 +1,590 @@
+/* ==========================================================================
+   LANDING ANIMATIONS
+   Ported from the AegiLabs landing page and scoped so the existing portfolio
+   layout, game and interactions keep working untouched.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO — entrance, grid, rotating blur word
+   ========================================================================== */
+.lp .lp-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 8.333% 100%, 100% 12.5%;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 45%,
+    #000 35%,
+    transparent 85%
+  );
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, transparent 85%);
+}
+
+@keyframes lp-hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lp-hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lp-hero .lp-mark {
+  animation: lp-hero-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+}
+
+.lp-hero .lp-eyebrow {
+  animation: lp-hero-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+}
+
+.lp-hero .lp-title {
+  animation: lp-hero-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+}
+
+.lp-hero .lp-rotor-line {
+  animation: lp-hero-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+}
+
+.lp-hero .lp-lede {
+  animation: lp-hero-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+}
+
+.lp-hero .lp-cta {
+  animation: lp-hero-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s backwards;
+}
+
+.lp-hero .lp-hint {
+  animation: lp-hero-fade 1.2s ease 0.9s backwards;
+}
+
+.lp .lp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -8px 0 22px;
+  font-family: var(--lp-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: #c4c4c4;
+}
+
+.lp .lp-eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  flex: none;
+}
+
+.lp .lp-rotor-line {
+  flex-basis: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--lp-fg);
+  min-height: 1.2em;
+}
+
+.lp .lp-rotor-prefix {
+  color: var(--lp-muted);
+  font-weight: 400;
+}
+
+.lp .lp-rotor {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  min-width: 11ch;
+}
+
+.lp .lp-rotor .lp-rotor-letter {
+  display: inline-block;
+  color: var(--c, #fff);
+}
+
+.lp .lp-rotor.is-animating .lp-rotor-letter {
+  animation: lp-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+  transition: color 0.4s ease;
+}
+
+.lp .lp-rotor.settled .lp-rotor-letter {
+  color: var(--lp-fg);
+}
+
+@keyframes lp-letter-in {
+  0% {
+    opacity: 0;
+    filter: blur(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ==========================================================================
+   2. SCROLL REVEALS — fade + slide in on intersection, staggered per group
+   ========================================================================== */
+.anim-reveal {
+  opacity: 0;
+}
+
+.anim-reveal.is-in {
+  opacity: 1;
+  animation: lp-reveal-up 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--anim-delay, 0ms) backwards;
+}
+
+@keyframes lp-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3. BENEFITS — floating particle field + cursor halo on cards
+   ========================================================================== */
+.lp .lp-strengths {
+  position: relative;
+  overflow: hidden;
+}
+
+.lp .lp-strengths-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.lp .lp-strengths .lp-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.lp .lp-col {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lp .lp-col:hover {
+  transform: translateY(-4px);
+}
+
+.lp .lp-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(232, 123, 200, 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lp .lp-col:hover::after {
+  opacity: 1;
+}
+
+.lp .lp-col > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   4. WORK — row entrance when filtering
+   ========================================================================== */
+@keyframes lp-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.lp .row.row-in {
+  animation: lp-row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--row-delay, 0ms) backwards;
+}
+
+/* ==========================================================================
+   5. PROCESS — auto-cycling active step + progress line
+   ========================================================================== */
+.lp .step .no {
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.lp .step-line {
+  display: block;
+  width: min(100%, 220px);
+  height: 1px;
+  margin: 0 0 10px;
+  background: var(--lp-line);
+  overflow: hidden;
+}
+
+.lp .step-line i {
+  display: block;
+  height: 100%;
+  background: var(--lp-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.lp .step.active .no {
+  color: var(--lp-accent);
+}
+
+.lp .step.active .step-line i {
+  animation: lp-step-progress 6s linear forwards;
+}
+
+@keyframes lp-step-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   6. PROOF — animated dot grid, dot graphs, live badge, counting blur, marquee
+   ========================================================================== */
+.lp .proof {
+  position: relative;
+  overflow: hidden;
+}
+
+.lp .proof .lp-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.lp .proof-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.lp .proof-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-family: var(--lp-mono);
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+}
+
+.lp .proof-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(232, 123, 200, 0.1);
+  color: var(--lp-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+}
+
+.lp .proof-live-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-accent);
+  animation: lp-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes lp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.lp .proof-live-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.lp .dot-graph {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 14px 0 2px;
+}
+
+.lp .proof .num b {
+  transition: filter 0.15s linear;
+}
+
+.lp .proof .num b.is-counting {
+  filter: blur(1.5px);
+}
+
+.lp .lp-marquee {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(40px, 6vw, 80px);
+  border-top: 1px solid var(--lp-line);
+  border-bottom: 1px solid var(--lp-line);
+  overflow: hidden;
+}
+
+.lp .lp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee 32s linear infinite;
+}
+
+.lp .lp-marquee:hover .lp-marquee-track {
+  animation-play-state: paused;
+}
+
+.lp .lp-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 28px 18px 0;
+  flex-shrink: 0;
+  font-family: var(--lp-mono);
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+  white-space: nowrap;
+}
+
+.lp .lp-marquee-group i {
+  font-style: normal;
+  color: var(--lp-accent);
+}
+
+@keyframes lp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   7. ASCII SHOWCASE — real-time character torus knot
+   ========================================================================== */
+.lp .ascii-showcase {
+  position: relative;
+  height: clamp(440px, 72vh, 680px);
+  overflow: hidden;
+  border-top: 1px solid var(--lp-line);
+  background: #000;
+}
+
+.lp .ascii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lp .ascii-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.lp .ascii-kicker {
+  font-family: var(--lp-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.lp .ascii-overlay h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.85);
+}
+
+.lp .ascii-overlay h2 span {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   8. FOOTER CTA — cursor-following spotlight
+   ========================================================================== */
+.cipher-footer .cta {
+  position: relative;
+}
+
+.cipher-footer .cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 123, 200, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cipher-footer .cta:hover::before {
+  opacity: 1;
+}
+
+.cipher-footer .cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   9. NAVIGATION — animated underline
+   ========================================================================== */
+.floating-nav .nav-link {
+  position: relative;
+}
+
+.floating-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease-base);
+}
+
+.floating-nav .nav-link:hover::after,
+.floating-nav .nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   10. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .anim-reveal {
+    opacity: 1 !important;
+  }
+
+  .anim-reveal.is-in {
+    animation: none !important;
+  }
+
+  .lp-hero .lp-mark,
+  .lp-hero .lp-eyebrow,
+  .lp-hero .lp-title,
+  .lp-hero .lp-rotor-line,
+  .lp-hero .lp-lede,
+  .lp-hero .lp-cta,
+  .lp-hero .lp-hint {
+    animation: none !important;
+  }
+
+  .lp .lp-rotor.is-animating .lp-rotor-letter,
+  .lp .lp-rotor .lp-rotor-letter {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .lp .lp-rotor.settled .lp-rotor-letter {
+    color: var(--lp-fg) !important;
+  }
+
+  .lp .row.row-in {
+    animation: none !important;
+  }
+
+  .lp .step.active .step-line i {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+
+  .lp .proof-live-tag i {
+    animation: none !important;
+  }
+
+  .lp .lp-marquee-track {
+    animation: none !important;
+  }
+
+  .lp .lp-col,
+  .lp .lp-col::after,
+  .cipher-footer .cta::before,
+  .floating-nav .nav-link::after {
+    transition: none !important;
+  }
+
+  .lp .lp-col:hover {
+    transform: none;
+  }
+}

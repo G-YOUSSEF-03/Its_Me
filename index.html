@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="css/portfolio.css" />
     <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/notfound.css" />
   </head>
 
@@ -97,6 +98,7 @@
       <div class="lp">
         <section class="lp-hero" id="home" aria-label="Intro">
           <canvas id="field" class="lp-field" aria-hidden="true"></canvas>
+          <div class="lp-hero-grid" aria-hidden="true"></div>
           <div class="lp-wrap">
             <svg
               class="lp-mark"
@@ -120,6 +122,10 @@
                 <rect x="137" y="194" width="2.5" height="58" rx="1.25" />
               </g>
             </svg>
+            <p class="lp-eyebrow">
+              <span class="lp-eyebrow-line" aria-hidden="true"></span>
+              Creative developer &amp; engineer
+            </p>
             <h1
               id="h1"
               class="lp-title"
@@ -133,6 +139,13 @@
               ></span>
             </h1>
             <div class="lp-bottom">
+              <p
+                class="lp-rotor-line"
+                aria-label="I build websites, web apps, dashboards and automations."
+              >
+                <span class="lp-rotor-prefix" aria-hidden="true">I build</span>
+                <span class="lp-rotor" id="rotor" aria-hidden="true"></span>
+              </p>
               <p class="lp-lede">
                 Cipher is a creative developer and engineer. I build fast, clear
                 websites and web apps for founders and small teams.
@@ -153,6 +166,11 @@
 
         <!-- 2. BENEFITS SECTION -->
         <section class="lp-strengths" id="benefits">
+          <canvas
+            id="benefitsField"
+            class="lp-strengths-field"
+            aria-hidden="true"
+          ></canvas>
           <div class="lp-wrap">
             <h2>What you get when we work together.</h2>
             <div class="lp-cols">
@@ -299,6 +317,7 @@
                 <span class="dot" aria-hidden="true"></span>
                 <div>
                   <span class="no">Step 1</span>
+                  <span class="step-line" aria-hidden="true"><i></i></span>
                   <h3>Discovery call</h3>
                 </div>
                 <div>
@@ -313,6 +332,7 @@
                 <span class="dot" aria-hidden="true"></span>
                 <div>
                   <span class="no">Step 2</span>
+                  <span class="step-line" aria-hidden="true"><i></i></span>
                   <h3>Design &amp; build</h3>
                 </div>
                 <div>
@@ -327,6 +347,7 @@
                 <span class="dot" aria-hidden="true"></span>
                 <div>
                   <span class="no">Step 3</span>
+                  <span class="step-line" aria-hidden="true"><i></i></span>
                   <h3>Launch &amp; handoff</h3>
                 </div>
                 <div>
@@ -343,22 +364,69 @@
 
         <!-- 6. PROOF -->
         <section class="proof" id="proof">
+          <canvas id="proofGrid" class="proof-grid" aria-hidden="true"></canvas>
           <div class="lp-wrap">
-            <h2>The results so far.</h2>
+            <div class="proof-head">
+              <div class="proof-live">
+                <span class="proof-live-tag"
+                  ><i aria-hidden="true"></i>LIVE</span
+                >
+                <span class="proof-live-time" id="proofTime">--:--:-- UTC</span>
+              </div>
+              <h2>The results so far.</h2>
+            </div>
             <div class="nums">
               <div class="num">
-                <b data-to="27" data-d="0">27</b
-                ><span>client projects delivered</span>
+                <b data-to="27" data-d="0">27</b>
+                <canvas class="dot-graph" aria-hidden="true"></canvas>
+                <span>client projects delivered</span>
               </div>
               <div class="num">
-                <b data-to="99.4" data-d="1" data-s="%">99.4%</b
-                ><span>average Lighthouse performance score</span>
+                <b data-to="99.4" data-d="1" data-s="%">99.4%</b>
+                <canvas class="dot-graph" aria-hidden="true"></canvas>
+                <span>average Lighthouse performance score</span>
               </div>
               <div class="num">
-                <b data-to="14.2" data-d="1" data-s="ms">14.2ms</b
-                ><span>average server response time</span>
+                <b data-to="14.2" data-d="1" data-s="ms">14.2ms</b>
+                <canvas class="dot-graph" aria-hidden="true"></canvas>
+                <span>average server response time</span>
               </div>
             </div>
+          </div>
+          <div class="lp-marquee" aria-hidden="true">
+            <div class="lp-marquee-track">
+              <div class="lp-marquee-group">
+                <span>Websites</span><i>✦</i><span>Web apps</span><i>✦</i
+                ><span>Dashboards</span><i>✦</i><span>UI engineering</span
+                ><i>✦</i><span>Performance</span><i>✦</i
+                ><span>Accessibility</span><i>✦</i><span>Automation</span
+                ><i>✦</i><span>React</span><i>✦</i><span>Laravel</span
+                ><i>✦</i><span>JavaScript</span><i>✦</i><span>Tailwind CSS</span
+                ><i>✦</i>
+              </div>
+              <div class="lp-marquee-group">
+                <span>Websites</span><i>✦</i><span>Web apps</span><i>✦</i
+                ><span>Dashboards</span><i>✦</i><span>UI engineering</span
+                ><i>✦</i><span>Performance</span><i>✦</i
+                ><span>Accessibility</span><i>✦</i><span>Automation</span
+                ><i>✦</i><span>React</span><i>✦</i><span>Laravel</span
+                ><i>✦</i><span>JavaScript</span><i>✦</i><span>Tailwind CSS</span
+                ><i>✦</i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASCII SHOWCASE: real-time 3D torus knot rendered with characters -->
+        <section
+          class="ascii-showcase"
+          id="lab"
+          aria-label="Interactive ASCII visualization"
+        >
+          <canvas id="asciiScene" class="ascii-canvas" aria-hidden="true"></canvas>
+          <div class="ascii-overlay">
+            <span class="ascii-kicker">&lt;interactive /&gt;</span>
+            <h2>Ideas, <span>rendered in real time.</span></h2>
           </div>
         </section>
 
@@ -900,6 +968,7 @@
 
     <script src="js/landing.js" defer></script>
     <script src="js/sections.js" defer></script>
+    <script src="js/animations.js" defer></script>
     <script src="js/portfolio.js" defer></script>
     <script src="js/notfound.js" defer></script>
   </body>
