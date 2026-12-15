@@ -361,6 +361,45 @@
             </div>
           </div>
         </section>
+
+        <!-- GAME: Bored? Squash some bugs. -->
+        <section class="game" id="game" aria-label="Bug hunt game">
+          <div class="lp-wrap">
+            <h2>Bored? Squash some bugs.</h2>
+            <p class="lead">
+              30 seconds. Click the bugs, grab the coffee, and whatever you do,
+              don’t deploy on Friday.
+            </p>
+            <div class="hud" aria-live="off">
+              <span>Score<b id="gs">0</b></span>
+              <span>Time<b id="gt">30</b></span>
+              <span>Escaped to prod<b id="ge">0</b></span>
+              <span>Best<b id="gb">0</b></span>
+            </div>
+            <div
+              class="arena"
+              id="arena"
+              aria-label="Bug squashing game. Click or tap the falling bugs."
+            >
+              <div class="overlay" id="ov" aria-live="polite">
+                <h3 id="ot">Bug hunt</h3>
+                <p id="op">
+                  Squash the bugs. Grab the coffee for extra time. Do not touch
+                  “Deploy on Friday”.
+                </p>
+                <div class="oa">
+                  <button class="btn" id="go" type="button">
+                    <span id="gl">Start debugging</span
+                    ><span aria-hidden="true">→</span>
+                  </button>
+                  <a class="alt" id="hire" href="#contact" hidden
+                    >Or hire me to do it for you</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- 7. FAQ (01 // Section) -->

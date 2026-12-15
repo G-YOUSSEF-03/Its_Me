@@ -161,3 +161,244 @@
     });
   }
 })();
+
+/* ==========================================================================
+   GAME — Bug hunt mini game
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var arena = document.getElementById("arena"),
+    ov = document.getElementById("ov"),
+    gs = document.getElementById("gs"),
+    gt = document.getElementById("gt"),
+    ge = document.getElementById("ge"),
+    gb = document.getElementById("gb"),
+    ot = document.getElementById("ot"),
+    op = document.getElementById("op"),
+    go = document.getElementById("go"),
+    gl = document.getElementById("gl"),
+    hire = document.getElementById("hire");
+
+  if (!arena || !ov || !go) return;
+
+  /* edit these to change the jokes */
+  var BUGS = [
+    "undefined",
+    "NaN",
+    "null",
+    "404",
+    "TODO",
+    "segfault",
+    "off-by-one",
+    "<div/>",
+    "console.log",
+    "// fix later",
+    "works on my machine",
+    "merge conflict",
+  ];
+  var QUIPS = [
+    "it’s not a bug, it’s a feature",
+    "git blame: not me",
+    "have you tried turning it off and on?",
+    "copied from Stack Overflow",
+    "tests? what tests?",
+    "that was in production?!",
+    "squashed. two more appeared.",
+  ];
+
+  var DURATION = 30,
+    items = [],
+    running = false,
+    score = 0,
+    esc = 0,
+    time = DURATION,
+    last = 0,
+    acc = 0,
+    best = 0;
+  try {
+    best = parseInt(localStorage.getItem("cipher-bug-best"), 10) || 0;
+  } catch (e) {}
+  gb.textContent = best;
+
+  function rnd(a) {
+    return a[(Math.random() * a.length) | 0];
+  }
+  function hud() {
+    gs.textContent = score;
+    gt.textContent = Math.max(0, Math.ceil(time));
+    ge.textContent = esc;
+  }
+
+  function pop(x, y, txt, cls) {
+    var p = document.createElement("div");
+    p.className = "pop" + (cls ? " " + cls : "");
+    p.textContent = txt;
+    p.style.left =
+      Math.max(8, Math.min(x, arena.clientWidth - 170)) + "px";
+    p.style.top = Math.max(8, y) + "px";
+    arena.appendChild(p);
+    setTimeout(function () {
+      p.remove();
+    }, 1150);
+  }
+  function clear() {
+    items.forEach(function (i) {
+      i.el.remove();
+    });
+    items = [];
+  }
+
+  function spawn() {
+    var r = Math.random(),
+      type = r < 0.11 ? "bad" : r < 0.19 ? "good" : "bug";
+    var el = document.createElement("button");
+    el.type = "button";
+    el.className = "it " + type;
+    el.textContent =
+      type === "bad"
+        ? "Deploy on Friday"
+        : type === "good"
+        ? "☕ coffee"
+        : rnd(BUGS);
+    el.tabIndex = -1;
+    arena.appendChild(el);
+    var w = el.offsetWidth,
+      W = arena.clientWidth;
+    var it = {
+      el: el,
+      type: type,
+      x: Math.random() * Math.max(1, W - w),
+      y: -44,
+      w: w,
+      ph: Math.random() * 6,
+      vy: 110 + (DURATION - time) * 4.5 + Math.random() * 90,
+      wob: 20 + Math.random() * 40,
+    };
+    el.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      hit(it);
+    });
+    items.push(it);
+  }
+
+  function hit(it) {
+    if (!running) return;
+    var i = items.indexOf(it);
+    if (i < 0) return;
+    items.splice(i, 1);
+    it.el.remove();
+    if (it.type === "bug") {
+      score++;
+      pop(it.x, it.y, Math.random() < 0.28 ? rnd(QUIPS) : "+1", "p");
+    } else if (it.type === "good") {
+      time = Math.min(45, time + 3);
+      pop(it.x, it.y, "+3s ☕ nice", "p");
+    } else {
+      score = Math.max(0, score - 3);
+      pop(it.x, it.y, "-3  never deploy on Friday");
+      arena.classList.remove("shake");
+      void arena.offsetWidth;
+      arena.classList.add("shake");
+    }
+    hud();
+  }
+
+  function rating(s) {
+    if (s < 10)
+      return [
+        "Intern",
+        "We all started somewhere. Mostly by breaking production.",
+      ];
+    if (s < 20)
+      return ["Junior dev", "Promising. Please stop pushing straight to main."];
+    if (s < 30)
+      return [
+        "Mid-level dev",
+        "Solid. Roughly 40% of your fixes came from Stack Overflow.",
+      ];
+    if (s < 45)
+      return [
+        "Senior dev",
+        "You say “it depends” a lot, and you’re usually right.",
+      ];
+    return [
+      "10x engineer",
+      "Legend. The bugs have started filing complaints about you.",
+    ];
+  }
+
+  function end() {
+    running = false;
+    clear();
+    var r = rating(score),
+      isBest = score > best;
+    if (isBest) {
+      best = score;
+      gb.textContent = best;
+      try {
+        localStorage.setItem("cipher-bug-best", String(best));
+      } catch (e) {}
+    }
+    ot.textContent = r[0];
+    op.textContent =
+      score +
+      " bugs squashed, " +
+      esc +
+      " escaped to prod. " +
+      r[1] +
+      (isBest && score > 0 ? " New best!" : "");
+    gl.textContent = "Play again";
+    hire.hidden = false;
+    ov.hidden = false;
+  }
+
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    time -= dt;
+    if (time <= 0) {
+      time = 0;
+      hud();
+      end();
+      return;
+    }
+    acc += dt;
+    var gap = Math.max(0.3, 0.78 - (DURATION - time) * 0.014);
+    while (acc > gap) {
+      acc -= gap;
+      spawn();
+    }
+    var H = arena.clientHeight,
+      W = arena.clientWidth;
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      it.y += it.vy * dt;
+      var x = it.x + Math.sin(it.y / 46 + it.ph) * it.wob;
+      x = Math.max(0, Math.min(W - it.w, x));
+      it.el.style.transform = "translate(" + x + "px," + it.y + "px)";
+      if (it.y > H) {
+        if (it.type === "bug") esc++;
+        it.el.remove();
+        items.splice(i, 1);
+      }
+    }
+    hud();
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    clear();
+    score = 0;
+    esc = 0;
+    time = DURATION;
+    acc = 0;
+    running = true;
+    ov.hidden = true;
+    hud();
+    last = performance.now();
+    requestAnimationFrame(loop);
+  }
+  go.addEventListener("click", start);
+})();
