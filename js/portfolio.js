@@ -46,12 +46,14 @@
   // 2. Mobile Menu Toggle & Staggered Link Entrance (B7)
   const menuToggle = document.getElementById("menuToggle");
   const mobilePanel = document.getElementById("mobilePanel");
+  const navWrapper = document.querySelector(".nav-wrapper");
 
   if (menuToggle && mobilePanel) {
     const toggleMenu = (open) => {
       menuToggle.setAttribute("aria-expanded", String(open));
       mobilePanel.setAttribute("aria-hidden", String(!open));
       mobilePanel.classList.toggle("is-open", open);
+      if (navWrapper) navWrapper.classList.toggle("menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
     };
 
@@ -70,6 +72,29 @@
         menuToggle.focus();
       }
     });
+  }
+
+  // 2b. Navbar: flush and transparent at the top, floating pill after scrolling
+  if (navWrapper) {
+    let navTicking = false;
+
+    const updateNav = () => {
+      navTicking = false;
+      navWrapper.classList.toggle("is-scrolled", window.scrollY > 20);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!navTicking) {
+          navTicking = true;
+          requestAnimationFrame(updateNav);
+        }
+      },
+      { passive: true }
+    );
+
+    updateNav();
   }
 
   // 3. Active Navigation Sync via IntersectionObserver (B7, B9)

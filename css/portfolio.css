@@ -425,16 +425,27 @@ textarea {
 }
 
 /* ==================== FLOATING NAVIGATION (B7) ==================== */
+/* At the top of the page the nav sits flush and transparent; once the page
+   scrolls it contracts into the floating glass pill (AegiLabs-style). */
 .nav-wrapper {
   position: fixed;
-  top: var(--space-200);
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
   display: flex;
   justify-content: center;
-  padding: 0 clamp(16px, 2.5vw, 40px);
+  padding: 0;
   pointer-events: none;
+  transition:
+    top 500ms var(--ease-base),
+    padding 500ms var(--ease-base);
+}
+
+.nav-wrapper.is-scrolled,
+.nav-wrapper.menu-open {
+  top: var(--space-200);
+  padding: 0 clamp(16px, 2.5vw, 44px);
 }
 
 /* soft accent glow sitting behind the pill, like the reference */
@@ -452,9 +463,15 @@ textarea {
     transparent 70%
   );
   filter: blur(24px);
-  opacity: 0.9;
+  opacity: 0;
   pointer-events: none;
   z-index: -1;
+  transition: opacity 500ms var(--ease-base);
+}
+
+.nav-wrapper.is-scrolled::before,
+.nav-wrapper.menu-open::before {
+  opacity: 0.9;
 }
 
 .floating-nav {
@@ -464,13 +481,37 @@ textarea {
   align-items: center;
   gap: var(--space-400);
   width: 100%;
-  max-width: 1360px;
-  padding: 9px 9px 9px 22px;
+  max-width: 1400px;
+  height: 80px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  background-color: transparent;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    max-width 500ms var(--ease-base),
+    height 500ms var(--ease-base),
+    padding 500ms var(--ease-base),
+    background-color 500ms var(--ease-base),
+    border-color 500ms var(--ease-base),
+    border-radius 500ms var(--ease-base),
+    box-shadow 500ms var(--ease-base),
+    backdrop-filter 500ms var(--ease-base),
+    -webkit-backdrop-filter 500ms var(--ease-base);
+}
+
+.nav-wrapper.is-scrolled .floating-nav,
+.nav-wrapper.menu-open .floating-nav {
+  max-width: 1200px;
+  height: 60px;
+  padding: 0 8px 0 22px;
   background-color: rgba(9, 9, 9, 0.78);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
   box-shadow:
     0 24px 50px -28px rgba(0, 0, 0, 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -493,10 +534,19 @@ textarea {
 }
 
 .brand-logo__img {
-  width: 21px;
-  height: 25px;
+  width: 22px;
+  height: 26px;
   object-fit: contain;
   display: block;
+  transition:
+    width 500ms var(--ease-base),
+    height 500ms var(--ease-base);
+}
+
+.nav-wrapper.is-scrolled .brand-logo__img,
+.nav-wrapper.menu-open .brand-logo__img {
+  width: 19px;
+  height: 23px;
 }
 
 .brand-link .title-4 {
@@ -594,7 +644,13 @@ textarea {
   white-space: nowrap;
   transition:
     background-color 300ms var(--ease-base),
-    transform 300ms var(--ease-base);
+    transform 300ms var(--ease-base),
+    padding 500ms var(--ease-base);
+}
+
+.nav-wrapper.is-scrolled .nav-cta,
+.nav-wrapper.menu-open .nav-cta {
+  padding: 8px 18px;
 }
 
 .nav-cta:hover {
@@ -616,7 +672,14 @@ textarea {
   .floating-nav {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-200);
-    padding: 8px 8px 8px 16px;
+    height: 72px;
+    padding: 0 16px;
+  }
+
+  .nav-wrapper.is-scrolled .floating-nav,
+  .nav-wrapper.menu-open .floating-nav {
+    height: 56px;
+    padding: 0 8px 0 16px;
   }
 
   .menu-toggle {
@@ -1743,6 +1806,14 @@ textarea {
   .menu-toggle__line {
     transition: opacity 300ms linear !important;
     transform: none !important;
+  }
+
+  .nav-wrapper,
+  .nav-wrapper::before,
+  .floating-nav,
+  .brand-logo__img,
+  .nav-cta {
+    transition: none !important;
   }
 
   .tagline-reveal__word {
