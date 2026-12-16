@@ -55,7 +55,10 @@
 
   var h1 = document.getElementById("h1");
   if (!reduce && h1) {
-    decode();
+    /* hold the decode until the logo intro has flown away */
+    if (window.introPending) {
+      window.addEventListener("introdone", decode, { once: true });
+    } else decode();
     h1.addEventListener("mouseenter", decode);
   }
 

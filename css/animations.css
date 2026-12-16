@@ -528,9 +528,120 @@
 }
 
 /* ==========================================================================
-   10. REDUCED MOTION
+   10. LOGO INTRO — ring wipe draws the mark, brackets slide in, drips fall,
+       then the mark flies into the hero logo (.lp-mark)
+   ========================================================================== */
+html.intro-pending {
+  overflow: hidden;
+}
+
+#logoIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#logoIntro[hidden] {
+  display: none;
+}
+
+#logoIntro .logo-intro-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-base, #000);
+  transition: opacity 0.6s ease 0.15s;
+}
+
+#logoIntro .logo-intro-svg {
+  position: relative;
+  width: min(48vw, 230px);
+  height: auto;
+  fill: var(--text-primary, #f5f5f5);
+  overflow: visible;
+  transform-origin: 0 0;
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+#logoIntro .logo-intro-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: logo-intro-draw 1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s forwards;
+}
+
+#logoIntro .logo-intro-l,
+#logoIntro .logo-intro-r,
+#logoIntro .logo-intro-s {
+  opacity: 0;
+  animation: logo-intro-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s forwards;
+}
+
+#logoIntro .logo-intro-l {
+  --x: -60px;
+}
+
+#logoIntro .logo-intro-r {
+  --x: 60px;
+}
+
+#logoIntro .logo-intro-s {
+  --y: -50px;
+  animation-delay: 1.05s;
+}
+
+#logoIntro .logo-intro-d {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: logo-intro-drip 0.55s cubic-bezier(0.3, 0, 0.2, 1) 1.3s forwards;
+}
+
+@keyframes logo-intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-intro-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logo-intro-drip {
+  to {
+    transform: none;
+  }
+}
+
+#logoIntro.is-out {
+  pointer-events: none;
+}
+
+#logoIntro.is-out .logo-intro-veil {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   11. REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  #logoIntro {
+    display: none !important;
+  }
+
+  html.intro-pending {
+    overflow: auto;
+  }
+
   .anim-reveal {
     opacity: 1 !important;
   }
