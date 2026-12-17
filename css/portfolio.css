@@ -1537,6 +1537,110 @@ textarea {
   color: var(--text-primary);
 }
 
+/* live presence light */
+.cipher-footer .status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 clamp(20px, 2.5vw, 32px);
+  padding: 7px 14px 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: rgba(74, 222, 128, 0.06);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+  border-radius: 999px;
+  box-shadow:
+    0 0 28px rgba(74, 222, 128, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.cipher-footer .status-light {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6ef29b;
+  box-shadow:
+    0 0 4px #6ef29b,
+    0 0 10px rgba(74, 222, 128, 0.9),
+    0 0 22px rgba(74, 222, 128, 0.55);
+  animation: footer-light-breathe 2.4s ease-in-out infinite;
+}
+
+.cipher-footer .status-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(110, 242, 155, 0.6);
+  animation: footer-light-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cipher-footer .status-now {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9df5bb;
+}
+
+.cipher-footer .status-note {
+  position: relative;
+  padding-left: 12px;
+  color: var(--text-muted);
+}
+
+.cipher-footer .status-note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes footer-light-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 4px #6ef29b,
+      0 0 10px rgba(74, 222, 128, 0.9),
+      0 0 22px rgba(74, 222, 128, 0.55);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow:
+      0 0 3px #6ef29b,
+      0 0 6px rgba(74, 222, 128, 0.65),
+      0 0 14px rgba(74, 222, 128, 0.35);
+  }
+}
+
+@keyframes footer-light-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+@media (max-width: 560px) {
+  .cipher-footer .status {
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+}
+
 .cipher-footer .mail {
   display: flex;
   flex-wrap: wrap;

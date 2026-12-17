@@ -680,8 +680,14 @@ html.intro-pending {
     transform: scaleX(1);
   }
 
-  .lp .proof-live-tag i {
+  .lp .proof-live-tag i,
+  .cipher-footer .status-light,
+  .cipher-footer .status-light::after {
     animation: none !important;
+  }
+
+  .cipher-footer .status-light::after {
+    display: none;
   }
 
   .lp .lp-marquee-track {
