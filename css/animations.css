@@ -682,12 +682,22 @@ html.intro-pending {
 
   .lp .proof-live-tag i,
   .cipher-footer .status-light,
-  .cipher-footer .status-light::after {
+  .cipher-footer .status-light::after,
+  .cipher-footer .mark-letter {
     animation: none !important;
   }
 
   .cipher-footer .status-light::after {
     display: none;
+  }
+
+  .cipher-footer .mark-letter {
+    transition: none !important;
+  }
+
+  .cipher-footer .mark:hover .mark-letter,
+  .cipher-footer .mark.is-lit:hover .mark-letter {
+    transform: none;
   }
 
   .lp .lp-marquee-track {

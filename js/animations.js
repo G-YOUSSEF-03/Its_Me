@@ -948,6 +948,42 @@
 })();
 
 /* ==========================================================================
+   8. FOOTER WORDMARK — staggered letter reveal on scroll
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var mark = document.querySelector(".cipher-footer .mark");
+  if (!mark) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  mark.classList.add("mark-anim");
+
+  var light = function () {
+    mark.classList.add("is-lit");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    light();
+    return;
+  }
+
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          light();
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  io.observe(mark);
+})();
+
+/* ==========================================================================
    7. WORK — replay row slide-in when filters change
    ========================================================================== */
 (function () {

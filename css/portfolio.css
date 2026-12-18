@@ -1768,7 +1768,7 @@ textarea {
   opacity: 0.22;
 }
 
-.cipher-footer .mark span {
+.cipher-footer .mark-word {
   position: relative;
   z-index: 1;
   display: block;
@@ -1780,11 +1780,52 @@ textarea {
   color: var(--text-primary);
   white-space: nowrap;
   transform: translateY(4%);
-  transition: color 0.4s var(--ease-base);
 }
 
-.cipher-footer .mark:hover span {
+.cipher-footer .mark-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.7s var(--ease-base),
+    transform 0.8s var(--ease-base),
+    color 0.35s var(--ease-base);
+}
+
+/* hidden until the wordmark scrolls into view */
+.cipher-footer .mark.mark-anim .mark-letter {
+  opacity: 0;
+  transform: translateY(45%);
+}
+
+/* reveal: letters rise one after another */
+.cipher-footer .mark.mark-anim.is-lit .mark-letter {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+/* hover: pink wave rolls across the letters */
+.cipher-footer .mark.is-lit:hover .mark-letter {
   color: var(--footer-accent);
+  transform: translateY(-0.06em);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+/* idle neon pulse: a soft light runs through the letters */
+.cipher-footer .mark.is-lit .mark-letter {
+  animation: footer-letter-glow 7.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.16s + 1.6s);
+}
+
+@keyframes footer-letter-glow {
+  0%,
+  80%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(232, 123, 200, 0));
+  }
+  88% {
+    filter: brightness(1.25) drop-shadow(0 0 0.07em rgba(232, 123, 200, 0.7));
+  }
 }
 
 /* 4 — legal bar */
